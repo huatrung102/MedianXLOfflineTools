@@ -65,11 +65,17 @@ add_executable(MedianXLOfflineTools WIN32 MACOSX_BUNDLE
 )
 add_subdirectory(src)
 linkQt(MedianXLOfflineTools)
+# windres (MinGW) mangles quoted string defines, so the .rc file builds the version string from NVER1-3 there
+if(MINGW)
+	set(nverStringCondition "$<NOT:$<COMPILE_LANGUAGE:RC>>")
+else()
+	set(nverStringCondition 1)
+endif()
 target_compile_definitions(MedianXLOfflineTools PRIVATE
 	"NVER1=${CMAKE_PROJECT_VERSION_MAJOR}"
 	"NVER2=${CMAKE_PROJECT_VERSION_MINOR}"
 	"NVER3=${CMAKE_PROJECT_VERSION_PATCH}"
-	"NVER_STRING=\"${CMAKE_PROJECT_VERSION}\""
+	"$<${nverStringCondition}:NVER_STRING=\"${CMAKE_PROJECT_VERSION}\">"
 	"$<$<CONFIG:Debug>:DATA_PATH=\"${CMAKE_SOURCE_DIR}/resources\">"
 )
 

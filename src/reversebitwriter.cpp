@@ -24,7 +24,7 @@ QString &ReverseBitWriter::updateItemColumn(ItemInfo *item)
 
 QString &ReverseBitWriter::remove(QString &bitString, int offsetWithoutJM, int length)
 {
-    return bitString.remove(startOffset(bitString, offsetWithoutJM, length, false) - 1, length);
+    return bitString.remove(startOffset(bitString, offsetWithoutJM, length, false), length);
 }
 
 QString &ReverseBitWriter::insert(QString &bitString, int offsetWithoutJM, const QString &bitStringToInsert)

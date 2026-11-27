@@ -1,6 +1,7 @@
 #include "propertiesdisplaymanager.h"
 #include "itemdatabase.h"
 #include "itemparser.h"
+#include "itemeditor.h"
 #include "characterinfo.hpp"
 
 #include <algorithm>
@@ -400,7 +401,7 @@ void PropertiesDisplayManager::constructPropertyStrings(const PropertiesMultiMap
             displayString += hiddenPropertyText;
 
             quint8 descPriority = ItemDataBase::Properties()->value(propId)->descPriority;
-            propsDisplayMap.insert(descPriority, ItemPropertyDisplay(displayString, descPriority, propId));
+            propsDisplayMap.insert(descPriority, ItemPropertyDisplay(displayString, descPriority, propId, prop->param));
         }
     }
 
@@ -688,7 +689,8 @@ QString PropertiesDisplayManager::propertyDisplay(ItemProperty *propDisplay, int
     return result;
 }
 
-QString PropertiesDisplayManager::propertiesToHtml(const PropertiesMultiMap &properties, ItemInfo *item /*= 0*/, int textColor /*= ColorsManager::Blue*/)
+QString PropertiesDisplayManager::propertiesToHtml(const PropertiesMultiMap &properties, ItemInfo *item /*= 0*/, int textColor /*= ColorsManager::Blue*/,
+                                                   const StatRanges *ranges /*= 0*/, bool *hasRanges /*= 0*/)
 {
     QMap<quint8, ItemPropertyDisplay> propsDisplayMap;
     constructPropertyStrings(properties, &propsDisplayMap, true, item);
@@ -701,9 +703,96 @@ QString PropertiesDisplayManager::propertiesToHtml(const PropertiesMultiMap &pro
 #ifdef SHOW_PROPERTY_ID
         html += QString("[%1] ").arg(iter.value().propertyId);
 #endif
-        html += htmlStringFromDiabloColorString(iter.value().displayString, ColorsManager::NoColor) + kHtmlLineBreak;
+        html += htmlStringFromDiabloColorString(iter.value().displayString, ColorsManager::NoColor);
+        if (ranges)
+        {
+            QString annotation = rangeAnnotation(iter.value(), properties, *ranges);
+            if (!annotation.isEmpty())
+            {
+                html += annotation;
+                if (hasRanges)
+                    *hasRanges = true;
+            }
+        }
+        html += kHtmlLineBreak;
     }
     return coloredText(html, textColor);
+}
+
+QString PropertiesDisplayManager::rangeAnnotation(const ItemPropertyDisplay &line, const PropertiesMultiMap &properties, const StatRanges &ranges)
+{
+    using namespace Enums;
+    int id = line.propertyId;
+    // poison values are converted for display, charges get used up
+    if (id == ItemProperties::MinimumDamagePoison || id == ItemProperties::MaximumDamagePoison || id == ItemProperties::DurationPoison || id == ItemProperties::ChargedSkill)
+        return QString();
+
+    QList<QPair<int, quint32> > keys;
+    keys << qMakePair(id, line.param);
+    static const QList<int> minimumDamageIds = QList<int>() << ItemProperties::MinimumDamage << ItemProperties::MinimumDamageSecondary << ItemProperties::MinimumDamageFire
+                                                            << ItemProperties::MinimumDamageLightning << ItemProperties::MinimumDamageMagic << ItemProperties::MinimumDamageCold;
+    if (minimumDamageIds.contains(id) && properties.contains(id + 1)) // merged into 'Adds x-y damage'
+        keys << qMakePair(id + 1, 0u);
+
+    QStringList texts;
+    bool isAtBest = true, showsNumbers = true, isFixedAndAtBest = true;
+    for (int i = 0; i < keys.size(); ++i)
+    {
+        StatRanges::const_iterator rangeIter = ranges.constFind(keys.at(i));
+        if (rangeIter == ranges.constEnd())
+            return QString(); // not one of the item's rolls
+
+        ItemProperty *prop = 0;
+        foreach (ItemProperty *candidate, properties.values(keys.at(i).first))
+            if (candidate->param == keys.at(i).second)
+                prop = candidate;
+        if (!prop)
+            return QString();
+
+        const StatRange &range = rangeIter.value();
+        isAtBest = isAtBest && range.isAtBest(prop->value);
+        isFixedAndAtBest = isFixedAndAtBest && range.isFixed() && prop->value == range.best;
+        // some values are shown converted (per second, per level...), so their range must be converted the same way
+        bool isShownAsSaved = QRegExp(QString("(^|\\D)%1(\\D|$)").arg(qAbs(prop->value))).indexIn(line.displayString) != -1;
+        QString rangeString = isShownAsSaved ? ItemEditor::rangeText(range) : shownRangeText(prop, keys.at(i).first, range);
+        if (rangeString.isEmpty())
+            showsNumbers = false;
+        texts << rangeString;
+    }
+    if (isFixedAndAtBest)
+        return QString();
+
+    QString text = showsNumbers ? texts.join(QLatin1String(" / ")) : (isAtBest ? tr("max", "property has its best value") : tr("not max", "property can roll higher"));
+    return QLatin1String(" ") + coloredText(QString("[%1]").arg(text), isAtBest ? ColorsManager::Green : ColorsManager::Orange);
+}
+
+static QStringList numbersInText(const QString &text)
+{
+    QStringList numbers;
+    QRegExp rx("-?\\d+(?:\\.\\d+)?");
+    for (int pos = 0; (pos = rx.indexIn(text, pos)) != -1; pos += rx.matchedLength())
+        numbers << rx.cap();
+    return numbers;
+}
+
+QString PropertiesDisplayManager::shownRangeText(const ItemProperty *prop, int propId, const StatRange &range)
+{
+    // the description of both ends of the range; the first number that differs is the shown value
+    if (!prop->displayString.isEmpty() || range.isFixed() || !range.worst || !range.best)
+        return QString();
+    ItemProperty worstProbe(static_cast<int>(range.worst), prop->param), bestProbe(static_cast<int>(range.best), prop->param);
+    QStringList worst = numbersInText(propertyDisplay(&worstProbe, propId)), best = numbersInText(propertyDisplay(&bestProbe, propId));
+    if (worst.size() != best.size())
+        return QString();
+    for (int i = 0; i < worst.size(); ++i)
+    {
+        if (worst.at(i) == best.at(i))
+            continue;
+        bool isWorstLower = worst.at(i).toDouble() < best.at(i).toDouble();
+        const QString &low = isWorstLower ? worst.at(i) : best.at(i), &high = isWorstLower ? best.at(i) : worst.at(i);
+        return low.startsWith(QLatin1Char('-')) ? ItemEditor::tr("%1 to %2", "range of values, e.g. -50 to -40").arg(low, high) : QString("%1-%2").arg(low, high);
+    }
+    return QString();
 }
 
 PropertiesMultiMap PropertiesDisplayManager::socketableProperties(ItemInfo *socketableItem, qint8 socketableType)

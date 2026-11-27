@@ -150,7 +150,7 @@ ItemInfo *ItemParser::parseItem(QDataStream &inputDataStream, const QByteArray &
                 // entry in the appropriate affix table (where a 0 value indicates none)
                 // is used for autoprefix and magic/rare/crafted/probably honorific items
                 if (bitReader.readBool()) // autoprefix
-                    bitReader.skip(11);
+                    item->autoPrefix = bitReader.readNumber(11);
 
                 ItemBase *itemBase = ItemDataBase::Items()->value(item->itemType);
                 switch (item->quality)
@@ -161,7 +161,8 @@ ItemInfo *ItemParser::parseItem(QDataStream &inputDataStream, const QByteArray &
                     item->nonMagicType = bitReader.readNumber(3);
                     break;
                 case Enums::ItemQuality::Magic:
-                    bitReader.skip(22); // prefix & suffix
+                    item->magicPrefixes[0] = bitReader.readNumber(11);
+                    item->magicSuffixes[0] = bitReader.readNumber(11);
                     break;
                 case Enums::ItemQuality::Set: case Enums::ItemQuality::Unique:
                     item->setOrUniqueId = bitReader.readNumber(15);
@@ -170,7 +171,7 @@ ItemInfo *ItemParser::parseItem(QDataStream &inputDataStream, const QByteArray &
                     bitReader.skip(16); // first & second names
                     for (int i = 0; i < 6; ++i)
                         if (bitReader.readBool())
-                            bitReader.skip(11); // prefix or suffix (1-3)
+                            (i % 2 ? item->magicSuffixes : item->magicPrefixes)[i / 2] = bitReader.readNumber(11); // prefix 1, suffix 1, prefix 2...
                     break;
                 case Enums::ItemQuality::Honorific:
                     bitReader.skip(16); // no idea what these bits mean
@@ -219,6 +220,7 @@ ItemInfo *ItemParser::parseItem(QDataStream &inputDataStream, const QByteArray &
                 }
 
                 item->quantity = itemBase->isStackable ? bitReader.readNumber(9) : -1;
+                item->socketsNumberOffset = bitReader.pos();
                 if (item->isSocketed)
                     item->socketsNumber = bitReader.readNumber(4);
 
@@ -228,6 +230,7 @@ ItemInfo *ItemParser::parseItem(QDataStream &inputDataStream, const QByteArray &
                     for (int i = 0; i < kSetListsNumber; ++i)
                         hasSetLists[i] = bitReader.readBool();
 
+                item->propsOffset = bitReader.pos();
                 item->props = parseItemProperties(bitReader, &status);
                 if (status != ItemInfo::Ok)
                 {
@@ -236,6 +239,7 @@ ItemInfo *ItemParser::parseItem(QDataStream &inputDataStream, const QByteArray &
                     searchEndOffset = nextItemOffset + 1;
                     continue;
                 }
+                item->propsEndOffset = bitReader.pos();
 
                 PropertiesMultiMap::iterator blessPropIter = item->props.find(Enums::ItemProperties::ShrineBless); // impossible to put inside the condition
                 if (blessPropIter != item->props.end())
@@ -266,6 +270,7 @@ ItemInfo *ItemParser::parseItem(QDataStream &inputDataStream, const QByteArray &
                         if (hasSetLists[i])
                             /*item->setProps = */parseItemProperties(bitReader, &status);
 
+                item->rwPropsOffset = bitReader.pos();
                 if (item->isRW)
                 {
                     item->rwProps = parseItemProperties(bitReader, &status);
@@ -277,6 +282,7 @@ ItemInfo *ItemParser::parseItem(QDataStream &inputDataStream, const QByteArray &
                         continue;
                     }
                 }
+                item->rwPropsEndOffset = bitReader.pos();
 
                 // parse all socketables
                 QByteArray rwKey;

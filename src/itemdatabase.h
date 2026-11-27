@@ -54,6 +54,8 @@ public:
     static bool storeItemIn(ItemInfo *item, Enums::ItemStorage::ItemStorageEnum storage, quint8 rowsTotal, quint8 colsTotal, quint32 plugyPage = 0, bool shouldChangeCoordinatesBits = true);
     static bool storeItemIn(ItemInfo *item, Enums::ItemStorage::ItemStorageEnum storage, quint8 rowsTotal, quint8 colsTotal, Enums::ItemLocation::ItemLocationEnum location, ItemsList *pItems = 0, quint32 plugyPage = 0, bool shouldChangeCoordinatesBits = true);
     static bool canStoreItemAt(quint8 row, quint8 col, const QByteArray &storeItemType, const ItemsList &items, int rowsTotal, int colsTotal);
+    // stores the item with its top left corner at the cell if it fits among the items (location becomes stored, body position 0)
+    static bool storeItemAt(ItemInfo *item, Enums::ItemStorage::ItemStorageEnum storage, quint8 row, quint8 col, quint8 rowsTotal, quint8 colsTotal, const ItemsList &items, quint32 plugyPage = 0);
 
     static bool isClassCharm(const QByteArray &itemType);
     static bool isClassCharm(ItemInfo *item);
@@ -70,8 +72,24 @@ public:
     static bool canDisenchantIntoArcaneShards(ItemInfo *item);
     static bool canDisenchantIntoSignetOfLearning(ItemInfo *item);
 
+    // item editor data (utils/sigma_data); the containers are empty if the files are missing
+    static QList<TxtPropertyFunctions> *TxtProperties(); // index is the properties.txt row
+    static QHash<uint, SetItemTxt *> *SetItemsTxt();     // key is the set item id
+    static QList<RunewordTxt *> *RunewordsTxt();
+    static QList<AutoMagicTxt *> *AutoMagic();           // index is the automagic.txt row
+    static bool hasItemEditorData();
+    // used only to show roll ranges
+    static QList<AutoMagicTxt *> *MagicPrefixes();       // index is the magicprefix.txt row
+    static QList<AutoMagicTxt *> *MagicSuffixes();       // index is the magicsuffix.txt row
+    static QHash<uint, UniqueItemTxt *> *UniqueItemsTxt(); // key is the unique item id
+    static QList<QualityItemTxt *> *QualityItemsTxt();   // index is the qualityitems.txt row
+
 private:
     static QHash<QByteArray, FullSetInfo> _sets;
+
+    static QByteArray itemEditorFileData(const QString &fileName);
+    static void loadItemEditorBaseData(QHash<QByteArray, ItemBase *> *items);
+    static void loadMagicAffixes(const QString &fileName, QList<AutoMagicTxt *> *affixes);
 
     static QList<QByteArray> stringArrayOfCurrentLineInFile(QIODevice &d);
     static void expandMultilineString(QString *stringToExpand);

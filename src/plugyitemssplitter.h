@@ -22,6 +22,7 @@ public:
     virtual void showItem(ItemInfo *item);
     virtual ItemsList *getItems() { return allOrCurrentPageItems(); }
     virtual bool storeItemInStorage(ItemInfo *item, int storage, bool emitSignal = false);
+    virtual bool storeItemAtCell(ItemInfo *item, int storage, int row, int column, bool emitSignal = false);
     virtual void addItemToList(ItemInfo *item, bool emitSignal = true);
     void addItemsToLastPage(const ItemsList &items, Enums::ItemStorage::ItemStorageEnum storage);
     void clearItemsInCurrentStorage();
@@ -64,6 +65,8 @@ protected:
 
     virtual bool isItemInCurrentStorage(ItemInfo *item) const;
     virtual void removeItemFromModel(ItemInfo *item);
+    virtual ItemsList itemsInView() const { return _pagedItems; }
+    virtual quint32 pageInView() const { return currentPage(); }
 
     virtual bool shouldAddMoveItemAction() const;
 

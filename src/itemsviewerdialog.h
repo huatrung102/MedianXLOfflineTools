@@ -108,6 +108,9 @@ private slots:
     void removeCurrentPage();
     void moveItemBetweenStashes(ItemInfo *item);
     void moveCurrentItemsToSharedStash();
+    void createItem() { createItemAt(-1, -1); }
+    void createItemAt(int row, int column); // -1: in the first free space
+    void pasteItemAt(int row, int column);
 
     void adjustHeight(bool isBoxExpanded);
 
@@ -131,12 +134,14 @@ private:
 
     QGroupBox *_stashBox;
     QPushButton *_sortStashButton, *_insertBlankPagesBeforeButton, *_insertBlankPagesAfterButton, *_removeCurrentBlankPage;
+    QPushButton *_createItemButton;
 
     void createLayout();
     void loadSettings();
 
     void itemCountChangedInTab(int tabIndex, int newCount);
     void updateWindowTitle();
+    void addNewItem(ItemInfo *item, int row, int column); // at the cell, else in the first free space of the current tab; deletes the item if there's no space
 
     void updateUpgradeButtonsState();
     void updateStashButtonsState();

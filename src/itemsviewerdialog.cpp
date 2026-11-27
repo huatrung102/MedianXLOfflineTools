@@ -11,6 +11,7 @@
 #include "kexpandablegroupbox.h"
 #include "disenchantpreviewdialog.h"
 #include "stashsortingoptionsdialog.h"
+#include "itemeditordialogs.h"
 
 #include <QTabWidget>
 #include <QHBoxLayout>
@@ -66,6 +67,8 @@ ItemsViewerDialog::ItemsViewerDialog(const QHash<int, bool> &plugyStashesExisten
         connect(splitter, SIGNAL(cubeDeleted(bool)), SLOT(setCubeTabDisabled(bool)));
         connect(splitter, SIGNAL(signetsOfLearningEaten(int)), SIGNAL(signetsOfLearningEaten(int)));
         connect(splitter, SIGNAL(itemMovingBetweenStashes(ItemInfo *)), SLOT(moveItemBetweenStashes(ItemInfo *)));
+        connect(splitter, SIGNAL(addItemRequested(int, int)), SLOT(createItemAt(int, int)));
+        connect(splitter, SIGNAL(pasteItemRequested(int, int)), SLOT(pasteItemAt(int, int)));
 
         if (isPlugyStorageIndex(i))
         {
@@ -113,6 +116,7 @@ ItemsViewerDialog::ItemsViewerDialog(const QHash<int, bool> &plugyStashesExisten
     connect(_applyActionToAllPagesCheckbox, SIGNAL(toggled(bool)), SLOT(applyActionToAllPagesChanged(bool)));
     connect(_tabWidget, SIGNAL(currentChanged(int)), SLOT(tabChanged(int)));
     connect(_moveCurrentItemsToSharedStashButton, SIGNAL(clicked()), SLOT(moveCurrentItemsToSharedStash()));
+    connect(_createItemButton, SIGNAL(clicked()), SLOT(createItem()));
 
     _stashBox->hide();
     _itemManagementWidget->setDisabled(true);
@@ -219,11 +223,21 @@ void ItemsViewerDialog::createLayout()
     vboxLayout->addWidget(_applyActionToAllPagesCheckbox);
     vboxLayout->addWidget(_moveCurrentItemsToSharedStashButton);
 
+    // item editor box setup
+    QGroupBox *itemEditorBox = new QGroupBox(tr("Item editor"), _itemManagementWidget);
+    _createItemButton = new QPushButton(tr("Create set item\nor runeword..."), itemEditorBox);
+    _createItemButton->setToolTip(tr("Creates a set item or a runeword with the best values in the current storage. To edit an item, right-click it."));
+    _createItemButton->setEnabled(ItemDataBase::hasItemEditorData());
+    QVBoxLayout *itemEditorLayout = new QVBoxLayout(itemEditorBox);
+    itemEditorLayout->addWidget(_createItemButton);
+    itemEditorLayout->addStretch();
+
     // item management groupbox layout
     QHBoxLayout *itemManagementBoxLayout = new QHBoxLayout(_itemManagementWidget);
     itemManagementBoxLayout->addWidget(_disenchantBox);
     itemManagementBoxLayout->addLayout(vboxLayout);
     itemManagementBoxLayout->addWidget(_upgradeBox);
+    itemManagementBoxLayout->addWidget(itemEditorBox);
     itemManagementBoxLayout->addStretch();
     itemManagementBoxLayout->addWidget(_stashBox);
 
@@ -659,6 +673,52 @@ void ItemsViewerDialog::moveCurrentItemsToSharedStash()
     curSplitter->clearItemsInCurrentStorage();
     curSplitter->setCurrentStorageHasChanged();
     itemCountChangedInCurrentTab(curSplitter->itemCount());
+}
+
+void ItemsViewerDialog::createItemAt(int row, int column)
+{
+    if (_tabWidget->currentIndex() == GearIndex)
+        return;
+
+    CreateItemDialog dialog(this, row >= 0 && column >= 0);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    if (ItemInfo *item = dialog.takeItem())
+        addNewItem(item, row, column);
+}
+
+void ItemsViewerDialog::pasteItemAt(int row, int column)
+{
+    ItemInfo *copiedItem = ItemsPropertiesSplitter::copiedItem();
+    if (!copiedItem || _tabWidget->currentIndex() == GearIndex)
+        return;
+
+    QString error;
+    ItemInfo *item = ItemEditor::duplicateItem(copiedItem, &error); // every paste is a new item
+    if (!item)
+    {
+        ERROR_BOX(error);
+        return;
+    }
+    addNewItem(item, row, column);
+}
+
+void ItemsViewerDialog::addNewItem(ItemInfo *item, int row, int column)
+{
+    int tab = _tabWidget->currentIndex();
+    int storage = Enums::ItemStorage::metaEnum().value(tab > CubeIndex ? tab + 1 : tab);
+    ItemsPropertiesSplitter *splitter = currentSplitter();
+    if (!splitter->storeItemAtCell(item, storage, row, column, true) && !splitter->storeItemInStorage(item, storage, true))
+    {
+        delete item;
+        ERROR_BOX(tr("There is not enough free space for the new item in the current storage."));
+        return;
+    }
+    splitter->setCellSpanForItem(item);
+    totalItemsIncreasedBy(1);
+    itemCountChangedInTab(tab, splitter->itemCount());
+    showItem(item);
+    updateItemManagementButtonsState();
 }
 
 void ItemsViewerDialog::adjustHeight(bool isBoxExpanded)

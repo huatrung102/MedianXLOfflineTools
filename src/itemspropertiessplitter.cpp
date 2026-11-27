@@ -10,6 +10,8 @@
 #include "characterinfo.hpp"
 #include "progressbarmodal.hpp"
 #include "qd2charrenamer.h"
+#include "itemeditor.h"
+#include "itemeditordialogs.h"
 
 #include <QMenu>
 #include <QInputDialog>
@@ -32,7 +34,8 @@ static const QRegExp kRuneRegExp("r(\\d\\d)");
 static const quint8 HighestRuneKey = 33, kPerfectGrade = 4;
 
 
-ItemsPropertiesSplitter::ItemsPropertiesSplitter(ItemStorageTableView *itemsView, QWidget *parent /*= 0*/) : QSplitter(Qt::Horizontal, parent), _itemsView(itemsView), _propertiesWidget(new PropertiesViewerWidget(parent))
+ItemsPropertiesSplitter::ItemsPropertiesSplitter(ItemStorageTableView *itemsView, QWidget *parent /*= 0*/) : QSplitter(Qt::Horizontal, parent), _itemsView(itemsView), _propertiesWidget(new PropertiesViewerWidget(parent)),
+    _menuCellRow(-1), _menuCellColumn(-1)
 {
     QWidget *leftWidget = new QWidget(this);
 
@@ -211,6 +214,13 @@ void ItemsPropertiesSplitter::updateItems(const ItemsList &newItems)
 
 void ItemsPropertiesSplitter::showContextMenu(const QPoint &pos)
 {
+    QModelIndex clickedCell = _itemsView->indexAt(pos);
+    if (clickedCell.isValid() && !_itemsModel->itemAtIndex(clickedCell))
+    {
+        showEmptyCellMenu(clickedCell, pos);
+        return;
+    }
+
     ItemInfo *item = selectedItem(false);
     if (item)
     {
@@ -334,6 +344,24 @@ void ItemsPropertiesSplitter::showContextMenu(const QPoint &pos)
             connect(personalizeAction, SIGNAL(triggered()), SLOT(personalize()));
             actions << personalizeAction;
         }
+
+        actions << separatorAction();
+        if (ItemEditor::canEdit(item))
+        {
+            QAction *editAction = new QAction(tr("Edit item..."), this);
+            connect(editAction, SIGNAL(triggered()), SLOT(editItem()));
+            actions << editAction;
+
+            if (!ItemEditor::runewordsForItem(item).isEmpty())
+            {
+                QAction *runewordAction = new QAction(tr("Make runeword..."), this);
+                connect(runewordAction, SIGNAL(triggered()), SLOT(makeRuneword()));
+                actions << runewordAction;
+            }
+        }
+        QAction *copyAction = new QAction(tr("Copy item"), this);
+        connect(copyAction, SIGNAL(triggered()), SLOT(copyItem()));
+        actions << copyAction;
 
         actions << separatorAction() << _itemActions[Delete];
 #ifdef DUMP_INFO_ACTION
@@ -593,6 +621,137 @@ void ItemsPropertiesSplitter::personalize()
 //{
 
 //}
+
+void ItemsPropertiesSplitter::editItem()
+{
+    ItemInfo *item = selectedItem();
+    QString error;
+    if (!item)
+        return;
+    if (!ItemEditor::canEdit(item, &error))
+    {
+        ERROR_BOX(error);
+        return;
+    }
+
+    ItemEditorDialog dialog(item, this);
+    if (dialog.exec() != QDialog::Accepted || !dialog.hasChanges())
+        return;
+    if (!ItemEditor::applyEdits(item, dialog.sockets(), dialog.mainStats(), dialog.runewordStats(), &error))
+    {
+        ERROR_BOX(error);
+        return;
+    }
+    itemEdited(item);
+}
+
+void ItemsPropertiesSplitter::makeRuneword()
+{
+    ItemInfo *item = selectedItem();
+    if (!item)
+        return;
+
+    MakeRunewordDialog dialog(item, this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    QString error;
+    RunewordTxt *runeword = dialog.selectedRuneword();
+    if (!runeword || !ItemEditor::makeRuneword(item, runeword, &error))
+    {
+        ERROR_BOX(error.isEmpty() ? tr("No runeword is selected.") : error);
+        return;
+    }
+    itemEdited(item);
+}
+
+namespace
+{
+// owns the item copied with "Copy item" until the app quits
+struct CopiedItemHolder
+{
+    ItemInfo *item;
+
+    CopiedItemHolder() : item(0) {}
+    ~CopiedItemHolder() { delete item; }
+};
+
+CopiedItemHolder &copiedItemHolder()
+{
+    static CopiedItemHolder holder;
+    return holder;
+}
+
+QString shortItemName(ItemInfo *item)
+{
+    QString name;
+    if (item->quality == Enums::ItemQuality::Set && ItemDataBase::Sets()->contains(item->setOrUniqueId))
+        name = ItemDataBase::Sets()->value(item->setOrUniqueId)->itemName;
+    else if (item->quality == Enums::ItemQuality::Unique && ItemDataBase::Uniques()->contains(item->setOrUniqueId))
+        name = ItemDataBase::Uniques()->value(item->setOrUniqueId)->name;
+    else if (item->isRW)
+        name = item->rwName;
+    if (name.isEmpty())
+        if (ItemBase *base = ItemDataBase::Items()->value(item->itemType))
+            name = base->name;
+    ItemDataBase::removeColorCodesFromString(name);
+    return name.replace(QLatin1String("\\n"), QLatin1String(" ")).replace(QLatin1Char('\n'), QLatin1Char(' ')).replace(QLatin1Char('&'), QLatin1String("&&")).trimmed();
+}
+} // namespace
+
+ItemInfo *ItemsPropertiesSplitter::copiedItem()
+{
+    return copiedItemHolder().item;
+}
+
+void ItemsPropertiesSplitter::copyItem()
+{
+    ItemInfo *item = selectedItem();
+    if (!item)
+        return;
+
+    QString error;
+    ItemInfo *copy = ItemEditor::duplicateItem(item, &error); // a snapshot, later changes of the item don't change it
+    if (!copy)
+    {
+        ERROR_BOX(error);
+        return;
+    }
+    delete copiedItemHolder().item;
+    copiedItemHolder().item = copy;
+}
+
+void ItemsPropertiesSplitter::showEmptyCellMenu(const QModelIndex &cell, const QPoint &pos)
+{
+    if (!canAddItems())
+        return;
+
+    _menuCellRow = cell.row();
+    _menuCellColumn = cell.column();
+    QMenu menu(_itemsView);
+    QAction *addAction = menu.addAction(tr("Add item..."), this, SLOT(addItemTriggered()));
+    addAction->setEnabled(ItemDataBase::hasItemEditorData());
+    ItemInfo *copied = copiedItem();
+    QAction *pasteAction = menu.addAction(copied ? tr("Paste item (%1)").arg(shortItemName(copied)) : tr("Paste item"), this, SLOT(pasteItemTriggered()));
+    pasteAction->setEnabled(copied != 0);
+    menu.exec(_itemsView->mapToGlobal(pos));
+}
+
+bool ItemsPropertiesSplitter::storeItemAtCell(ItemInfo *item, int storage, int row, int column, bool emitSignal /*= false*/)
+{
+    if (row < 0 || column < 0 || !ItemDataBase::storeItemAt(item, static_cast<Enums::ItemStorage::ItemStorageEnum>(storage), row, column, ItemsViewerDialog::rowsInStorageAtIndex(storage),
+                                                             ItemsViewerDialog::colsInStorageAtIndex(storage), itemsInView(), pageInView()))
+        return false;
+    addItemToList(item, emitSignal);
+    return true;
+}
+
+void ItemsPropertiesSplitter::itemEdited(ItemInfo *item)
+{
+    _propertiesWidget->showItem(item);
+    itemSelected(_itemsView->currentIndex(), false);
+    _itemsView->viewport()->update();
+    emit itemsChanged();
+}
 
 void ItemsPropertiesSplitter::deleteItemTriggered()
 {

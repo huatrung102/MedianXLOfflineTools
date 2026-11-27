@@ -6,6 +6,7 @@
 #include "colorsmanager.h"
 #include "itemparser.h"
 #include "propertiesdisplaymanager.h"
+#include "itemeditor.h"
 #include "characterinfo.hpp"
 
 #include <QAction>
@@ -107,6 +108,7 @@ void PropertiesViewerWidget::showItem(ItemInfo *item)
     }
 
     ItemBase *itemBase = ItemDataBase::Items()->value(item->itemType);
+    StatRanges ranges = displayedRanges(item);
     ui->socketablesTextEdit->clear();
     if (!item->socketablesInfo.isEmpty())
     {
@@ -115,6 +117,15 @@ void PropertiesViewerWidget::showItem(ItemInfo *item)
         {
             PropertiesMap socketableProps = PropertiesDisplayManager::socketableProperties(socketableItem, itemBase->socketableType);
             PropertiesDisplayManager::addProperties(&allProps, socketableProps);
+            for (PropertiesMap::const_iterator socketableIter = socketableProps.constBegin(); socketableIter != socketableProps.constEnd(); ++socketableIter)
+            {
+                StatRanges::iterator rangeIter = ranges.find(qMakePair(socketableIter.key(), socketableIter.value()->param));
+                if (rangeIter != ranges.end()) // the shown value includes the socketed item's fixed value
+                {
+                    rangeIter->worst += socketableIter.value()->value;
+                    rangeIter->best += socketableIter.value()->value;
+                }
+            }
             html += ItemDataBase::completeItemName(socketableItem, true) + kHtmlLineBreak;
             if (socketableItem->itemType == ItemDataBase::kJewelType)
                 html += qApp->translate(kTranslationContext, "Item Level: %1").arg(socketableItem->ilvl) + kHtmlLineBreak;
@@ -330,16 +341,25 @@ void PropertiesViewerWidget::showItem(ItemInfo *item)
     if (ItemParser::itemTypesInheritFromTypes(itemBase->types, PropertiesDisplayManager::kDamageToUndeadTypes))
     {
         if (ItemProperty *damageToUndeadProp = allProps.value(ItemProperties::DamageToUndead))
+        {
             damageToUndeadProp->value += 50;
+            StatRanges::iterator rangeIter = ranges.find(qMakePair(static_cast<int>(ItemProperties::DamageToUndead), 0u));
+            if (rangeIter != ranges.end())
+            {
+                rangeIter->worst += 50;
+                rangeIter->best += 50;
+            }
+        }
         else
             shouldAddDamageToUndeadInTheBottom = true;
     }
 
+    bool hasRanges = false;
     if (!allProps.isEmpty())
     {
         if (!item->isIdentified)
             itemDescription += htmlStringFromDiabloColorString(qApp->translate(kTranslationContext, "[Unidentified]"), ColorsManager::Red) + kHtmlLineBreak;
-        itemDescription += propertiesToHtml(allProps);
+        itemDescription += propertiesToHtml(allProps, ColorsManager::Blue, &ranges, &hasRanges);
     }
     else if (ItemDataBase::isGenericSocketable(item))
     {
@@ -423,6 +443,10 @@ void PropertiesViewerWidget::showItem(ItemInfo *item)
 
     qDeleteAll(allProps);
 
+    if (hasRanges)
+        itemDescription += kHtmlLineBreak + kHtmlLineBreak + coloredText(tr("[x-y] after a property: the values it can roll on this item.") + kHtmlLineBreak
+                                                                         + tr("Green: maximum. Orange: it can be higher."), ColorsManager::DarkGrey) + kHtmlLineBreak;
+
     renderHtml(ui->allTextEdit, itemDescription);
 
     // awkward way to force center align
@@ -431,9 +455,43 @@ void PropertiesViewerWidget::showItem(ItemInfo *item)
     resize(originalSize);
 }
 
-QString PropertiesViewerWidget::propertiesToHtml(const PropertiesMap &properties, int textColor /*= ColorsManager::Blue*/)
+QString PropertiesViewerWidget::propertiesToHtml(const PropertiesMap &properties, int textColor /*= ColorsManager::Blue*/, const StatRanges *ranges /*= 0*/, bool *hasRanges /*= 0*/)
 {
-    return PropertiesDisplayManager::propertiesToHtml(properties, _item, textColor);
+    return PropertiesDisplayManager::propertiesToHtml(properties, _item, textColor, ranges, hasRanges);
+}
+
+StatRanges PropertiesViewerWidget::displayedRanges(ItemInfo *item) const
+{
+    StatRanges lists[2];
+    ItemEditor::statRanges(item, &lists[0], &lists[1]);
+    const PropertiesMultiMap *props[2] = { &item->props, &item->rwProps };
+
+    // the shown value is the sum of both lists, so its range is known only if every list with the stat has a range for it
+    StatRanges ranges;
+    for (int list = 0; list < 2; ++list)
+    {
+        for (StatRanges::const_iterator it = lists[list].constBegin(); it != lists[list].constEnd(); ++it)
+        {
+            if (ranges.contains(it.key()))
+                continue;
+            bool isKnown = true;
+            StatRange total;
+            for (int other = 0; other < 2; ++other)
+            {
+                StatRanges::const_iterator found = lists[other].constFind(it.key());
+                if (found != lists[other].constEnd())
+                {
+                    total.worst += found.value().worst;
+                    total.best += found.value().best;
+                }
+                else if (getProperty(it.key().first, it.key().second, props[other]))
+                    isKnown = false;
+            }
+            if (isKnown)
+                ranges[it.key()] = total;
+        }
+    }
+    return ranges;
 }
 
 void PropertiesViewerWidget::renderHtml(QTextEdit *textEdit, const QString &description)

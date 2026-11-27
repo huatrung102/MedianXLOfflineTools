@@ -25,7 +25,8 @@ public:
     static void constructPropertyStrings(const PropertiesMultiMap &properties, QMap<quint8, ItemPropertyDisplay> *outDisplayPropertiesMultiMap, bool shouldColor = false, ItemInfo *item = 0);
     static SecondaryDamageUsage secondaryDamageUsage(int secondaryDamageId, int secondaryDamageValue, const PropertiesMultiMap &allProperties, ItemInfo *item);
     static QString propertyDisplay(ItemProperty *propDisplay, int propId, bool shouldColor = false);
-    static QString propertiesToHtml(const PropertiesMultiMap &properties, ItemInfo *item = 0, int textColor = ColorsManager::Blue);
+    // ranges: roll ranges of the item to show after the lines, hasRanges is set to true if a range was shown
+    static QString propertiesToHtml(const PropertiesMultiMap &properties, ItemInfo *item = 0, int textColor = ColorsManager::Blue, const StatRanges *ranges = 0, bool *hasRanges = 0);
 
     static PropertiesMultiMap socketableProperties(ItemInfo *socketableItem, qint8 socketableType);
     static PropertiesMultiMap genericSocketableProperties(ItemInfo *socketableItem, qint8 socketableType);
@@ -37,6 +38,10 @@ public:
     static QStringList weaponDamageBonuses(ItemBase *itemBase);
 
     static const QList<QByteArray> kDamageToUndeadTypes;
+
+private:
+    static QString rangeAnnotation(const ItemPropertyDisplay &line, const PropertiesMultiMap &properties, const StatRanges &ranges);
+    static QString shownRangeText(const ItemProperty *prop, int propId, const StatRange &range); // range in the units of the description
 };
 
 #endif // PROPERTIESDISPLAYMANAGER_H

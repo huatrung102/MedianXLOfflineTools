@@ -64,6 +64,15 @@ public:
     bool shouldDeleteEverything; // is set to false in DupeCheckDialog to prevent crash
     quint16 inscribedNameOffset;
 
+    // bit offsets without 'JM', -1 if absent; set by ItemParser::parseItem() for extended items and used by ItemEditor
+    int socketsNumberOffset;             // where the 4-bit sockets field is (isSocketed == true) or would be inserted
+    int propsOffset, propsEndOffset;     // main property list, end is after the 511 terminator
+    int rwPropsOffset, rwPropsEndOffset; // runeword property list (empty if !isRW); rwPropsEndOffset is the end of the item data
+
+    // affixes (row + 1 in automagic.txt, magicprefix.txt and magicsuffix.txt, 0 if absent); set by ItemParser::parseItem() and used by ItemEditor
+    int autoPrefix;
+    int magicPrefixes[3], magicSuffixes[3]; // magic items use the first ones, rare and crafted items up to 3 of each
+
     ItemInfo() { init(); }
     ItemInfo(const QString &bits) : bitString(bits) { init(); }
     ~ItemInfo() { if (shouldDeleteEverything) { qDeleteAll(props); qDeleteAll(rwProps); qDeleteAll(socketablesInfo); } }
@@ -83,7 +92,9 @@ public:
     }
 
 private:
-    void init() { plugyPage = 0; hasChanged = false; ilvl = 1; variableGraphicIndex = 0; location = row = column = storage = -1; whereEquipped = 0; shouldDeleteEverything = true; }
+    void init() { plugyPage = 0; hasChanged = false; ilvl = 1; variableGraphicIndex = 0; location = row = column = storage = -1; whereEquipped = 0; shouldDeleteEverything = true;
+                  socketsNumberOffset = propsOffset = propsEndOffset = rwPropsOffset = rwPropsEndOffset = -1;
+                  autoPrefix = 0; for (int i = 0; i < 3; ++i) magicPrefixes[i] = magicSuffixes[i] = 0; }
 };
 
 
@@ -101,9 +112,10 @@ struct ItemPropertyDisplay
 {
     QString displayString;
     int priority, propertyId;
+    quint32 param; // of the property the line was made from (used to show its roll range)
 
-    ItemPropertyDisplay() : priority(0), propertyId(0) {}
-    ItemPropertyDisplay(const QString &displayString_, int priority_, int propertyId_) : displayString(displayString_), priority(priority_), propertyId(propertyId_) {}
+    ItemPropertyDisplay() : priority(0), propertyId(0), param(0) {}
+    ItemPropertyDisplay(const QString &displayString_, int priority_, int propertyId_, quint32 param_ = 0) : displayString(displayString_), priority(priority_), propertyId(propertyId_), param(param_) {}
 };
 
 
@@ -173,6 +185,24 @@ struct ItemBase
     quint8 strBonus, dexBonus;
     QList<QByteArray> types;
     qint8 socketableType, classCode;
+
+    // item editor data from itembases.dat, valid if hasEditorData == true
+    bool hasEditorData;
+    quint8 gemSockets, maxSockets1, maxSockets25, maxSockets40; // maxSockets* come from the first item type, by item level 1-25, 26-40, 41+
+    int minDefense, maxDefense;
+    quint8 durability;
+    bool hasNoDurability;
+    quint16 maxStack;
+    quint8 level, levelReq, varInvGfx; // varInvGfx comes from the first item type
+    bool isThrowable;                  // from the first item type
+    quint16 autoPrefixGroup;           // automagic.txt group
+    bool isCompactSave;                // saved as a simple item without properties (gems, runes, potions...)
+    quint8 questFlag;                  // the game's quest column: quest id, 255 for Sigma's special items
+
+    ItemBase() : width(0), height(0), genericType(Enums::ItemTypeGeneric::Unknown), isStackable(false), rlvl(0), rstr(0), rdex(0), is1h2h(false), is2h(false),
+        min1hDmg(0), max1hDmg(0), min2hDmg(0), max2hDmg(0), minThrowDmg(0), maxThrowDmg(0), questId(0), strBonus(0), dexBonus(0), socketableType(-1), classCode(-1),
+        hasEditorData(false), gemSockets(0), maxSockets1(0), maxSockets25(0), maxSockets40(0), minDefense(0), maxDefense(0), durability(0), hasNoDurability(false),
+        maxStack(0), level(0), levelReq(0), varInvGfx(0), isThrowable(false), autoPrefixGroup(0), isCompactSave(false), questFlag(0) {}
 };
 
 struct ItemType
@@ -245,6 +275,90 @@ struct RunewordInfo
     QString name;
 };
 typedef QMultiHash<QByteArray, RunewordInfo *> RunewordHash;
+
+
+// item editor data (see utils/sigma_data)
+
+// one function of a properties.txt row: turns a property into an item stat
+struct TxtPropertyFunction
+{
+    quint8 func, set;
+    qint16 stat, val;
+
+    TxtPropertyFunction() : func(0), set(0), stat(-1), val(0) {}
+};
+typedef QList<TxtPropertyFunction> TxtPropertyFunctions;
+
+// property slot of setitems.txt, runes.txt or automagic.txt; property is a properties.txt row, -1 if the slot is empty
+struct TxtPropertyRoll
+{
+    int property, param, min, max;
+
+    TxtPropertyRoll() : property(-1), param(0), min(0), max(0) {}
+};
+
+struct SetItemTxt
+{
+    QByteArray itemCode;
+    quint16 lvl, lvlReq;
+    quint8 addFunc;                                  // 0: partial bonuses are item properties, else bonus i goes to set list i / 2
+    QList<TxtPropertyRoll> properties, partialBonuses; // 9 and 10 slots
+
+    SetItemTxt() : lvl(0), lvlReq(0), addFunc(0) {}
+};
+
+struct RunewordTxt
+{
+    int index;
+    QByteArray nameKey;
+    quint16 stringId; // saved in runeword items
+    bool isComplete;
+    QList<QByteArray> allowedTypes, excludedTypes, runes;
+    QList<TxtPropertyRoll> properties;
+
+    RunewordTxt() : index(-1), stringId(0), isComplete(false) {}
+};
+
+// row of automagic.txt, magicprefix.txt or magicsuffix.txt
+struct AutoMagicTxt
+{
+    int index; // saved items store index + 1
+    quint16 group;
+    int level, maxLevel, frequency;
+    bool isSpawnable;
+    QList<QByteArray> allowedTypes, excludedTypes;
+    QList<TxtPropertyRoll> properties;
+
+    AutoMagicTxt() : index(-1), group(0), level(0), maxLevel(0), frequency(0), isSpawnable(false) {}
+};
+
+struct UniqueItemTxt
+{
+    QByteArray itemCode;
+    quint16 lvl, lvlReq;
+    QList<TxtPropertyRoll> properties; // 12 slots
+
+    UniqueItemTxt() : lvl(0), lvlReq(0) {}
+};
+
+// bonuses of superior items (qualityitems.txt); saved superior items store the row index
+struct QualityItemTxt
+{
+    QList<TxtPropertyRoll> properties; // 2 slots
+};
+
+// possible values of one item stat as defined by the game data: worst and best roll (best is lower than worst for negative ranges)
+struct StatRange
+{
+    qint64 worst, best;
+
+    StatRange() : worst(0), best(0) {}
+    StatRange(qint64 worst_, qint64 best_) : worst(worst_), best(best_) {}
+
+    bool isFixed() const { return worst == best; }
+    bool isAtBest(qint64 value) const { return best >= worst ? value >= best : value <= best; }
+};
+typedef QMap<QPair<int, quint32>, StatRange> StatRanges; // key is stat id and param
 
 struct SocketableItemInfo
 {

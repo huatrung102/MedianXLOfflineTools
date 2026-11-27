@@ -37,7 +37,8 @@ private:
     ItemInfo *_item;
     QSet<int> _itemMysticOrbs, _rwMysticOrbs;
 
-    QString propertiesToHtml(const PropertiesMap &properties, int textColor = ColorsManager::Blue);
+    QString propertiesToHtml(const PropertiesMap &properties, int textColor = ColorsManager::Blue, const StatRanges *ranges = 0, bool *hasRanges = 0);
+    StatRanges displayedRanges(ItemInfo *item) const; // roll ranges of the item's own properties, shifted by the values of socketed items
     void renderHtml(QTextEdit *textEdit, const QString &description);
 
     void removeMysticOrbsFromProperties(const QSet<int> &mysticOrbs, PropertiesMultiMap *props);

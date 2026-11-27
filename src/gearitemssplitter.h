@@ -29,6 +29,7 @@ public:
 #endif
 
     const QString &currentGearTitle() const { return kButtonNames.at(_currentGearButtonNameIndex); }
+    virtual bool canAddItems() const { return false; } // empty cells are body positions
 
 protected:
     virtual void removeItemFromList(ItemInfo *item, bool emitSignal = true);

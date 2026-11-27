@@ -97,6 +97,7 @@ QHash<QByteArray, ItemBase *> *ItemDataBase::Items()
             item->classCode = data.at(24).toShort();
             allItems[data.at(0)] = item;
         }
+        loadItemEditorBaseData(&allItems);
     }
     return &allItems;
 }
@@ -737,6 +738,21 @@ bool ItemDataBase::storeItemIn(ItemInfo *item, Enums::ItemStorage::ItemStorageEn
     return false;
 }
 
+bool ItemDataBase::storeItemAt(ItemInfo *item, Enums::ItemStorage::ItemStorageEnum storage, quint8 row, quint8 col, quint8 rowsTotal, quint8 colsTotal, const ItemsList &items, quint32 plugyPage /*= 0*/)
+{
+    if (!canStoreItemAt(row, col, item->itemType, items, rowsTotal, colsTotal))
+        return false;
+
+    item->move(row, col, plugyPage);
+    item->storage = storage;
+    item->location = Enums::ItemLocation::Stored;
+    item->whereEquipped = 0; // the item may be a copy of a worn one
+    ReverseBitWriter::replaceValueInBitString(item->bitString, Enums::ItemOffsets::Storage, isInExternalStorage(item) ? Enums::ItemStorage::Stash : storage);
+    ReverseBitWriter::replaceValueInBitString(item->bitString, Enums::ItemOffsets::Location, Enums::ItemLocation::Stored);
+    ReverseBitWriter::replaceValueInBitString(item->bitString, Enums::ItemOffsets::EquipIndex, 0);
+    return true;
+}
+
 bool ItemDataBase::canStoreItemAt(quint8 row, quint8 col, const QByteArray &storeItemType, const ItemsList &items, int rowsTotal, int colsTotal)
 {
     // col is horizontal (x), row is vertical (y)
@@ -819,4 +835,314 @@ bool ItemDataBase::canDisenchantIntoSignetOfLearning(ItemInfo *item)
 bool ItemDataBase::canDisenchant(ItemInfo *item)
 {
     return item && item->location == Enums::ItemLocation::Stored;
+}
+
+
+// item editor data
+
+static QByteArray columnAt(const QList<QByteArray> &data, int column)
+{
+    return column < data.size() ? data.at(column) : QByteArray();
+}
+
+static QList<QByteArray> listAt(const QList<QByteArray> &data, int column)
+{
+    QByteArray s = columnAt(data, column);
+    return s.isEmpty() ? QList<QByteArray>() : s.split(',');
+}
+
+static QList<TxtPropertyRoll> propertyRollsAt(const QList<QByteArray> &data, int firstColumn, int count)
+{
+    QList<TxtPropertyRoll> rolls;
+    for (int i = 0; i < count; ++i)
+    {
+        int column = firstColumn + 4 * i;
+        TxtPropertyRoll roll;
+        QByteArray property = columnAt(data, column);
+        if (!property.isEmpty())
+        {
+            roll.property = property.toInt();
+            roll.param = columnAt(data, column + 1).toInt();
+            roll.min = columnAt(data, column + 2).toInt();
+            roll.max = columnAt(data, column + 3).toInt();
+        }
+        rolls << roll;
+    }
+    return rolls;
+}
+
+QByteArray ItemDataBase::itemEditorFileData(const QString &fileName)
+{
+    QString path = ResourcePathManager::dataPathForFileName(fileName);
+    if (!QFile::exists(path))
+    {
+        qWarning("item editor data file is missing: %s", qPrintable(path));
+        return QByteArray();
+    }
+    return decompressedFileData(path, tr("Item editor data not loaded."));
+}
+
+void ItemDataBase::loadItemEditorBaseData(QHash<QByteArray, ItemBase *> *items)
+{
+    QByteArray fileData = itemEditorFileData("itembases.dat");
+    QBuffer buf(&fileData);
+    if (fileData.isEmpty() || !buf.open(QIODevice::ReadOnly))
+        return;
+    while (!buf.atEnd())
+    {
+        QList<QByteArray> data = stringArrayOfCurrentLineInFile(buf);
+        ItemBase *base = data.size() >= 14 ? items->value(data.at(0)) : 0;
+        if (!base)
+            continue;
+
+        base->hasEditorData = true;
+        base->gemSockets = data.at(1).toUShort();
+        base->maxSockets1 = data.at(2).toUShort();
+        base->maxSockets25 = data.at(3).toUShort();
+        base->maxSockets40 = data.at(4).toUShort();
+        base->minDefense = data.at(5).toInt();
+        base->maxDefense = data.at(6).toInt();
+        base->durability = data.at(7).toUShort();
+        base->hasNoDurability = data.at(8).toUShort();
+        base->maxStack = data.at(9).toUShort();
+        base->level = data.at(10).toUShort();
+        base->levelReq = data.at(11).toUShort();
+        base->varInvGfx = data.at(12).toUShort();
+        base->isThrowable = data.at(13).toUShort();
+        base->autoPrefixGroup = columnAt(data, 14).toUShort();
+        base->isCompactSave = columnAt(data, 15).toUShort();
+        base->questFlag = columnAt(data, 16).toUShort();
+    }
+}
+
+QList<TxtPropertyFunctions> *ItemDataBase::TxtProperties()
+{
+    static QList<TxtPropertyFunctions> properties;
+    static bool isLoaded = false;
+    if (!isLoaded)
+    {
+        isLoaded = true;
+        QByteArray fileData = itemEditorFileData("txtproperties.dat");
+        QBuffer buf(&fileData);
+        if (fileData.isEmpty() || !buf.open(QIODevice::ReadOnly))
+            return &properties;
+        while (!buf.atEnd())
+        {
+            QList<QByteArray> data = stringArrayOfCurrentLineInFile(buf);
+            if (data.isEmpty())
+                continue;
+
+            int index = data.at(0).toInt();
+            while (properties.size() <= index)
+                properties.append(TxtPropertyFunctions());
+            TxtPropertyFunctions functions;
+            for (int column = 1; column + 3 < data.size() + 1; column += 4)
+            {
+                TxtPropertyFunction function;
+                function.func = data.at(column).toUShort();
+                function.stat = columnAt(data, column + 1).toShort();
+                function.val = columnAt(data, column + 2).toShort();
+                function.set = columnAt(data, column + 3).toUShort();
+                if (function.func)
+                    functions << function;
+            }
+            properties[index] = functions;
+        }
+    }
+    return &properties;
+}
+
+QHash<uint, SetItemTxt *> *ItemDataBase::SetItemsTxt()
+{
+    static QHash<uint, SetItemTxt *> setItems;
+    static bool isLoaded = false;
+    if (!isLoaded)
+    {
+        isLoaded = true;
+        QByteArray fileData = itemEditorFileData("setitemprops.dat");
+        QBuffer buf(&fileData);
+        if (fileData.isEmpty() || !buf.open(QIODevice::ReadOnly))
+            return &setItems;
+        while (!buf.atEnd())
+        {
+            QList<QByteArray> data = stringArrayOfCurrentLineInFile(buf);
+            if (data.size() < 5)
+                continue;
+
+            SetItemTxt *setItem = new SetItemTxt;
+            setItem->itemCode = data.at(1);
+            setItem->lvl = data.at(2).toUShort();
+            setItem->lvlReq = data.at(3).toUShort();
+            setItem->addFunc = data.at(4).toUShort();
+            QList<TxtPropertyRoll> rolls = propertyRollsAt(data, 5, 19);
+            setItem->properties = rolls.mid(0, 9);
+            setItem->partialBonuses = rolls.mid(9);
+            setItems[data.at(0).toUInt()] = setItem;
+        }
+    }
+    return &setItems;
+}
+
+QList<RunewordTxt *> *ItemDataBase::RunewordsTxt()
+{
+    static QList<RunewordTxt *> runewords;
+    static bool isLoaded = false;
+    if (!isLoaded)
+    {
+        isLoaded = true;
+        QByteArray fileData = itemEditorFileData("runewordprops.dat");
+        QBuffer buf(&fileData);
+        if (fileData.isEmpty() || !buf.open(QIODevice::ReadOnly))
+            return &runewords;
+        while (!buf.atEnd())
+        {
+            QList<QByteArray> data = stringArrayOfCurrentLineInFile(buf);
+            if (data.size() < 4)
+                continue;
+
+            RunewordTxt *runeword = new RunewordTxt;
+            runeword->index = data.at(0).toInt();
+            runeword->nameKey = data.at(1);
+            runeword->stringId = data.at(2).toUShort();
+            runeword->isComplete = data.at(3).toUShort();
+            runeword->allowedTypes = listAt(data, 4);
+            runeword->excludedTypes = listAt(data, 5);
+            runeword->runes = listAt(data, 6);
+            runeword->properties = propertyRollsAt(data, 7, 13);
+            runewords << runeword;
+        }
+    }
+    return &runewords;
+}
+
+// automagic.dat, magicprefix.dat and magicsuffix.dat have the same columns; rows are in file order, so the list index is the row index
+void ItemDataBase::loadMagicAffixes(const QString &fileName, QList<AutoMagicTxt *> *affixes)
+{
+    QByteArray fileData = itemEditorFileData(fileName);
+    QBuffer buf(&fileData);
+    if (fileData.isEmpty() || !buf.open(QIODevice::ReadOnly))
+        return;
+    while (!buf.atEnd())
+    {
+        QList<QByteArray> data = stringArrayOfCurrentLineInFile(buf);
+        if (data.size() < 6)
+            continue;
+
+        AutoMagicTxt *row = new AutoMagicTxt;
+        row->index = data.at(0).toInt();
+        row->group = data.at(1).toUShort();
+        row->level = data.at(2).toInt();
+        row->maxLevel = data.at(3).toInt();
+        row->isSpawnable = data.at(4).toUShort();
+        row->frequency = data.at(5).toInt();
+        row->allowedTypes = listAt(data, 6);
+        row->excludedTypes = listAt(data, 7);
+        row->properties = propertyRollsAt(data, 8, 3);
+        if (row->index != affixes->size())
+        {
+            qWarning("%s: row %d is out of order, the rest of the file is ignored", qPrintable(fileName), row->index);
+            delete row;
+            return;
+        }
+        *affixes << row;
+    }
+}
+
+QList<AutoMagicTxt *> *ItemDataBase::AutoMagic()
+{
+    static QList<AutoMagicTxt *> autoMagic;
+    static bool isLoaded = false;
+    if (!isLoaded)
+    {
+        isLoaded = true;
+        loadMagicAffixes("automagic.dat", &autoMagic);
+    }
+    return &autoMagic;
+}
+
+QList<AutoMagicTxt *> *ItemDataBase::MagicPrefixes()
+{
+    static QList<AutoMagicTxt *> prefixes;
+    static bool isLoaded = false;
+    if (!isLoaded)
+    {
+        isLoaded = true;
+        loadMagicAffixes("magicprefix.dat", &prefixes);
+    }
+    return &prefixes;
+}
+
+QList<AutoMagicTxt *> *ItemDataBase::MagicSuffixes()
+{
+    static QList<AutoMagicTxt *> suffixes;
+    static bool isLoaded = false;
+    if (!isLoaded)
+    {
+        isLoaded = true;
+        loadMagicAffixes("magicsuffix.dat", &suffixes);
+    }
+    return &suffixes;
+}
+
+QHash<uint, UniqueItemTxt *> *ItemDataBase::UniqueItemsTxt()
+{
+    static QHash<uint, UniqueItemTxt *> uniqueItems;
+    static bool isLoaded = false;
+    if (!isLoaded)
+    {
+        isLoaded = true;
+        QByteArray fileData = itemEditorFileData("uniqueprops.dat");
+        QBuffer buf(&fileData);
+        if (fileData.isEmpty() || !buf.open(QIODevice::ReadOnly))
+            return &uniqueItems;
+        while (!buf.atEnd())
+        {
+            QList<QByteArray> data = stringArrayOfCurrentLineInFile(buf);
+            if (data.size() < 4)
+                continue;
+
+            UniqueItemTxt *uniqueItem = new UniqueItemTxt;
+            uniqueItem->itemCode = data.at(1);
+            uniqueItem->lvl = data.at(2).toUShort();
+            uniqueItem->lvlReq = data.at(3).toUShort();
+            uniqueItem->properties = propertyRollsAt(data, 4, 12);
+            uniqueItems[data.at(0).toUInt()] = uniqueItem;
+        }
+    }
+    return &uniqueItems;
+}
+
+QList<QualityItemTxt *> *ItemDataBase::QualityItemsTxt()
+{
+    static QList<QualityItemTxt *> qualityItems;
+    static bool isLoaded = false;
+    if (!isLoaded)
+    {
+        isLoaded = true;
+        QByteArray fileData = itemEditorFileData("qualityitems.dat");
+        QBuffer buf(&fileData);
+        if (fileData.isEmpty() || !buf.open(QIODevice::ReadOnly))
+            return &qualityItems;
+        while (!buf.atEnd())
+        {
+            QList<QByteArray> data = stringArrayOfCurrentLineInFile(buf);
+            if (data.size() < 12 || data.at(0).toInt() != qualityItems.size())
+                continue;
+
+            QualityItemTxt *row = new QualityItemTxt;
+            row->properties = propertyRollsAt(data, 12, 2);
+            qualityItems << row;
+        }
+    }
+    return &qualityItems;
+}
+
+bool ItemDataBase::hasItemEditorData()
+{
+    if (TxtProperties()->isEmpty() || SetItemsTxt()->isEmpty() || RunewordsTxt()->isEmpty() || AutoMagic()->isEmpty() || !Items())
+        return false;
+    for (QHash<QByteArray, ItemBase *>::const_iterator it = Items()->constBegin(); it != Items()->constEnd(); ++it)
+        if (it.value()->hasEditorData)
+            return true;
+    return false;
 }

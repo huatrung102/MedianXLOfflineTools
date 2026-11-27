@@ -47,6 +47,8 @@ SOURCES += src/main.cpp \
            src/qd2charrenamer.cpp \
            src/enums.cpp \
            src/itemdatabase.cpp \
+           src/itemeditor.cpp \
+           src/itemeditordialogs.cpp \
            src/propertiesviewerwidget.cpp \
            src/itemsviewerdialog.cpp \
            src/itemstoragetablemodel.cpp \
@@ -78,6 +80,8 @@ HEADERS += src/medianxlofflinetools.h \
            src/enums.h \
            src/colorsmanager.h \
            src/itemdatabase.h \
+           src/itemeditor.h \
+           src/itemeditordialogs.h \
            src/structs.h \
            src/propertiesviewerwidget.h \
            src/itemsviewerdialog.h \

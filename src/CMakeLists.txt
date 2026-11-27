@@ -30,6 +30,10 @@ target_sources(MedianXLOfflineTools PRIVATE
 	helpwindowdisplaymanager.h
 	itemdatabase.cpp
 	itemdatabase.h
+	itemeditor.cpp
+	itemeditor.h
+	itemeditordialogs.cpp
+	itemeditordialogs.h
 	itemnamestreewidget.hpp
 	itemparser.cpp
 	itemparser.h

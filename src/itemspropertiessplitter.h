@@ -38,8 +38,13 @@ public:
     void showFirstItem();
     virtual ItemsList *getItems() { return &_allItems; }
     virtual bool storeItemInStorage(ItemInfo *item, int storage, bool emitSignal = false);
+    // stores the item with its top left corner at the cell of the shown storage (PlugY: of the shown page); false if it doesn't fit there
+    virtual bool storeItemAtCell(ItemInfo *item, int storage, int row, int column, bool emitSignal = false);
     virtual void addItemToList(ItemInfo *item, bool emitSignal = true);
     void setCellSpanForItem(ItemInfo *item);
+    virtual bool canAddItems() const { return true; } // items can be added to empty cells (not on the gear tab)
+
+    static ItemInfo *copiedItem(); // the item copied with "Copy item" (0 if none), kept until the app quits; paste a duplicate of it
 
     virtual void clearItemsInCurrentStorage() { setItems(ItemsList()); }
     void setCurrentStorageHasChanged();
@@ -60,6 +65,8 @@ signals:
     void itemsChanged(bool = true); // connect directly to main window's setModified() slot
     void signetsOfLearningEaten(int signets);
     void itemMovingBetweenStashes(ItemInfo *);
+    void addItemRequested(int row, int column);   // "Add item..." on an empty cell
+    void pasteItemRequested(int row, int column); // "Paste item" on an empty cell
 
 protected slots:
     void itemSelected(const QModelIndex &index, bool display = true);
@@ -78,6 +85,11 @@ protected slots:
     void extractShrinesFromVessel();
     void depersonalize();
     void personalize();
+    void editItem();
+    void makeRuneword();
+    void copyItem();
+    void addItemTriggered() { emit addItemRequested(_menuCellRow, _menuCellColumn); }
+    void pasteItemTriggered() { emit pasteItemRequested(_menuCellRow, _menuCellColumn); }
     void deleteItemTriggered();
 #ifdef DUMP_INFO_ACTION
     void dumpInfo(ItemInfo *item = 0, bool shouldShowMsgBox = true);
@@ -104,8 +116,13 @@ protected:
     QHash<ItemAction, QAction *> _itemActions;
     ItemStorageTableModel *_itemsModel;
     ItemsList _allItems;
+    int _menuCellRow, _menuCellColumn; // empty cell of the last context menu
 
     void updateItems(const ItemsList &newItems);
+    void showEmptyCellMenu(const QModelIndex &cell, const QPoint &pos);
+    virtual ItemsList itemsInView() const { return _allItems; } // items of the shown storage (PlugY: of the shown page)
+    virtual quint32 pageInView() const { return 0; }
+    void itemEdited(ItemInfo *item);
     void deleteItem(ItemInfo *item);
     void performDeleteItem(ItemInfo *item, bool emitSignal = true);
     ItemInfo *selectedItem(bool showError = true);

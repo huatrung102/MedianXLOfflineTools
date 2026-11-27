@@ -224,6 +224,15 @@ bool PlugyItemsSplitter::shouldAddMoveItemAction() const
     return (isHcChar && isHcStash) || (!isHcChar && !isHcStash);
 }
 
+bool PlugyItemsSplitter::storeItemAtCell(ItemInfo *item, int storage, int row, int column, bool emitSignal /*= false*/)
+{
+    if (!ItemsPropertiesSplitter::storeItemAtCell(item, storage, row, column, emitSignal))
+        return false;
+    if (currentPage() > _lastNotEmptyPage) // the stash was empty
+        setNewLastPage(currentPage());
+    return true;
+}
+
 bool PlugyItemsSplitter::storeItemInStorage(ItemInfo *item, int storage, bool emitSignal /*= false*/)
 {
     Enums::ItemStorage::ItemStorageEnum storage_ = static_cast<Enums::ItemStorage::ItemStorageEnum>(storage);

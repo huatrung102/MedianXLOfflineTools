@@ -1,0 +1,892 @@
+#index	group	level	maxlevel	spawnable	frequency	itypes	etypes	prop1	par1	min1	max1	prop2	par2	min2	max2	prop3	par3	min3	max3
+0	101	3	23	0	200	armo		76	0	12	18	380	0	1	1
+1	101	5	27	0	190	armo		76	0	18	23	380	0	1	1
+2	101	8	31	0	180	armo		76	0	24	29	380	0	1	1
+3	101	10	35	0	170	armo		76	0	30	35	380	0	1	1
+4	101	12	39	0	160	armo		76	0	35	40	380	0	1	1
+5	101	3	43	0	150	armo		76	0	40	46	380	0	1	1
+6	101	3	47	1	140	armo		76	0	40	50	380	0	1	1
+7	101	15	51	1	130	armo		76	0	52	57	380	0	1	1
+8	101	18	55	1	120	armo		76	0	58	63	380	0	1	1
+9	101	24	59	1	110	armo		76	0	64	69	380	0	1	1
+10	101	27	63	1	100	armo		76	0	69	75	380	0	1	1
+11	101	29	67	1	100	armo		76	0	75	80	380	0	1	1
+12	101	32	71	1	100	armo		76	0	81	86	380	0	1	1
+13	101	34	75	1	100	armo		76	0	87	92	380	0	1	1
+14	101	36	79	1	100	armo		76	0	92	97	380	0	1	1
+15	101	39	83	1	100	armo		76	0	98	103	380	0	1	1
+16	101	41	87	1	100	armo		76	0	104	109	380	0	1	1
+17	101	44	90	1	100	armo		76	0	109	114	380	0	1	1
+18	101	46	90	1	100	armo		76	0	115	120	380	0	1	1
+19	101	48	90	1	100	armo		76	0	121	126	380	0	1	1
+20	101	51	90	1	100	armo		76	0	126	132	380	0	1	1
+21	101	53	90	1	100	armo		76	0	132	137	380	0	1	1
+22	101	56	90	1	100	armo		76	0	138	143	380	0	1	1
+23	101	58	95	1	100	armo		76	0	144	149	380	0	1	1
+24	101	60	0	1	100	armo	aarm	76	0	150	160	380	0	1	1
+25	101	70	0	1	80	armo	aarm	76	0	160	170	380	0	1	1
+26	101	82	0	1	70	armo		76	0	170	180	380	0	1	1
+27	101	90	0	1	50	armo		76	0	180	200	380	0	1	1
+28	101	95	0	1	20	aarm	atrs	76	0	200	200	138	0	20	25	380	0	1	1
+29	101	95	0	1	20	aarm	atrs	76	0	200	200	193	0	20	25	380	0	1	1
+30	101	95	0	1	20	atrs		76	0	200	200	193	0	50	100	380	0	1	1
+31	101	95	0	1	10	atrs		76	0	200	200	138	0	50	100	380	0	1	1
+32	102	6	68	1	100	amul,circ,tors	stor,aarm	83	0	1	1	377	0	1	1
+33	102	48	0	1	80	amul,circ,tors,aglv,abot,ahlm	stor	83	0	2	2	377	0	1	1
+34	102	90	0	1	60	amul,circ,aglv,ahlm		83	0	3	3	377	0	1	1
+35	102	90	0	1	30	ahlm		83	0	4	4	377	0	1	1
+36	102	90	0	1	20	atrs		83	0	5	5	377	0	1	1
+37	102	90	0	0	20	atrs		83	0	6	6	377	0	1	1
+38	102	48	0	1	100	shld	ashd,ishd,basd,azsd,head	83	0	1	1	377	0	1	1
+39	102	90	0	1	40	shld	ashd,ishd,basd,azsd,head	83	0	2	2	377	0	1	1
+40	102	90	0	1	40	ashi		83	0	3	3	377	0	1	1
+41	102	90	0	1	20	ashi		83	0	4	5	377	0	1	1
+42	102	48	0	1	100	ring		83	0	1	1	377	0	1	1
+43	102	8	33	1	100	bow,spea,jave,scep,xbow,azhm,azsd	nxbw,dbow,pspe,aaaa	128	0	1	1	377	0	1	1
+44	102	24	58	1	90	bow,spea,jave,scep,xbow,azhm,azsd	nxbw,dbow,pspe,aaaa	128	0	2	2	377	0	1	1
+45	102	39	83	1	80	bow,spea,jave,scep,xbow,azhm,azsd	nxbw,dbow,pspe,aaaa	128	0	3	3	377	0	1	1
+46	102	84	0	1	70	bow,spea,jave,scep,xbow,azhm,azsd	nxbw,dbow,pspe,aaaa	128	0	4	4	377	0	1	1
+47	102	90	0	1	40	bow,spea,jave,scep,xbow,azhm,azsd	nxbw,dbow,pspe,aaaa	128	0	4	4	377	0	1	1
+48	102	90	0	1	40	aspr		83	0	7	7	377	0	1	1
+49	102	90	0	1	30	aspr		83	0	8	8	377	0	1	1
+50	102	90	0	1	20	aspr		83	0	9	9	377	0	1	1
+51	102	7	30	1	200	elex		83	0	1	1	377	0	1	1
+52	102	30	47	1	180	elex		83	0	2	2	377	0	1	1
+53	102	45	65	1	160	elex		83	0	3	3	377	0	1	1
+54	102	70	0	1	100	elex		83	0	4	4	377	0	1	1
+55	102	85	0	1	50	el2x,elrx	el1x	83	0	5	6	377	0	1	1
+56	102	48	0	1	100	glov,misl	aarm	128	0	1	1	377	0	1	1
+57	102	90	0	1	30	glov,misl	aaaa	128	0	2	2	377	0	1	1
+58	102	7	30	1	200	nagi		127	0	1	1	377	0	1	1
+59	102	17	47	1	180	nagi		127	0	2	2	377	0	1	1
+60	102	28	65	1	160	nagi		127	0	3	3	377	0	1	1
+61	102	38	82	1	140	nagi		127	0	4	5	377	0	1	1
+62	102	68	0	1	120	nagi		127	0	6	7	377	0	1	1
+63	102	90	0	1	100	nagi		127	0	8	8	377	0	1	1
+64	102	95	0	1	20	nagi		127	0	9	10	377	0	1	1
+65	102	8	33	1	200	h2h,ishd,pole	nknf,scyh,nagi,aaaa	127	0	1	1	377	0	1	1
+66	102	24	58	1	180	h2h,ishd,pole	nknf,scyh,nagi,aaaa	127	0	2	2	377	0	1	1
+67	102	39	83	1	160	h2h,ishd,pole	nknf,scyh,nagi,aaaa	127	0	3	3	377	0	1	1
+68	102	68	0	1	100	h2h,ishd,pole	nknf,scyh,nagi,aaaa	127	0	4	4	377	0	1	1
+69	102	90	0	1	30	h2h,ishd,pole	nknf,scyh,nagi,aaaa	127	0	4	4	377	0	1	1
+70	102	48	0	1	100	boot,tkni	aaaa	127	0	1	1	377	0	1	1
+71	102	90	0	1	30	boot,tkni	aaaa	127	0	2	2	377	0	1	1
+72	102	8	33	1	100	bswd,baxe,pole	scyh,nagi,aaaa	126	0	1	1	377	0	1	1
+73	102	24	58	1	100	bswd,baxe,pole	scyh,nagi,aaaa	126	0	2	2	377	0	1	1
+74	102	39	0	1	100	bswd,baxe,pole	scyh,nagi,aaaa	126	0	3	3	377	0	1	1
+75	102	54	0	1	80	bswd,baxe,pole	scyh,nagi,aaaa	126	0	4	4	377	0	1	1
+76	102	90	0	1	60	bswd,baxe,pole	scyh,nagi,aaaa	126	0	4	4	377	0	1	1
+77	102	8	33	1	100	swor,axe,phlm,basd	bswd,baxe,scrd,aaaa	126	0	1	1	377	0	1	1
+78	102	54	0	1	100	swor,axe,phlm,basd	bswd,baxe,scrd,aaaa	126	0	2	2	377	0	1	1
+79	102	90	0	1	30	swor,axe,phlm,basd	bswd,baxe,scrd,aaaa	126	0	3	3	377	0	1	1
+80	102	48	0	1	100	belt	aaaa	126	0	1	1	377	0	1	1
+81	102	90	0	1	30	belt	aaaa	126	0	2	2	377	0	1	1
+82	102	90	0	1	30	ablt		83	0	1	1	377	0	1	1
+83	102	90	0	1	15	ablt		83	0	2	2	377	0	1	1
+84	102	90	0	0	10	ablt		83	0	3	3	377	0	1	1
+85	102	7	30	1	200	dstf,dbow	aaaa	114	0	1	1	377	0	1	1
+86	102	17	47	1	180	dstf,dbow	aaaa	114	0	2	2	377	0	1	1
+87	102	28	65	1	160	dstf,dbow	aaaa	114	0	3	3	377	0	1	1
+88	102	38	82	1	140	dstf,dbow	aaaa	114	0	4	4	377	0	1	1
+89	102	48	0	1	120	dstf,dbow	aaaa	114	0	5	5	377	0	1	1
+90	102	59	0	1	100	dstf,dbow	aaaa	114	0	6	6	377	0	1	1
+91	102	64	0	1	90	dstf,dbow	aaaa	114	0	7	7	377	0	1	1
+92	102	68	0	1	80	dstf	aaaa	114	0	8	8	377	0	1	1
+93	102	73	0	1	70	dstf	aaaa	114	0	9	9	377	0	1	1
+94	102	82	0	1	60	dstf	aaaa	114	0	9	10	377	0	1	1
+95	102	90	0	1	20	dstf	aaaa	114	0	10	11	377	0	1	1
+96	102	8	33	1	100	pelt,axe,knif	nknf,tkni,baxe,aaaa	114	0	1	1	377	0	1	1
+97	102	24	58	1	90	pelt,axe,knif	nknf,tkni,baxe,aaaa	114	0	2	2	377	0	1	1
+98	102	39	0	1	80	pelt,axe,knif	nknf,tkni,baxe,aaaa	114	0	3	3	377	0	1	1
+99	102	54	0	1	70	pelt,axe,knif	nknf,tkni,baxe,aaaa	114	0	4	4	377	0	1	1
+100	102	90	0	1	40	pelt,axe,knif	nknf,tkni,baxe,aaaa	114	0	4	4	377	0	1	1
+101	102	8	33	1	100	club	pclb,pmac,aaaa	114	0	1	1	377	0	1	1
+102	102	28	0	1	100	club	pclb,pmac,aaaa	114	0	2	2	377	0	1	1
+103	102	52	0	1	70	club	pclb,pmac,aaaa	114	0	3	3	377	0	1	1
+104	102	48	0	1	100	shie,misl,glov	ashd,ishd,azsd,head,basd	114	0	1	1	377	0	1	1
+105	102	90	0	1	30	shie,misl,glov	ashd,ishd,azsd,head,basd	114	0	2	2	377	0	1	1
+106	102	8	33	1	50	mace	pmac,aaaa	114	0	1	1	377	0	1	1
+107	102	24	58	1	50	mace	pmac,aaaa	114	0	2	2	377	0	1	1
+108	102	39	0	1	40	mace	pmac,aaaa	114	0	3	3	377	0	1	1
+109	102	54	0	1	30	mace	pmac,aaaa	114	0	4	4	377	0	1	1
+110	102	90	0	1	20	mace	pmac,aaaa	114	0	4	4	377	0	1	1
+111	102	7	30	1	200	nstf,nscy		110	0	1	1	377	0	1	1
+112	102	17	47	1	200	nstf,nscy		110	0	2	2	377	0	1	1
+113	102	28	65	1	200	nstf,nscy		110	0	3	3	377	0	1	1
+114	102	38	82	1	200	nstf,nscy		110	0	4	4	377	0	1	1
+115	102	48	0	1	200	nstf,nscy		110	0	5	5	377	0	1	1
+116	102	59	0	1	180	nstf,nscy		110	0	6	6	377	0	1	1
+117	102	64	0	1	200	nstf		110	0	7	7	377	0	1	1
+118	102	68	0	1	170	nstf		110	0	8	8	377	0	1	1
+119	102	73	0	1	140	nstf		110	0	9	9	377	0	1	1
+120	102	82	0	1	80	nstf		110	0	9	10	377	0	1	1
+121	102	90	0	1	40	nstf		110	0	10	11	377	0	1	1
+122	102	8	33	1	100	wand,head,nxbw,scyh,nknf	nscy,nagi,aaaa	110	0	1	1	377	0	1	1
+123	102	24	58	1	90	wand,head,nxbw,scyh,nknf	nscy,nagi,aaaa	110	0	2	2	377	0	1	1
+124	102	39	83	1	80	wand,head,nxbw,scyh,nknf	nscy,nagi,aaaa	110	0	3	3	377	0	1	1
+125	102	54	0	1	70	wand,head,nxbw,scyh,nknf	nscy,nagi,aaaa	110	0	4	4	377	0	1	1
+126	102	90	0	1	30	wand,head,nxbw,scyh,nknf	nscy,nagi,aaaa	110	0	4	4	377	0	1	1
+127	102	48	0	1	100	boot,xboq,knif	nknf,tkni,aaaa	110	0	1	1	377	0	1	1
+128	102	90	0	1	30	boot,xboq,knif	nknf,tkni,aaaa	110	0	2	2	377	0	1	1
+129	102	8	33	1	100	scep,ashd,pclb,pmac,pham,pspe,pzhm	aaaa	121	0	1	1	377	0	1	1
+130	102	24	58	1	100	scep,ashd,pclb,pmac,pham,pspe,pzhm	aaaa	121	0	2	2	377	0	1	1
+131	102	39	0	1	90	scep,ashd,pclb,pmac,pham,pspe,pzhm	aaaa	121	0	3	3	377	0	1	1
+132	102	54	0	1	80	scep,ashd,pclb,pmac,pham,pspe,pzhm	aaaa	121	0	4	4	377	0	1	1
+133	102	90	0	1	40	scep,ashd,pclb,pmac,pham,pspe,pzhm	aaaa	121	0	4	4	377	0	1	1
+134	102	8	33	1	100	shie	azsd,ishd,head,basd,aaaa	121	0	1	1	377	0	1	1
+135	102	39	0	1	80	shie	azsd,ishd,head,basd,aaaa	121	0	2	2	377	0	1	1
+136	102	90	0	1	40	shie	azsd,ishd,head,basd,aaaa	121	0	3	3	377	0	1	1
+137	102	48	0	1	100	belt	aaaa	121	0	1	1	377	0	1	1
+138	102	90	0	1	30	belt	aaaa	121	0	2	2	377	0	1	1
+139	102	7	30	1	200	staf	dstf,nstf,aaaa	119	0	1	1	377	0	1	1
+140	102	17	47	1	200	staf	dstf,nstf,aaaa	119	0	2	2	377	0	1	1
+141	102	28	65	1	200	staf	dstf,nstf,aaaa	119	0	3	3	377	0	1	1
+142	102	38	82	1	200	staf	dstf,nstf,aaaa	119	0	4	4	377	0	1	1
+143	102	48	90	1	180	staf	dstf,nstf,aaaa	119	0	5	5	377	0	1	1
+144	102	59	0	1	200	staf	dstf,nstf,aaaa	119	0	6	6	377	0	1	1
+145	102	64	0	1	170	staf	dstf,nstf,aaaa	119	0	7	7	377	0	1	1
+146	102	68	0	1	140	staf	dstf,nstf,aaaa	119	0	8	8	377	0	1	1
+147	102	73	0	1	130	staf	dstf,nstf,aaaa	119	0	9	9	377	0	1	1
+148	102	82	0	1	80	staf	dstf,nstf,aaaa	119	0	9	10	377	0	1	1
+149	102	90	0	1	20	staf	dstf,nstf,aaaa	119	0	10	11	377	0	1	1
+150	102	73	0	1	130	staf	dstf,nstf,aaaa	83	0	7	7	377	0	1	1
+151	102	82	0	1	80	staf	dstf,nstf,aaaa	83	0	7	8	377	0	1	1
+152	102	90	0	1	20	staf	dstf,nstf	83	0	8	9	377	0	1	1
+153	102	90	0	1	20	anx2		83	0	10	10	377	0	1	1
+154	102	90	0	1	15	anx2		83	0	11	11	377	0	1	1
+155	102	90	0	1	10	anx2		83	0	12	12	377	0	1	1
+156	102	90	0	1	20	anx1		83	0	4	4	377	0	1	1
+157	102	90	0	1	15	anx1		83	0	5	5	377	0	1	1
+158	102	90	0	1	10	anx1		83	0	6	6	377	0	1	1
+159	102	8	33	1	100	orb,stor,scrd		119	0	1	1	377	0	1	1
+160	102	24	58	1	100	orb,stor,scrd		119	0	2	2	377	0	1	1
+161	102	39	0	1	90	orb,stor,scrd		119	0	3	3	377	0	1	1
+162	102	54	0	1	70	orb,stor,scrd		119	0	4	4	377	0	1	1
+163	102	90	0	1	40	orb,scrd		119	0	5	5	377	0	1	1
+164	102	8	33	1	100	crsd	scrd	83	0	1	1	377	0	1	1
+165	102	39	0	1	100	crsd	scrd	83	0	2	2	377	0	1	1
+166	102	90	0	1	50	crsd	scrd	83	0	3	3	377	0	1	1
+167	102	48	0	1	100	glov	aaaa	119	0	1	1	377	0	1	1
+168	102	90	0	1	30	glov	aaaa	119	0	2	2	377	0	1	1
+169	103	7	30	0	100	tors,belt,spea,pelt,ashd,basd,azsd	aaaa	112	0	5	5	377	0	1	1
+170	103	17	47	0	100	tors,belt,spea,pelt,ashd,basd,azsd	aaaa	112	0	10	10	377	0	1	1
+171	103	7	65	1	100	tors,belt,spea,pelt,ashd,basd,azsd	aaaa	112	0	15	15	377	0	1	1
+172	103	38	82	1	100	tors,belt,spea,pelt,ashd,basd,azsd	aaaa	112	0	20	20	377	0	1	1
+173	103	48	90	1	100	tors,belt,spea,pelt,ashd,basd,azsd	aaaa	112	0	25	25	377	0	1	1
+174	103	59	0	1	80	tors,belt,spea,pelt,ashd,basd,azsd	aaaa	112	0	30	30	377	0	1	1
+175	103	69	0	1	70	tors,belt,spea,pelt,ashd,basd,azsd	aaaa	112	0	35	35	377	0	1	1
+176	103	82	0	1	40	tors,belt,spea,pelt,ashd,basd,azsd	aaaa	112	0	40	40	377	0	1	1
+177	103	12	38	0	100	glov,amul,boot,pzhm	aaaa	112	0	5	5	377	0	1	1
+178	103	25	61	0	100	glov,amul,boot,pzhm	aaaa	112	0	10	10	377	0	1	1
+179	103	7	83	1	100	glov,amul,boot,pzhm	aaaa	112	0	15	15	377	0	1	1
+180	103	52	0	1	100	glov,amul,boot,pzhm	aaaa	112	0	20	20	377	0	1	1
+181	103	20	51	1	100	ring	aaaa	112	0	5	5	377	0	1	1
+182	103	37	81	1	100	ring	aaaa	112	0	10	10	377	0	1	1
+183	104	7	30	0	100	shld,scep	aaaa	136	0	5	5	377	0	1	1
+184	104	17	47	0	100	shld,scep	aaaa	136	0	10	10	377	0	1	1
+185	104	28	65	0	100	shld,scep	aaaa	136	0	15	15	377	0	1	1
+186	104	7	82	1	100	shld,scep	aaaa	136	0	20	20	377	0	1	1
+187	104	48	90	1	100	shld,scep	aaaa	136	0	25	25	377	0	1	1
+188	104	59	0	1	80	shld,scep	aaaa	136	0	30	30	377	0	1	1
+189	104	82	0	1	70	shld,scep	aaaa	136	0	35	35	377	0	1	1
+190	104	90	0	1	40	shld,scep	aaaa	136	0	40	40	377	0	1	1
+191	104	12	38	0	100	glov,amul,pzhm	aaaa	136	0	5	5	377	0	1	1
+192	104	25	61	0	100	glov,amul,pzhm	aaaa	136	0	10	10	377	0	1	1
+193	104	12	83	1	100	glov,amul,pzhm	aaaa	136	0	15	15	377	0	1	1
+194	104	52	0	1	100	glov,amul,pzhm	aaaa	136	0	20	20	377	0	1	1
+195	104	20	51	0	100	ring	aaaa	136	0	5	5	377	0	1	1
+196	104	16	81	1	100	ring	aaaa	136	0	10	10	377	0	1	1
+197	105	7	30	0	100	staf,wand,orb		18	0	5	5	377	0	1	1
+198	105	17	47	0	100	staf,wand,orb		18	0	10	10	377	0	1	1
+199	105	28	65	0	100	staf,wand,orb		18	0	15	15	377	0	1	1
+200	105	7	82	1	100	staf,wand,orb		18	0	20	20	377	0	1	1
+201	105	48	90	1	100	staf,wand,orb		18	0	25	25	377	0	1	1
+202	105	59	0	1	80	staf,wand,orb	anzz	18	0	30	30	377	0	1	1
+203	105	82	0	1	70	staf,wand,orb	anzz	18	0	35	35	377	0	1	1
+204	105	90	0	1	40	wand,orb	anzz	18	0	50	50	377	0	1	1
+205	105	90	0	1	30	awea	el1x,anzz	18	0	75	75	377	0	1	1
+206	105	12	38	0	100	glov,amul,head,scrd,azsd,nknf	aaaa	18	0	5	5	377	0	1	1
+207	105	25	61	0	100	glov,amul,head,scrd,azsd,nknf	aaaa	18	0	10	10	377	0	1	1
+208	105	12	83	1	100	glov,amul,head,scrd,azsd,nknf	aaaa	18	0	15	15	377	0	1	1
+209	105	52	0	1	80	glov,amul,head,scrd,azsd,nknf	aaaa	18	0	20	20	377	0	1	1
+210	105	20	51	0	100	ring,crsd	scrd,aaaa	18	0	5	5	377	0	1	1
+211	105	16	81	1	100	ring,crsd	scrd,aaaa	18	0	10	10	377	0	1	1
+212	105	90	0	1	60	aarm	atrs	176	0	15	15	377	0	1	1
+213	105	90	0	1	45	aarm	atrs	176	0	20	20	377	0	1	1
+214	105	90	0	1	35	aarm		176	0	25	25	377	0	1	1
+215	105	90	0	1	30	atrs		176	0	35	35	377	0	1	1
+216	105	90	0	1	20	atrs		176	0	40	40	377	0	1	1
+217	110	3	23	0	144	weap	wand,orb,staf,elex	75	0	12	18	380	0	1	1
+218	110	5	27	0	124	weap	wand,orb,staf,elex	75	0	18	23	380	0	1	1
+219	110	8	31	0	104	weap	wand,orb,staf,elex	75	0	24	29	380	0	1	1
+220	110	10	35	0	84	weap	wand,orb,staf,elex	75	0	30	35	380	0	1	1
+221	110	12	39	0	64	weap	wand,orb,staf,elex	75	0	35	40	380	0	1	1
+222	110	15	43	0	44	weap	wand,orb,staf,elex	75	0	41	46	380	0	1	1
+223	110	3	47	1	24	weap	wand,orb,staf,elex	75	0	40	50	380	0	1	1
+224	110	20	51	1	4	weap	wand,orb,staf,elex	75	0	52	57	380	0	1	1
+225	110	22	55	1	240	weap	wand,orb,staf,elex	75	0	58	63	380	0	1	1
+226	110	24	59	1	220	weap	wand,orb,staf,elex	75	0	64	69	380	0	1	1
+227	110	27	63	1	200	weap	wand,orb,staf,elex	75	0	69	75	380	0	1	1
+228	110	29	67	1	200	weap	wand,orb,staf,elex	75	0	75	80	380	0	1	1
+229	110	32	71	1	200	weap	wand,orb,staf,elex	75	0	81	86	380	0	1	1
+230	110	34	75	1	200	weap	wand,orb,staf,elex	75	0	87	92	380	0	1	1
+231	110	36	79	1	200	weap	wand,orb,staf,elex	75	0	92	97	380	0	1	1
+232	110	39	83	1	200	weap	wand,orb,staf,elex	75	0	98	103	380	0	1	1
+233	110	41	87	1	200	weap	wand,orb,staf,elex	75	0	104	109	380	0	1	1
+234	110	44	90	1	200	weap	wand,orb,staf,elex	75	0	109	114	380	0	1	1
+235	110	46	90	1	200	weap	wand,orb,staf,elex	75	0	115	120	380	0	1	1
+236	110	48	90	1	200	weap	wand,orb,staf,elex	75	0	121	126	380	0	1	1
+237	110	51	90	1	200	weap	wand,orb,staf,elex	75	0	126	132	380	0	1	1
+238	110	53	90	1	200	weap	wand,orb,staf,elex	75	0	132	137	380	0	1	1
+239	110	56	90	1	200	weap	wand,orb,staf,elex	75	0	138	143	380	0	1	1
+240	110	58	95	1	200	weap	wand,orb,staf,elex	75	0	144	149	380	0	1	1
+241	110	60	0	1	200	weap	wand,orb,staf,elex,awea	75	0	150	160	380	0	1	1
+242	110	82	0	1	160	weap	wand,orb,staf,elex,awea	75	0	160	170	380	0	1	1
+243	110	82	0	1	140	weap	wand,orb,staf,elex	75	0	170	180	380	0	1	1
+244	110	90	0	1	80	weap	wand,orb,staf,elex	75	0	180	200	380	0	1	1
+245	110	90	0	1	140	astw		75	0	170	200	380	0	1	1
+246	110	90	0	1	40	an1x	anx1,anx2	75	0	200	200	81	0	10	20	380	0	1	1
+247	110	90	0	1	40	an2x,anrx	anx1,anx2	75	0	200	200	81	0	30	40	380	0	1	1
+248	107	8	33	0	100	weap	wand,orb,staf,elex,awea	91	0	1	3	381	0	1	1
+249	107	16	45	0	100	weap	wand,orb,staf,elex,awea	91	0	3	5	381	0	1	1
+250	107	8	57	1	100	weap	wand,orb,staf,elex,awea	91	0	5	7	381	0	1	1
+251	107	22	69	1	100	weap	wand,orb,staf,elex,awea	91	0	8	10	381	0	1	1
+252	107	37	81	1	100	weap	wand,orb,staf,elex,awea	91	0	11	13	381	0	1	1
+253	107	44	90	1	100	weap	wand,orb,staf,elex,awea	91	0	13	15	381	0	1	1
+254	107	52	90	1	100	weap	wand,orb,staf,elex,awea	91	0	16	18	381	0	1	1
+255	107	59	90	1	100	weap	wand,orb,staf,elex,awea	91	0	18	20	381	0	1	1
+256	107	66	95	1	100	weap	wand,orb,staf,elex,awea	91	0	21	30	381	0	1	1
+257	107	73	0	1	100	weap	wand,orb,staf,elex,awea	91	0	31	50	75	0	15	20	381	0	1	1
+258	107	82	0	1	80	weap	wand,orb,staf,elex,awea	91	0	51	75	75	0	25	40	381	0	1	1
+259	107	90	0	1	30	weap	wand,orb,staf,elex,anxx	91	0	85	120	75	0	45	60	381	0	1	1
+260	107	82	0	1	24	an1x	anxx	91	0	100	140	75	0	40	40	381	0	1	1
+261	107	90	0	1	18	an1x	anxx	91	0	130	150	75	0	60	60	381	0	1	1
+262	107	82	0	1	24	an2x,anrx	anxx	91	0	160	180	75	0	100	100	381	0	1	1
+263	107	90	0	1	18	an2x,anrx	anxx	91	0	181	200	75	0	100	100	381	0	1	1
+264	107	6	45	1	100	glov,amul,misl,pzhm,basd,azsd,ishd		91	0	1	2	381	0	1	1
+265	107	20	65	1	100	glov,amul,misl,pzhm,basd,azsd,ishd		91	0	2	3	381	0	1	1
+266	107	40	85	1	100	glov,amul,misl,pzhm,basd,azsd,ishd		91	0	3	4	381	0	1	1
+267	107	52	90	1	100	glov,amul,misl,pzhm,basd,azsd,ishd		91	0	4	5	381	0	1	1
+268	107	64	90	1	100	glov,amul,misl,pzhm,basd,azsd,ishd		91	0	6	7	381	0	1	1
+269	107	76	0	1	100	glov,amul,misl,pzhm,basd,azsd,ishd	aarm	91	0	7	10	381	0	1	1
+270	107	82	0	1	80	glov,amul,misl,pzhm,basd,azsd,ishd		91	0	11	15	381	0	1	1
+271	107	90	0	1	30	glov,amul,misl,pzhm,basd,azsd,ishd		91	0	16	25	381	0	1	1
+272	107	41	0	1	80	ring		91	0	4	7	77	0	8	12	381	0	1	1
+273	107	81	0	1	30	ring		91	0	5	8	77	0	9	14	381	0	1	1
+274	107	1	0	1	0	armo,weap	bow,thro,xbow,circ	91	0	100	100
+275	107	1	0	1	0	armo,weap	bow,thro,xbow,circ	91	0	1	1
+276	109	1	21	0	100	staf,nscy,pspe		92	0	11	20	377	0	1	1
+277	109	5	27	0	100	staf,nscy,pspe		92	0	21	30	377	0	1	1
+278	109	16	46	0	100	staf,nscy,pspe		92	0	31	40	377	0	1	1
+279	109	6	65	1	100	staf,nscy,pspe		92	0	41	50	377	0	1	1
+280	109	28	83	1	100	staf,nscy,pspe		92	0	51	60	377	0	1	1
+281	109	50	90	1	100	staf,nscy,pspe		92	0	61	70	377	0	1	1
+282	109	61	90	1	100	staf,nscy,pspe		92	0	71	80	377	0	1	1
+283	109	75	0	1	100	staf,nscy,pspe	awea	92	0	81	90	377	0	1	1
+284	109	82	0	1	90	staf,nscy,pspe	anzz	92	0	91	100	377	0	1	1
+285	109	90	0	1	50	staf,nscy,pspe	anzz	92	0	110	150	377	0	1	1
+286	109	82	0	1	40	anx2	anzz	92	0	130	180	377	0	1	1
+287	109	90	0	1	30	anx2	anzz	92	0	170	200	377	0	1	1
+288	109	9	34	0	100	amul,crsd,wand,head,scep,circ,azhm		92	0	6	10	377	0	1	1
+289	109	22	55	0	100	amul,crsd,wand,head,scep,circ,azhm		92	0	11	15	377	0	1	1
+290	109	35	77	0	100	amul,crsd,wand,head,scep,circ,azhm		92	0	16	20	377	0	1	1
+291	109	9	90	1	100	amul,crsd,wand,head,scep,circ,azhm		92	0	15	20	377	0	1	1
+292	109	41	90	1	100	amul,crsd,wand,head,scep,circ,azhm		92	0	26	30	377	0	1	1
+293	109	73	0	1	100	amul,crsd,wand,head,scep,circ,azhm	aaaa	92	0	31	40	377	0	1	1
+294	109	82	0	1	90	amul,crsd,wand,head,scep,circ,azhm		92	0	41	50	377	0	1	1
+295	109	82	0	1	60	ahlm,anx1,aglv,abot		92	0	60	70	377	0	1	1
+296	109	90	0	1	50	orb,crsd,wand		92	0	81	100	377	0	1	1
+297	109	90	0	1	30	anx1		92	0	110	130	377	0	1	1
+298	109	25	61	0	100	ring,glov,nknf,ashd,azsd,h2h,club		92	0	3	5	377	0	1	1
+299	109	34	75	0	100	ring,glov,nknf,ashd,azsd,h2h,club		92	0	6	8	377	0	1	1
+300	109	43	90	0	100	ring,glov,nknf,ashd,azsd,h2h,club		92	0	9	11	377	0	1	1
+301	109	52	90	0	100	ring,glov,nknf,ashd,azsd,h2h,club		92	0	12	14	377	0	1	1
+302	109	21	90	1	100	ring,glov,nknf,ashd,azsd,h2h,club		92	0	20	25	377	0	1	1
+303	109	69	0	1	100	ring,glov,nknf,ashd,azsd,h2h,club	aaaa	92	0	21	30	377	0	1	1
+304	110	5	27	0	100	staf		117	0	3	5	390	0	1	1
+305	110	16	46	0	100	staf		117	0	6	8	390	0	1	1
+306	110	28	65	0	100	staf		117	0	8	10	390	0	1	1
+307	110	39	83	0	100	staf		117	0	11	13	390	0	1	1
+308	110	5	90	1	100	staf		117	0	10	15	390	0	1	1
+309	110	40	90	1	100	staf		117	0	16	18	390	0	1	1
+310	110	75	0	1	100	staf	awea	117	0	21	30	390	0	1	1
+311	110	82	0	1	80	staf	anzz	117	0	31	40	390	0	1	1
+312	110	90	0	1	40	staf	anzz	117	0	41	50	390	0	1	1
+313	110	90	0	1	30	anx2	anzz	117	0	51	55	390	0	1	1
+314	110	90	0	1	20	anx2	anzz	117	0	56	65	390	0	1	1
+315	110	9	34	0	100	glov,amul,crsd,wand,head,scep,circ		117	0	1	2	390	0	1	1
+316	110	22	55	0	100	glov,amul,crsd,wand,head,scep,circ		117	0	3	4	390	0	1	1
+317	110	35	77	0	100	glov,amul,crsd,wand,head,scep,circ		117	0	4	5	390	0	1	1
+318	110	48	90	0	100	glov,amul,crsd,wand,head,scep,circ		117	0	6	7	390	0	1	1
+319	110	9	90	1	100	glov,amul,crsd,wand,head,scep,circ		117	0	5	10	390	0	1	1
+320	110	60	0	1	100	glov,amul,crsd,wand,head,scep,circ	awea	117	0	11	20	390	0	1	1
+321	110	90	0	1	25	orb,scep,crsd,wand		117	0	25	30	390	0	1	1
+322	110	90	0	1	20	anx1		117	0	31	35	390	0	1	1
+323	110	90	0	1	15	anx1		117	0	36	40	390	0	1	1
+324	110	9	50	1	100	bshi,qbon		117	0	5	10	390	0	1	1
+325	110	49	0	1	100	bshi,qbon		117	0	10	15	390	0	1	1
+326	110	90	0	1	25	bshi,qbon		117	0	20	30	390	0	1	1
+327	110	25	61	0	100	ring,belt,helm,nscy,nknf,ashd	circ	117	0	1	2	390	0	1	1
+328	110	42	89	0	100	ring,belt,helm,nscy,nknf,ashd	circ	117	0	2	3	390	0	1	1
+329	110	49	90	1	100	ring,belt,helm,nscy,nknf,ashd	circ	117	0	5	10	390	0	1	1
+330	110	82	0	1	100	ring,belt,helm,nscy,nknf,ashd	circ,aaaa	117	0	10	10	390	0	1	1
+331	110	82	0	1	50	ablt,ahlm,aglv,abot		117	0	11	13	390	0	1	1
+332	110	82	0	1	40	ablt,ahlm,aglv,abot		117	0	15	15	390	0	1	1
+333	110	82	0	1	30	ablt,ahlm,aglv,abot		117	0	20	20	390	0	1	1
+334	110	5	27	0	100	orb,pelt,stor,pspe		96	0	3	5	390	0	1	1
+335	110	16	46	0	100	orb,pelt,stor,pspe		96	0	6	8	390	0	1	1
+336	110	28	65	0	100	orb,pelt,stor,pspe		96	0	8	10	390	0	1	1
+337	110	5	83	1	100	orb,pelt,stor,pspe		96	0	11	13	390	0	1	1
+338	110	30	90	1	100	orb,pelt,stor,pspe		96	0	13	15	390	0	1	1
+339	110	61	0	1	100	orb,pelt,stor,pspe		96	0	16	18	390	0	1	1
+340	110	75	0	1	100	orb,pelt,stor,pspe		96	0	18	20	390	0	1	1
+341	110	82	0	1	50	orb,pelt,stor,pspe		96	0	21	30	390	0	1	1
+342	110	90	0	1	40	orb		96	0	41	50	390	0	1	1
+343	110	9	34	0	100	glov,amul,scep,h2h,crsd,ishd		96	0	2	3	390	0	1	1
+344	110	22	55	0	100	glov,amul,scep,h2h,crsd,ishd		96	0	3	4	390	0	1	1
+345	110	35	77	0	100	glov,amul,scep,h2h,crsd,ishd		96	0	5	6	390	0	1	1
+346	110	9	90	1	100	glov,amul,scep,h2h,crsd,ishd		96	0	6	7	390	0	1	1
+347	110	60	0	1	100	glov,amul,scep,h2h,crsd,ishd	aaaa	96	0	8	9	390	0	1	1
+348	110	73	0	1	130	glov,amul,scep,h2h,crsd,ishd	aaaa	96	0	9	10	390	0	1	1
+349	110	82	0	1	40	glov,amul,scep,h2h,crsd,ishd		96	0	11	20	390	0	1	1
+350	110	90	0	1	30	scep,h2h,crsd		96	0	31	40	390	0	1	1
+351	110	90	0	1	25	anx1		96	0	50	60	390	0	1	1
+352	110	9	34	0	100	wand,head,pzhm,pclb,pmac		96	0	2	3	390	0	1	1
+353	110	22	55	0	100	wand,head,pzhm,pclb,pmac		96	0	3	4	390	0	1	1
+354	110	35	77	0	100	wand,head,pzhm,pclb,pmac		96	0	5	6	390	0	1	1
+355	110	9	90	1	100	wand,head,pzhm,pclb,pmac		96	0	6	7	390	0	1	1
+356	110	60	0	1	100	wand,head,pzhm,pclb,pmac		96	0	8	9	390	0	1	1
+357	110	73	0	1	130	wand,head,pzhm,pclb,pmac		96	0	9	10	390	0	1	1
+358	110	82	0	1	40	wand,head,pzhm,pclb,pmac		96	0	11	15	390	0	1	1
+359	110	90	0	1	30	wand,pclb,pmac,pspe		96	0	41	50	390	0	1	1
+360	110	25	61	0	100	ring,belt,helm,nscy,nknf,ashd,club	azhm,pelt,pzhm,aaaa	96	0	1	2	390	0	1	1
+361	110	42	89	0	100	ring,belt,helm,nscy,nknf,ashd,club	azhm,pelt,pzhm,aaaa	96	0	3	4	390	0	1	1
+362	110	21	90	1	100	ring,belt,helm,nscy,nknf,ashd,club	azhm,pelt,pzhm,aaaa	96	0	6	7	390	0	1	1
+363	110	90	0	1	100	ring,belt,helm,nscy,nknf,ashd,club	azhm,pelt,pzhm,aaaa	96	0	8	15	390	0	1	1
+364	110	5	27	0	100	staf		96	0	6	10	390	0	1	1
+365	110	16	46	0	100	staf		96	0	11	15	390	0	1	1
+366	110	28	65	0	100	staf		96	0	16	20	390	0	1	1
+367	110	5	83	1	100	staf		96	0	20	25	390	0	1	1
+368	110	30	0	1	100	staf	awea	96	0	26	30	390	0	1	1
+369	110	61	0	1	100	staf	awea	96	0	31	35	390	0	1	1
+370	110	75	0	1	90	staf	awea	96	0	36	50	390	0	1	1
+371	110	82	0	1	40	staf	anzz	96	0	51	60	390	0	1	1
+372	110	90	0	1	25	staf	anzz	96	0	61	70	390	0	1	1
+373	110	90	0	1	20	anx2	anzz	96	0	80	100	390	0	1	1
+374	110	5	27	0	100	orb,pelt,ashd,stor,pspe		24	0	3	5	390	0	1	1
+375	110	16	46	0	100	orb,pelt,ashd,stor,pspe		24	0	6	8	390	0	1	1
+376	110	28	65	0	100	orb,pelt,ashd,stor,pspe		24	0	8	10	390	0	1	1
+377	110	5	83	1	100	orb,pelt,ashd,stor,pspe		24	0	11	13	390	0	1	1
+378	110	30	90	1	100	orb,pelt,ashd,stor,pspe		24	0	13	15	390	0	1	1
+379	110	61	0	1	100	orb,pelt,ashd,stor,pspe		24	0	16	18	390	0	1	1
+380	110	75	0	1	130	orb,pelt,ashd,stor,pspe		24	0	18	20	390	0	1	1
+381	110	82	0	1	40	orb,pelt,ashd,stor,pspe		24	0	21	30	390	0	1	1
+382	110	90	0	1	30	orb		24	0	41	50	390	0	1	1
+383	110	9	34	0	100	glov,amul,scep,h2h,crsd,ishd		24	0	2	3	390	0	1	1
+384	110	22	55	0	100	glov,amul,scep,h2h,crsd,ishd		24	0	3	4	390	0	1	1
+385	110	35	77	0	100	glov,amul,scep,h2h,crsd,ishd		24	0	5	6	390	0	1	1
+386	110	9	90	1	100	glov,amul,scep,h2h,crsd,ishd		24	0	6	7	390	0	1	1
+387	110	60	0	1	100	glov,amul,scep,h2h,crsd,ishd	aaaa	24	0	8	9	390	0	1	1
+388	110	73	0	1	130	glov,amul,scep,h2h,crsd,ishd	aaaa	24	0	9	10	390	0	1	1
+389	110	82	0	1	40	glov,amul,scep,h2h,crsd,ishd		24	0	11	20	390	0	1	1
+390	110	90	0	1	30	scep,h2h,crsd		24	0	31	40	390	0	1	1
+391	110	90	0	1	25	anx1		24	0	50	60	390	0	1	1
+392	110	9	34	0	100	wand,head,pzhm,azsd,pclb,pmac		24	0	2	3	390	0	1	1
+393	110	22	55	0	100	wand,head,pzhm,azsd,pclb,pmac		24	0	3	4	390	0	1	1
+394	110	35	77	0	100	wand,head,pzhm,azsd,pclb,pmac		24	0	5	6	390	0	1	1
+395	110	9	90	1	100	wand,head,pzhm,azsd,pclb,pmac		24	0	6	7	390	0	1	1
+396	110	60	0	1	100	wand,head,pzhm,azsd,pclb,pmac		24	0	8	9	390	0	1	1
+397	110	73	0	1	130	wand,head,pzhm,azsd,pclb,pmac		24	0	9	10	390	0	1	1
+398	110	82	0	1	40	wand,head,pzhm,azsd,pclb,pmac		24	0	11	15	390	0	1	1
+399	110	90	0	1	30	wand,pclb,pmac,pspe		24	0	41	50	390	0	1	1
+400	110	25	61	0	100	ring,belt,helm,nscy,nknf,club	pelt,pzhm,phlm,pclb,aaaa	24	0	1	2	390	0	1	1
+401	110	42	89	0	100	ring,belt,helm,nscy,nknf,club	pelt,pzhm,phlm,pclb,aaaa	24	0	3	4	390	0	1	1
+402	110	21	90	1	100	ring,belt,helm,nscy,nknf,club	pelt,pzhm,phlm,pclb,aaaa	24	0	6	7	390	0	1	1
+403	110	90	0	1	100	ring,belt,helm,nscy,nknf,club	pelt,pzhm,phlm,pclb,aaaa	24	0	8	15	390	0	1	1
+404	110	5	27	0	100	staf		24	0	6	10	390	0	1	1
+405	110	16	46	0	100	staf		24	0	11	15	390	0	1	1
+406	110	28	65	0	100	staf		24	0	16	20	390	0	1	1
+407	110	5	83	1	100	staf		24	0	20	25	390	0	1	1
+408	110	30	0	1	100	staf	awea	24	0	26	30	390	0	1	1
+409	110	61	0	1	100	staf	awea	24	0	31	35	390	0	1	1
+410	110	75	0	1	90	staf	awea	24	0	36	50	390	0	1	1
+411	110	82	0	1	40	staf	anzz	24	0	51	60	390	0	1	1
+412	110	90	0	1	25	staf	anzz	24	0	61	70	390	0	1	1
+413	110	90	0	1	20	anx2	anzz	24	0	80	100	390	0	1	1
+414	110	5	27	0	100	orb,pelt,stor,pspe		97	0	3	5	390	0	1	1
+415	110	16	46	0	100	orb,pelt,stor,pspe		97	0	6	8	390	0	1	1
+416	110	28	65	0	100	orb,pelt,stor,pspe		97	0	8	10	390	0	1	1
+417	110	5	83	1	100	orb,pelt,stor,pspe		97	0	11	13	390	0	1	1
+418	110	30	90	1	100	orb,pelt,stor,pspe		97	0	13	15	390	0	1	1
+419	110	61	0	1	100	orb,pelt,stor,pspe		97	0	16	18	390	0	1	1
+420	110	75	0	1	130	orb,pelt,stor,pspe		97	0	18	20	390	0	1	1
+421	110	82	0	1	40	orb,pelt,stor,pspe		97	0	21	30	390	0	1	1
+422	110	90	0	1	30	orb		97	0	41	50	390	0	1	1
+423	110	9	34	0	100	glov,amul,scep,h2h,crsd,ishd		97	0	2	3	390	0	1	1
+424	110	22	55	0	100	glov,amul,scep,h2h,crsd,ishd		97	0	3	4	390	0	1	1
+425	110	35	77	0	100	glov,amul,scep,h2h,crsd,ishd		97	0	5	6	390	0	1	1
+426	110	9	90	1	100	glov,amul,scep,h2h,crsd,ishd		97	0	6	7	390	0	1	1
+427	110	60	0	1	100	glov,amul,scep,h2h,crsd,ishd	aaaa	97	0	8	9	390	0	1	1
+428	110	73	0	1	130	glov,amul,scep,h2h,crsd,ishd	aaaa	97	0	9	10	390	0	1	1
+429	110	82	0	1	40	glov,amul,scep,h2h,crsd,ishd		97	0	11	20	390	0	1	1
+430	110	90	0	1	30	scep,h2h,crsd		97	0	31	40	390	0	1	1
+431	110	90	0	1	25	anx1		97	0	50	60	390	0	1	1
+432	110	9	34	0	100	wand,head,pzhm,pclb,pmac,azsd,azhm		97	0	2	3	390	0	1	1
+433	110	22	55	0	100	wand,head,pzhm,pclb,pmac,azsd,azhm		97	0	3	4	390	0	1	1
+434	110	35	77	0	100	wand,head,pzhm,pclb,pmac,azsd,azhm		97	0	5	6	390	0	1	1
+435	110	9	90	1	100	wand,head,pzhm,pclb,pmac,azsd,azhm		97	0	6	7	390	0	1	1
+436	110	60	0	1	100	wand,head,pzhm,pclb,pmac,azsd,azhm		97	0	8	9	390	0	1	1
+437	110	73	0	1	130	wand,head,pzhm,pclb,pmac,azsd,azhm		97	0	9	10	390	0	1	1
+438	110	82	0	1	40	wand,head,pzhm,pclb,pmac,azsd,azhm		97	0	11	15	390	0	1	1
+439	110	90	0	1	30	wand,pclb,pmac,pspe		97	0	41	50	390	0	1	1
+440	110	25	61	0	100	ring,belt,helm,nscy,nknf,ashd,club	pelt,pzhm,azhm,aaaa	97	0	1	2	390	0	1	1
+441	110	42	89	0	100	ring,belt,helm,nscy,nknf,ashd,club	pelt,pzhm,azhm,aaaa	97	0	3	4	390	0	1	1
+442	110	21	90	1	100	ring,belt,helm,nscy,nknf,ashd,club	pelt,pzhm,azhm,aaaa	97	0	6	7	390	0	1	1
+443	110	90	0	1	100	ring,belt,helm,nscy,nknf,ashd,club	pelt,pzhm,azhm,aaaa	97	0	8	15	390	0	1	1
+444	110	5	27	0	100	staf		97	0	6	10	390	0	1	1
+445	110	16	46	0	100	staf		97	0	11	15	390	0	1	1
+446	110	28	65	0	100	staf		97	0	16	20	390	0	1	1
+447	110	5	83	1	100	staf		97	0	20	25	390	0	1	1
+448	110	30	0	1	100	staf	awea	97	0	26	30	390	0	1	1
+449	110	61	0	1	100	staf	awea	97	0	31	35	390	0	1	1
+450	110	75	0	1	90	staf	awea	97	0	36	50	390	0	1	1
+451	110	82	0	1	40	staf	anzz	97	0	51	60	390	0	1	1
+452	110	90	0	1	25	staf	anzz	97	0	61	70	390	0	1	1
+453	110	90	0	1	20	anx2	anzz	97	0	80	100	390	0	1	1
+454	110	5	27	0	100	staf		1	0	6	10	390	0	1	1
+455	110	16	46	0	100	staf		1	0	11	15	390	0	1	1
+456	110	28	65	0	100	staf		1	0	16	20	390	0	1	1
+457	110	5	83	1	100	staf		1	0	20	25	390	0	1	1
+458	110	30	0	1	100	staf	awea	1	0	26	30	390	0	1	1
+459	110	61	0	1	100	staf	awea	1	0	31	35	390	0	1	1
+460	110	75	0	1	90	staf	awea	1	0	36	50	390	0	1	1
+461	110	82	0	1	40	staf	anzz	1	0	51	60	390	0	1	1
+462	110	90	0	1	25	staf	anzz	1	0	61	70	390	0	1	1
+463	110	90	0	1	20	anx2	anzz	1	0	80	100	390	0	1	1
+464	110	9	34	0	100	glov,amul,scep,h2h,crsd,ishd		1	0	2	3	390	0	1	1
+465	110	22	55	0	100	glov,amul,scep,h2h,crsd,ishd		1	0	3	4	390	0	1	1
+466	110	35	77	0	100	glov,amul,scep,h2h,crsd,ishd		1	0	5	6	390	0	1	1
+467	110	9	90	1	100	glov,amul,scep,h2h,crsd,ishd		1	0	6	7	390	0	1	1
+468	110	60	0	1	100	glov,amul,scep,h2h,crsd,ishd	aaaa	1	0	8	9	390	0	1	1
+469	110	73	0	1	130	glov,amul,scep,h2h,crsd,ishd	aaaa	1	0	9	10	390	0	1	1
+470	110	82	0	1	40	glov,amul,scep,h2h,crsd,ishd	anzz	1	0	11	20	390	0	1	1
+471	110	90	0	1	30	scep,h2h,crsd	anzz	1	0	31	40	390	0	1	1
+472	110	90	0	1	25	anx1	anzz	1	0	50	60	390	0	1	1
+473	110	9	34	0	100	wand,head,pzhm,azsd,pclb,pmac,pspe		1	0	2	3	390	0	1	1
+474	110	22	55	0	100	wand,head,pzhm,azsd,pclb,pmac,pspe		1	0	3	4	390	0	1	1
+475	110	35	77	0	100	wand,head,pzhm,azsd,pclb,pmac,pspe		1	0	5	6	390	0	1	1
+476	110	9	90	1	100	wand,head,pzhm,azsd,pclb,pmac,pspe		1	0	6	7	390	0	1	1
+477	110	60	0	1	100	wand,head,pzhm,azsd,pclb,pmac,pspe		1	0	8	9	390	0	1	1
+478	110	73	0	1	130	wand,head,pzhm,azsd,pclb,pmac,pspe		1	0	9	10	390	0	1	1
+479	110	82	0	1	40	wand,head,pzhm,azsd,pclb,pmac,pspe		1	0	11	15	390	0	1	1
+480	110	90	0	1	30	wand,pclb,pmac,pspe		1	0	41	50	390	0	1	1
+481	110	25	61	0	100	ring,belt,helm,nscy,nknf,ashd	pelt,phlm,aaaa	1	0	1	2	390	0	1	1
+482	110	42	89	0	100	ring,belt,helm,nscy,nknf,ashd	pelt,phlm,aaaa	1	0	3	4	390	0	1	1
+483	110	21	90	1	100	ring,belt,helm,nscy,nknf,ashd	pelt,phlm,aaaa	1	0	6	7	390	0	1	1
+484	110	90	0	1	100	ring,belt,helm,nscy,nknf,ashd	pelt,phlm,aaaa	1	0	8	15	390	0	1	1
+485	110	5	27	0	100	pelt,orb,stor,scyh,knif,tkni		27	0	3	5	390	0	1	1
+486	110	16	46	0	100	pelt,orb,stor,scyh,knif,tkni		27	0	6	8	390	0	1	1
+487	110	28	65	0	100	pelt,orb,stor,scyh,knif,tkni		27	0	8	10	390	0	1	1
+488	110	5	83	1	100	pelt,orb,stor,scyh,knif,tkni		27	0	11	13	390	0	1	1
+489	110	30	90	1	100	pelt,orb,stor,scyh,knif,tkni		27	0	13	15	390	0	1	1
+490	110	61	0	1	100	pelt,orb,stor,scyh,knif,tkni		27	0	16	18	390	0	1	1
+491	110	75	0	1	130	pelt,orb,stor,scyh,knif,tkni		27	0	18	20	390	0	1	1
+492	110	82	0	1	40	pelt,orb,stor,scyh,knif,tkni		27	0	21	30	390	0	1	1
+493	110	90	0	1	30	orb		27	0	41	50	390	0	1	1
+494	110	9	34	0	100	glov,amul,scep,h2h,crsd,dbow,ishd		27	0	2	3	390	0	1	1
+495	110	22	55	0	100	glov,amul,scep,h2h,crsd,dbow,ishd		27	0	3	4	390	0	1	1
+496	110	35	77	0	100	glov,amul,scep,h2h,crsd,dbow,ishd		27	0	5	6	390	0	1	1
+497	110	9	90	1	100	glov,amul,scep,h2h,crsd,dbow,ishd		27	0	6	7	390	0	1	1
+498	110	60	0	1	100	glov,amul,scep,h2h,crsd,dbow,ishd	aaaa	27	0	8	9	390	0	1	1
+499	110	73	0	1	130	glov,amul,scep,h2h,crsd,dbow,ishd	aaaa	27	0	9	10	390	0	1	1
+500	110	82	0	1	40	glov,amul,scep,h2h,crsd,dbow,ishd		27	0	11	20	390	0	1	1
+501	110	90	0	1	30	scep,h2h,crsd		27	0	31	40	390	0	1	1
+502	110	90	0	1	25	anx1		27	0	50	60	390	0	1	1
+503	110	9	34	0	100	pzhm,azsd,pclb,pmac,pspe,phlm,bswd		27	0	2	3	390	0	1	1
+504	110	22	55	0	100	pzhm,azsd,pclb,pmac,pspe,phlm,bswd		27	0	3	4	390	0	1	1
+505	110	35	77	0	100	pzhm,azsd,pclb,pmac,pspe,phlm,bswd		27	0	5	6	390	0	1	1
+506	110	9	90	1	100	pzhm,azsd,pclb,pmac,pspe,phlm,bswd		27	0	6	7	390	0	1	1
+507	110	60	0	1	100	pzhm,azsd,pclb,pmac,pspe,phlm,bswd		27	0	8	9	390	0	1	1
+508	110	73	0	1	130	pzhm,azsd,pclb,pmac,pspe,phlm,bswd		27	0	9	10	390	0	1	1
+509	110	82	0	1	40	pzhm,azsd,pclb,pmac,pspe,phlm,bswd		27	0	11	15	390	0	1	1
+510	110	90	0	1	30	pclb,pmac,pspe,bswd		27	0	41	50	390	0	1	1
+511	110	25	61	0	100	ring,belt,helm,ashd,basd,baxe,club	azhm,pelt,pzhm,aaaa	27	0	1	2	390	0	1	1
+512	110	42	89	0	100	ring,belt,helm,ashd,basd,baxe,club	azhm,pelt,pzhm,aaaa	27	0	3	4	390	0	1	1
+513	110	21	90	1	100	ring,belt,helm,ashd,basd,baxe,club	azhm,pelt,pzhm,aaaa	27	0	6	7	390	0	1	1
+514	110	90	0	1	100	ring,belt,helm,ashd,basd,baxe,club	azhm,pelt,pzhm,aaaa	27	0	8	15	390	0	1	1
+515	110	5	27	0	100	staf		27	0	6	10	390	0	1	1
+516	110	16	46	0	100	staf		27	0	11	15	390	0	1	1
+517	110	28	65	0	100	staf		27	0	16	20	390	0	1	1
+518	110	5	83	1	100	staf		27	0	20	25	390	0	1	1
+519	110	30	0	1	100	staf	awea	27	0	26	30	390	0	1	1
+520	110	61	0	1	100	staf	awea	27	0	31	35	390	0	1	1
+521	110	75	0	1	90	staf	awea	27	0	36	50	390	0	1	1
+522	110	82	0	1	40	staf	anzz	27	0	51	60	390	0	1	1
+523	110	90	0	1	25	staf	anzz	27	0	61	70	390	0	1	1
+524	110	90	0	1	20	anx2	anzz	27	0	80	100	390	0	1	1
+525	111	1	21	0	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	1	15	377	0	1	1
+526	111	6	29	0	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	16	30	377	0	1	1
+527	111	6	37	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	31	45	377	0	1	1
+528	111	16	45	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	46	60	377	0	1	1
+529	111	20	53	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	61	75	377	0	1	1
+530	111	25	61	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	76	90	377	0	1	1
+531	111	30	69	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	91	105	377	0	1	1
+532	111	35	77	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	106	120	377	0	1	1
+533	111	40	85	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	121	135	377	0	1	1
+534	111	44	90	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	136	150	377	0	1	1
+535	111	49	90	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	151	165	377	0	1	1
+536	111	54	90	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	166	180	377	0	1	1
+537	111	59	90	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	181	195	377	0	1	1
+538	111	64	90	1	100	tors,amul,ashd,dbow,spea,basd,elex		107	0	196	210	377	0	1	1
+539	111	68	0	1	80	tors,amul,ashd,dbow,spea,basd,elex	aaaa	107	0	201	300	377	0	1	1
+540	111	82	0	1	60	tors,amul,ashd,dbow,spea,basd,el2x		107	0	301	400	377	0	1	1
+541	111	90	0	1	40	tors,ashd,dbow,spea,basd,el2x		107	0	401	500	377	0	1	1
+542	111	90	0	1	30	atrs,aspr		107	0	501	600	377	0	1	1
+543	111	90	0	1	20	atrs,aspr		107	0	601	700	377	0	1	1
+544	111	1	21	0	100	shld,belt,boot,glov,weap,misl	ashd,dbow,basd,nagi	107	0	1	10	377	0	1	1
+545	111	8	33	0	100	shld,belt,boot,glov,weap,misl	ashd,dbow,basd,nagi	107	0	11	20	377	0	1	1
+546	111	4	45	1	100	shld,belt,boot,glov,weap,misl	ashd,dbow,basd,nagi	107	0	21	30	377	0	1	1
+547	111	23	57	1	100	shld,belt,boot,glov,weap,misl	ashd,dbow,basd,nagi	107	0	31	40	377	0	1	1
+548	111	30	69	1	100	shld,belt,boot,glov,weap,misl	ashd,dbow,basd,nagi	107	0	41	50	377	0	1	1
+549	111	37	81	1	100	shld,belt,boot,glov,weap,misl	ashd,dbow,basd,nagi	107	0	51	60	377	0	1	1
+550	111	44	90	1	100	shld,belt,boot,glov,weap,misl	ashd,dbow,basd,nagi	107	0	61	70	377	0	1	1
+551	111	52	90	1	100	shld,belt,boot,glov,weap,misl	ashd,dbow,basd,nagi	107	0	71	80	377	0	1	1
+552	111	59	0	1	100	shld,belt,boot,glov,weap,misl	ashd,dbow,basd,nagi,aaaa	107	0	111	135	377	0	1	1
+553	111	82	0	1	80	shld,belt,boot,glov,weap,misl	ashd,dbow,basd,nagi	107	0	136	170	377	0	1	1
+554	111	82	0	1	50	ashi,ablt,abot,aglv		107	0	161	190	377	0	1	1
+555	111	82	0	1	40	ashi,ablt,abot,aglv		107	0	191	220	377	0	1	1
+556	111	90	0	1	60	shld	ashd,ishd,basd,azsd,head	107	0	201	300	377	0	1	1
+557	111	90	0	1	40	ashi		107	0	351	400	377	0	1	1
+558	111	1	21	0	100	ring		107	0	1	10	377	0	1	1
+559	111	3	42	1	100	ring		107	0	11	20	377	0	1	1
+560	111	27	63	1	100	ring		107	0	21	30	377	0	1	1
+561	111	40	85	1	100	ring		107	0	31	40	377	0	1	1
+562	111	82	0	1	70	ring		107	0	41	50	377	0	1	1
+563	111	90	0	1	30	ring		107	0	61	75	377	0	1	1
+564	112	2	22	0	100	weap,misl,phlm	staf,wand,orb,elex,awea	105	0	2	2	377	0	1	1
+565	112	13	41	0	100	weap,misl,phlm	staf,wand,orb,elex,awea	105	0	3	3	377	0	1	1
+566	112	24	59	0	100	weap,misl,phlm	staf,wand,orb,elex,awea	105	0	4	4	377	0	1	1
+567	112	3	78	1	100	weap,misl,phlm	staf,wand,orb,elex,awea	105	0	5	5	377	0	1	1
+568	112	47	90	1	100	weap,misl,phlm	staf,wand,orb,elex,awea	105	0	6	6	377	0	1	1
+569	112	58	0	1	100	weap,misl,phlm	staf,wand,orb,elex,awea	105	0	7	7	377	0	1	1
+570	112	82	0	1	80	weap,misl,phlm	staf,wand,orb,elex,anxx	105	0	10	10	377	0	1	1
+571	112	90	0	1	50	weap,misl	staf,wand,orb,elex,anxx	105	0	15	15	377	0	1	1
+572	112	90	0	1	30	awea	anxx	105	0	20	20	377	0	1	1
+573	112	15	43	1	100	ring,glov,belt,basd,azhm,azsd,pzhm		105	0	1	1	377	0	1	1
+574	112	32	73	1	100	ring,glov,belt,basd,azhm,azsd,pzhm		105	0	3	3	377	0	1	1
+575	112	50	0	1	80	ring,glov,belt,basd,azhm,azsd,pzhm		105	0	5	5	377	0	1	1
+576	112	50	0	1	50	aglv,ablt		105	0	7	7	377	0	1	1
+577	113	1	21	0	100	tors,weap		103	0	3	8	377	0	1	1
+578	113	11	37	0	100	tors,weap		103	0	8	13	377	0	1	1
+579	113	20	53	0	100	tors,weap		103	0	13	18	377	0	1	1
+580	113	3	69	1	100	tors,weap		103	0	20	24	377	0	1	1
+581	113	40	85	1	100	tors,weap		103	0	25	28	377	0	1	1
+582	113	49	90	1	100	tors,weap		103	0	28	33	377	0	1	1
+583	113	59	90	1	100	tors,weap		103	0	33	38	377	0	1	1
+584	113	68	0	1	100	tors,weap	el1x,awea	103	0	41	50	377	0	1	1
+585	113	82	0	1	80	tors,weap	el1x,awea	103	0	51	60	377	0	1	1
+586	113	1	21	0	100	ring,glov,belt,helm,misl		103	0	1	3	377	0	1	1
+587	113	11	37	0	100	ring,glov,belt,helm,misl		103	0	3	5	377	0	1	1
+588	113	20	53	0	100	ring,glov,belt,helm,misl		103	0	6	8	377	0	1	1
+589	113	3	69	1	100	ring,glov,belt,helm,misl		103	0	8	10	377	0	1	1
+590	113	40	85	1	100	ring,glov,belt,helm,misl		103	0	11	13	377	0	1	1
+591	113	49	90	1	100	ring,glov,belt,helm,misl		103	0	13	15	377	0	1	1
+592	113	59	90	1	100	ring,glov,belt,helm,misl		103	0	16	18	377	0	1	1
+593	113	68	0	1	100	ring,glov,belt,helm,misl		103	0	18	20	377	0	1	1
+594	113	68	0	1	50	aglv,ablt,ahlm,abot		103	0	30	35	377	0	1	1
+595	113	9	34	0	100	boot		103	0	1	2	377	0	1	1
+596	113	19	50	0	100	boot		103	0	2	3	377	0	1	1
+597	113	9	66	1	100	boot		103	0	5	10	377	0	1	1
+598	113	38	82	1	100	boot		103	0	11	15	377	0	1	1
+599	113	48	0	1	100	boot	aaaa	103	0	16	20	377	0	1	1
+600	114	1	21	0	100	staf,amul,scep,wand,head,stor,pelt		124	0	1	8	377	0	1	1
+601	114	6	29	0	100	staf,amul,scep,wand,head,stor,pelt		124	0	8	15	377	0	1	1
+602	114	11	37	0	100	staf,amul,scep,wand,head,stor,pelt		124	0	16	23	377	0	1	1
+603	114	3	45	1	100	staf,amul,scep,wand,head,stor,pelt		124	0	23	30	377	0	1	1
+604	114	20	53	1	100	staf,amul,scep,wand,head,stor,pelt		124	0	31	38	377	0	1	1
+605	114	25	61	1	100	staf,amul,scep,wand,head,stor,pelt		124	0	38	45	377	0	1	1
+606	114	30	69	1	100	staf,amul,scep,wand,head,stor,pelt		124	0	46	53	377	0	1	1
+607	114	35	77	1	100	staf,amul,scep,wand,head,stor,pelt		124	0	53	60	377	0	1	1
+608	114	40	85	1	100	staf,amul,scep,wand,head,stor,pelt		124	0	61	68	377	0	1	1
+609	114	44	90	1	100	staf,amul,scep,wand,head,stor,pelt		124	0	68	75	377	0	1	1
+610	114	49	90	1	100	staf,amul,scep,wand,head,stor,pelt		124	0	76	83	377	0	1	1
+611	114	54	90	1	100	staf,amul,scep,wand,head,stor,pelt		124	0	83	90	377	0	1	1
+612	114	59	90	1	100	staf,amul,scep,wand,head,stor,pelt		124	0	91	98	377	0	1	1
+613	114	64	90	1	100	staf,amul,scep,wand,head,stor,pelt		124	0	98	105	377	0	1	1
+614	114	68	0	1	80	staf,amul,scep,wand,head,stor,pelt	aaaa	124	0	101	150	377	0	1	1
+615	114	82	0	1	60	staf,amul,scep,wand,head,stor,pelt	anzz	124	0	151	200	377	0	1	1
+616	114	90	0	1	40	staf,amul,scep,wand,head,stor,pelt	anzz	124	0	201	250	377	0	1	1
+617	114	90	0	1	30	anx1	anzz	124	0	251	300	377	0	1	1
+618	114	90	0	1	30	anx2	anzz	124	0	351	400	377	0	1	1
+619	114	1	21	0	100	circ,belt,boot,glov,pzhm,azsd		124	0	1	5	377	0	1	1
+620	114	8	33	0	100	circ,belt,boot,glov,pzhm,azsd		124	0	6	10	377	0	1	1
+621	114	16	45	0	100	circ,belt,boot,glov,pzhm,azsd		124	0	11	15	377	0	1	1
+622	114	3	57	1	100	circ,belt,boot,glov,pzhm,azsd		124	0	16	20	377	0	1	1
+623	114	30	69	1	100	circ,belt,boot,glov,pzhm,azsd		124	0	21	25	377	0	1	1
+624	114	37	81	1	100	circ,belt,boot,glov,pzhm,azsd		124	0	26	30	377	0	1	1
+625	114	44	90	1	100	circ,belt,boot,glov,pzhm,azsd		124	0	31	35	377	0	1	1
+626	114	52	90	1	100	circ,belt,boot,glov,pzhm,azsd		124	0	36	40	377	0	1	1
+627	114	59	0	1	100	circ,belt,boot,glov,pzhm,azsd	aaaa	124	0	41	50	377	0	1	1
+628	114	82	0	1	80	circ,belt,boot,glov,pzhm,azsd		124	0	51	90	377	0	1	1
+629	114	90	0	1	60	circ,belt,boot,glov,pzhm,azsd		124	0	101	125	377	0	1	1
+630	114	90	0	1	40	ablt,ahlm,abot,aglv		124	0	151	170	377	0	1	1
+631	114	1	21	0	100	ring,helm	circ,pzhm,pelt	124	0	1	5	377	0	1	1
+632	114	15	43	0	100	ring,helm	circ,pzhm,pelt	124	0	6	10	377	0	1	1
+633	114	2	66	1	100	ring,helm	circ,pzhm,pelt	124	0	11	15	377	0	1	1
+634	114	42	89	1	100	ring,helm	circ,pzhm,pelt	124	0	16	20	377	0	1	1
+635	114	56	0	1	100	ring,helm	circ,pzhm,pelt,aaaa	124	0	60	75	377	0	1	1
+636	115	2	22	0	100	weap,misl,phlm	staf,wand,orb,elex,anxx	432	0	-10	-10	377	0	1	1
+637	115	13	41	0	100	weap,misl,phlm	staf,wand,orb,elex,anxx	432	0	-10	-10	377	0	1	1
+638	115	24	59	0	100	weap,misl,phlm	staf,wand,orb,elex,anxx	432	0	-10	-10	377	0	1	1
+639	115	2	78	1	100	weap,misl,phlm	staf,wand,orb,elex,anxx	432	0	-10	-10	377	0	1	1
+640	115	25	90	1	100	weap,misl,phlm	staf,wand,orb,elex,anxx	432	0	-13	-13	377	0	1	1
+641	115	58	90	1	100	weap,misl,phlm	staf,wand,orb,elex,anxx	432	0	-16	-16	377	0	1	1
+642	115	69	0	1	100	weap,misl,phlm	staf,wand,orb,elex,anxx	432	0	-20	-20	377	0	1	1
+643	115	90	0	1	80	weap,misl	staf,wand,orb,elex,anxx	432	0	-25	-25	377	0	1	1
+644	115	90	0	1	30	awea	anxx	432	0	-30	-30	377	0	1	1
+645	115	15	43	1	100	ring,glov,belt,basd,azhm,azsd,pzhm		432	0	-5	-5	377	0	1	1
+646	115	32	73	1	100	ring,glov,belt,basd,azhm,azsd,pzhm		432	0	-8	-8	377	0	1	1
+647	115	50	0	1	100	ring,glov,belt,basd,azhm,azsd,pzhm		432	0	-10	-10	377	0	1	1
+648	115	50	0	1	50	aglv,ablt		432	0	-12	-12	377	0	1	1
+649	116	7	30	0	100	boot		44	0	5	5	377	0	1	1
+650	116	17	47	0	100	boot		44	0	5	5	377	0	1	1
+651	116	28	65	0	100	boot		44	0	5	5	377	0	1	1
+652	116	38	82	0	100	boot		44	0	5	5	377	0	1	1
+653	116	48	90	0	100	boot		44	0	5	5	377	0	1	1
+654	116	59	0	0	100	boot	aaaa	44	0	10	10	377	0	1	1
+655	116	69	0	0	70	boot		44	0	15	15	377	0	1	1
+656	116	69	0	0	40	abot		44	0	20	20	377	0	1	1
+657	118	1	21	0	100	shld,tors,pelt		37	0	10	15	377	0	1	1
+658	118	2	43	1	100	shld,tors,pelt		37	0	20	20	377	0	1	1
+659	118	28	66	1	100	shld,tors,pelt		37	0	22	27	377	0	1	1
+660	118	42	89	1	100	shld,tors,pelt		37	0	28	33	377	0	1	1
+661	118	56	0	1	80	shld,tors,pelt		37	0	41	50	377	0	1	1
+662	118	56	0	1	50	ashi,atrs		37	0	70	70	377	0	1	1
+663	118	1	21	0	100	belt,phlm,basd,helm,glov,boot,amul		37	0	6	10	377	0	1	1
+664	118	2	51	1	100	belt,phlm,basd,helm,glov,boot,amul		37	0	15	15	377	0	1	1
+665	118	38	82	1	100	belt,phlm,basd,helm,glov,boot,amul		37	0	16	20	377	0	1	1
+666	118	56	0	1	70	belt,phlm,basd,helm,glov,boot,amul		37	0	25	25	377	0	1	1
+667	118	56	0	1	40	ablt,ahlm,aglv,abot		37	0	35	35	377	0	1	1
+668	119	7	30	0	100	weap,ashd,basd,ishd,azhm	staf,orb,wand,anxx	15	0	5	5	377	0	1	1
+669	119	17	47	0	100	weap,ashd,basd,ishd,azhm	staf,orb,wand,anxx	15	0	10	10	377	0	1	1
+670	119	28	65	0	100	weap,ashd,basd,ishd,azhm	staf,orb,wand,anxx	15	0	15	15	377	0	1	1
+671	119	4	62	1	100	weap,ashd,basd,ishd,azhm	staf,orb,wand,anxx	15	0	20	20	377	0	1	1
+672	119	48	90	1	100	weap,ashd,basd,ishd,azhm	staf,orb,wand,anxx	15	0	25	25	377	0	1	1
+673	119	59	90	1	100	weap,ashd,basd,ishd,azhm	staf,orb,wand,anxx	15	0	30	30	377	0	1	1
+674	119	69	0	1	100	weap,ashd,basd,ishd,azhm	staf,orb,wand,anxx	15	0	40	40	377	0	1	1
+675	119	90	0	1	60	weap,ashd,basd,ishd,azhm	el1x,anxx	15	0	50	50	377	0	1	1
+676	119	90	0	1	30	awea	anxx	15	0	75	75	377	0	1	1
+677	119	12	38	0	100	glov,amul,misl,azsd,helm		15	0	5	5	377	0	1	1
+678	119	10	51	1	100	glov,amul,misl,azsd,helm		15	0	10	10	377	0	1	1
+679	119	39	83	1	100	glov,amul,misl,azsd,helm		15	0	15	15	377	0	1	1
+680	119	52	0	1	70	glov,amul,misl,azsd,helm	aaaa	15	0	25	25	377	0	1	1
+681	119	20	51	1	100	ring		15	0	5	5	377	0	1	1
+682	119	37	81	1	100	ring		15	0	10	10	377	0	1	1
+683	122	1	21	1	100	tors,dstf,ashd,phlm,azsd,elex		93	0	10	100	377	0	1	1
+684	122	8	33	1	100	tors,dstf,ashd,phlm,azsd,elex		93	0	101	200	377	0	1	1
+685	122	16	45	1	100	tors,dstf,ashd,phlm,azsd,elex		93	0	201	300	377	0	1	1
+686	122	23	57	1	100	tors,dstf,ashd,phlm,azsd,elex		93	0	301	400	377	0	1	1
+687	122	30	69	1	100	tors,dstf,ashd,phlm,azsd,elex		93	0	401	500	377	0	1	1
+688	122	37	81	1	100	tors,dstf,ashd,phlm,azsd,elex		93	0	501	600	377	0	1	1
+689	122	44	90	1	100	tors,dstf,ashd,phlm,azsd,elex		93	0	601	700	377	0	1	1
+690	122	52	90	1	100	tors,dstf,ashd,phlm,azsd,elex		93	0	701	800	377	0	1	1
+691	122	59	90	1	100	tors,dstf,ashd,phlm,azsd,elex		93	0	801	900	377	0	1	1
+692	122	66	90	1	100	tors,dstf,ashd,phlm,azsd,elex		93	0	901	1000	377	0	1	1
+693	122	82	0	1	70	tors,dstf,ashd,phlm,azsd,elex		93	0	1500	2000	377	0	1	1
+694	122	82	0	1	40	atrs		93	0	2000	2500	377	0	1	1
+695	122	1	21	1	100	shld,scep,pelt,pzhm,staf	azsd,dstf	93	0	10	50	377	0	1	1
+696	122	8	31	1	100	shld,scep,pelt,pzhm,staf	azsd,dstf	93	0	51	100	377	0	1	1
+697	122	14	42	1	100	shld,scep,pelt,pzhm,staf	azsd,dstf	93	0	101	150	377	0	1	1
+698	122	20	53	1	100	shld,scep,pelt,pzhm,staf	azsd,dstf	93	0	151	200	377	0	1	1
+699	122	27	63	1	100	shld,scep,pelt,pzhm,staf	azsd,dstf	93	0	201	250	377	0	1	1
+700	122	33	74	1	100	shld,scep,pelt,pzhm,staf	azsd,dstf	93	0	251	300	377	0	1	1
+701	122	40	85	1	100	shld,scep,pelt,pzhm,staf	azsd,dstf	93	0	301	350	377	0	1	1
+702	122	46	90	1	100	shld,scep,pelt,pzhm,staf	azsd,dstf	93	0	351	400	377	0	1	1
+703	122	52	90	1	100	shld,scep,pelt,pzhm,staf	azsd,dstf	93	0	401	450	377	0	1	1
+704	122	59	0	1	100	shld,scep,pelt,pzhm,staf	azsd,dstf	93	0	801	1000	377	0	1	1
+705	122	82	0	1	80	shld,scep,pelt,pzhm,staf	azsd,dstf	93	0	1001	1500	377	0	1	1
+706	122	82	0	1	50	ashi,anx1,anx2		93	0	1501	1800	377	0	1	1
+707	122	1	21	1	100	ring,belt,boot,helm	pelt	93	0	10	50	377	0	1	1
+708	122	12	38	1	100	ring,belt,boot,helm	pelt	93	0	51	100	377	0	1	1
+709	122	22	55	1	100	ring,belt,boot,helm	pelt	93	0	101	150	377	0	1	1
+710	122	32	73	1	100	ring,belt,boot,helm	pelt	93	0	151	200	377	0	1	1
+711	122	43	90	1	100	ring,belt,boot,helm	pelt	93	0	201	250	377	0	1	1
+712	122	53	90	1	100	ring,belt,boot,helm	pelt	93	0	251	300	377	0	1	1
+713	122	64	90	1	100	ring,belt,boot,helm	pelt	93	0	301	350	377	0	1	1
+714	122	82	0	1	70	ring,belt,boot,helm	pelt	93	0	701	800	377	0	1	1
+715	122	82	0	1	40	ablt,abot,ahlm		93	0	901	1000	377	0	1	1
+716	122	1	21	0	100	tors,shld,circ	aaaa	159	0	21	40	377	0	1	1
+717	122	10	35	0	100	tors,shld,circ	aaaa	159	0	41	60	377	0	1	1
+718	122	19	50	0	100	tors,shld,circ	aaaa	159	0	61	80	377	0	1	1
+719	122	28	65	0	100	tors,shld,circ	aaaa	159	0	81	100	377	0	1	1
+720	122	36	79	0	100	tors,shld,circ	aaaa	159	0	101	120	377	0	1	1
+721	122	45	90	0	100	tors,shld,circ	aaaa	159	0	121	140	377	0	1	1
+722	122	54	0	0	100	tors,shld,circ	aaaa	159	0	141	160	377	0	1	1
+723	122	63	0	0	100	tors,shld,circ	aaaa	159	0	161	180	377	0	1	1
+724	122	72	0	0	100	tors,shld,circ	aaaa	159	0	181	200	377	0	1	1
+725	122	80	0	0	100	tors,shld,circ	aaaa	159	0	201	400	377	0	1	1
+726	122	1	21	0	100	amul,belt,boot,glov,helm	circ,aaaa	159	0	11	20	377	0	1	1
+727	122	12	39	0	100	amul,belt,boot,glov,helm	circ,aaaa	159	0	21	30	377	0	1	1
+728	122	24	58	0	100	amul,belt,boot,glov,helm	circ,aaaa	159	0	31	40	377	0	1	1
+729	122	35	77	0	100	amul,belt,boot,glov,helm	circ,aaaa	159	0	41	50	377	0	1	1
+730	122	46	90	0	100	amul,belt,boot,glov,helm	circ,aaaa	159	0	51	60	377	0	1	1
+731	122	57	0	0	100	amul,belt,boot,glov,helm	circ,aaaa	159	0	61	70	377	0	1	1
+732	122	68	0	0	100	amul,belt,boot,glov,helm	circ,aaaa	159	0	71	85	377	0	1	1
+733	122	79	0	0	100	amul,belt,boot,glov,helm	circ,aaaa	159	0	86	100	377	0	1	1
+734	122	5	27	0	100	ring		159	0	11	15	377	0	1	1
+735	122	20	53	0	100	ring		159	0	16	20	377	0	1	1
+736	122	36	78	0	100	ring		159	0	21	25	377	0	1	1
+737	123	8	33	0	100	mele	wand,orb,elex,nagi,aaaa	162	0	1	3	377	0	1	1
+738	123	16	45	0	100	mele	wand,orb,elex,nagi,aaaa	162	0	4	7	377	0	1	1
+739	123	6	57	0	100	mele	wand,orb,elex,nagi,aaaa	162	0	7	10	377	0	1	1
+740	123	30	69	0	100	mele	wand,orb,elex,nagi,aaaa	162	0	10	13	377	0	1	1
+741	123	37	81	0	100	mele	wand,orb,elex,nagi,aaaa	162	0	14	17	377	0	1	1
+742	123	44	90	0	100	mele	wand,orb,elex,nagi,aaaa	162	0	17	20	377	0	1	1
+743	123	52	90	0	100	mele	wand,orb,elex,nagi,aaaa	162	0	20	23	377	0	1	1
+744	123	59	90	0	100	mele	wand,orb,elex,nagi,aaaa	162	0	23	26	377	0	1	1
+745	123	66	90	0	100	mele	wand,orb,elex,nagi,aaaa	162	0	27	30	377	0	1	1
+746	123	73	0	0	100	mele	wand,orb,elex,nagi,aaaa	162	0	30	33	377	0	1	1
+747	123	80	0	0	80	mele	wand,orb,elex,nagi,anxx	162	0	33	40	377	0	1	1
+748	123	80	0	0	60	mele	wand,orb,elex,nagi,anxx	162	0	40	50	377	0	1	1
+749	123	80	0	0	40	an1x,an2x	anrx,anxx,anxx,anxx,anxx	162	0	100	100	377	0	1	1
+750	123	16	45	0	100	glov,amul,ishd,azhm,azsd,phlm		162	0	1	3	377	0	1	1
+751	123	4	55	0	100	glov,amul,ishd,azhm,azsd,phlm		162	0	4	5	377	0	1	1
+752	123	40	85	0	100	glov,amul,ishd,azhm,azsd,phlm		162	0	7	10	377	0	1	1
+753	123	52	0	0	100	glov,amul,ishd,azhm,azsd,phlm		162	0	10	15	377	0	1	1
+754	123	64	0	0	80	glov,amul,ishd,azhm,azsd,phlm		162	0	15	20	377	0	1	1
+755	123	64	0	0	50	aglv,ashi		162	0	40	40	377	0	1	1
+756	151	4	32	1	75	jewl		112	0	5	5
+757	151	23	77	1	96	jewl		112	0	10	10
+758	151	46	0	1	77	jewl		112	0	15	15
+759	152	4	32	1	75	jewl		136	0	5	5
+760	152	23	77	1	96	jewl		136	0	10	10
+761	152	46	0	1	77	jewl		136	0	15	15
+762	153	4	32	1	75	jewl		18	0	5	5
+763	153	23	77	1	96	jewl		18	0	10	10
+764	153	46	0	1	77	jewl		18	0	10	10
+765	154	4	32	1	200	jewl		91	0	1	1
+766	154	18	65	1	168	jewl		91	0	1	2
+767	154	51	0	1	166	jewl		91	0	2	3
+768	155	10	44	1	160	jewl		92	0	1	5
+769	155	28	90	1	220	jewl		92	0	6	10
+770	155	49	0	1	243	jewl		92	0	11	15
+771	156	10	44	1	160	jewl		96	0	1	1
+772	156	82	0	1	195	jewl		96	0	1	2
+773	156	10	44	1	160	jewl		24	0	1	1
+774	156	82	0	1	195	jewl		24	0	1	2
+775	156	10	44	1	160	jewl		97	0	1	1
+776	156	82	0	1	195	jewl		97	0	1	2
+777	156	10	44	1	160	jewl		1	0	1	1
+778	156	82	0	1	201	jewl		1	0	1	2
+779	156	10	44	1	160	jewl		27	0	1	1
+780	156	82	0	1	195	jewl		27	0	1	2
+781	157	1	23	1	210	jewl		107	0	11	20
+782	157	16	59	1	234	jewl		107	0	21	30
+783	157	82	0	1	220	jewl		107	0	31	50
+784	159	16	0	1	0	jewl		120	0	1	1
+785	159	1	23	1	210	jewl		120	0	1	1
+786	160	14	56	1	148	jewl		103	0	2	3
+787	160	41	0	1	28	jewl		103	0	3	5
+788	161	1	23	1	210	jewl		124	0	6	10
+789	161	16	59	1	234	jewl		124	0	11	15
+790	161	28	0	1	220	jewl		124	0	16	25
+791	162	4	32	0	75	jewl		44	0	1	1
+792	162	23	77	0	96	jewl		44	0	2	2
+793	162	46	0	0	77	jewl		44	0	3	3
+794	163	8	41	1	180	jewl		93	0	51	75
+795	163	32	0	1	44	jewl		93	0	90	130
+796	165	4	32	1	75	jewl		15	0	5	5
+797	165	28	90	1	110	jewl		15	0	10	10
+798	165	46	0	1	77	jewl		15	0	15	15
+799	166	12	50	0	210	jewl		159	0	11	40
+800	166	39	0	0	136	jewl		159	0	41	100
+801	168	1	23	1	210	jewl		0	0	1	15
+802	168	16	59	1	234	jewl		0	0	16	30
+803	168	28	0	1	220	jewl		0	0	31	50
+804	168	1	48	1	185	jewl		202	0	51	75
+805	168	44	82	1	200	jewl		202	0	76	100
+806	168	81	0	1	190	jewl		202	0	101	150
+807	131	50	80	1	100	elrx		143	0	1	1	377	0	1	1
+808	131	60	0	1	100	elrx		143	0	2	2	377	0	1	1
+809	131	70	0	1	60	elrx		143	0	3	3	377	0	1	1
+810	131	80	0	1	30	elrx	el1x	143	0	4	5	377	0	1	1
+811	132	45	0	1	100	el1x,el2x		16	579	20	8	377	0	1	1
+812	132	60	0	1	100	el1x,el2x		16	579	23	9	377	0	1	1
+813	132	89	0	1	50	el2x		16	579	27	10	377	0	1	1
+814	132	80	0	1	100	el1x,el2x		16	577	10	12	377	0	1	1
+815	132	80	0	1	100	elrx		14	577	1	5	377	0	1	1
+816	132	80	0	0	100	elex		150	1901	15	25	377	0	1	1
+817	132	80	0	1	100	el1x,el2x		16	569	8	20	377	0	1	1
+818	132	80	0	1	100	elrx		14	481	1	25	377	0	1	1
+819	132	80	0	1	100	el1x,el2x		16	481	12	40	377	0	1	1
+820	132	80	0	1	33	el1x,el2x		243	595	100	1	377	0	1	1
+821	132	80	0	1	100	el1x,el2x		16	599	5	20	377	0	1	1
+822	132	80	0	1	33	elrx		14	488	1	42	377	0	1	1
+823	132	80	0	1	100	elex,mw21		150	1568	15	25	377	0	1	1
+824	132	45	0	1	150	elrx		14	579	1	6	377	0	1	1
+825	133	45	0	1	100	elrx		432	0	-20	-20	377	0	1	1
+826	133	80	0	1	100	elrx		432	0	-30	-30	377	0	1	1
+827	134	35	40	1	100	elex		21	0	1	2	377	0	1	1
+828	134	50	60	1	100	elex		21	0	2	3	377	0	1	1
+829	134	65	80	1	100	elex		21	0	3	4	377	0	1	1
+830	134	80	0	1	100	elex		21	0	5	6	377	0	1	1
+831	134	85	0	1	30	elex		21	0	6	7	377	0	1	1
+832	134	90	0	1	30	elex	el1x	21	0	9	10	377	0	1	1
+833	135	20	0	1	100	elex		195	0	1	1	377	0	1	1
+834	135	60	0	1	20	elex		182	0	1	1	377	0	1	1
+835	136	30	60	1	100	elex,misl		49	0	2	3	377	0	1	1
+836	136	50	70	1	100	elex,misl		49	0	4	5	377	0	1	1
+837	136	70	0	1	100	elex,misl		49	0	6	7	377	0	1	1
+838	136	80	0	1	40	elex,misl		49	0	8	10	377	0	1	1
+839	136	90	0	1	40	elex	el1x	49	0	12	15	377	0	1	1
+840	137	20	60	1	100	elex		17	0	1	1	377	0	1	1
+841	137	61	0	1	100	elex		17	0	2	2	377	0	1	1
+842	137	71	0	1	75	elex		17	0	3	3	377	0	1	1
+843	137	91	0	1	50	elex	el1x	17	0	5	5	377	0	1	1
+844	138	2	22	1	100	weap,phlm	elrx,nagi,miss	165	0	3	5	377	0	1	1
+845	138	13	41	1	100	weap,phlm	elrx,nagi,miss	165	0	6	8	377	0	1	1
+846	138	24	59	1	100	weap,phlm	elrx,nagi,miss	165	0	8	10	377	0	1	1
+847	138	36	78	1	100	weap,phlm	elrx,nagi,miss	165	0	11	15	377	0	1	1
+848	138	47	90	1	100	weap	elrx,nagi,miss	165	0	16	23	377	0	1	1
+849	138	58	90	1	100	weap	elrx,nagi,miss	165	0	26	35	377	0	1	1
+850	138	69	0	1	100	weap	elrx,nagi,miss	165	0	41	60	377	0	1	1
+851	139	90	0	1	4	nagi		232	1122	75	75	377	0	1	1
+852	139	90	0	1	5	nagi		39	0	25	25	377	0	1	1
+853	140	90	0	1	10	nagi		131	0	51	100	79	0	30	30	377	0	1	1
+854	140	90	0	1	10	nagi		98	0	51	100	79	0	30	30	377	0	1	1
+855	112	64	0	1	100	misl,ring		143	0	1	2	377	0	1	1
+856	112	90	0	1	10	misl,ring		143	0	3	3	377	0	1	1
+857	115	82	0	1	5	ring		432	0	-10	-10	377	0	1	1
+858	112	64	0	1	50	misl		335	0	3	5	377	0	1	1
+859	112	90	0	1	30	misl		335	0	6	8	377	0	1	1
+860	102	8	33	1	100	bow,xbow	abow,aaaa,nxbw	114	0	1	1	377	0	1	1
+861	102	24	58	1	90	bow,xbow	abow,aaaa,nxbw	114	0	2	2	377	0	1	1
+862	102	39	0	1	80	bow,xbow	abow,aaaa,nxbw	114	0	3	3	377	0	1	1
+863	102	54	0	1	70	bow,xbow	abow,aaaa,nxbw	114	0	4	4	377	0	1	1
+864	102	90	0	1	40	bow,xbow	abow,aaaa,nxbw	114	0	4	4	377	0	1	1
+865	119	90	0	1	130	ashd		401	0	1	1	377	0	1	1
+866	119	90	0	1	140	basd		210	0	1	1	377	0	1	1
+867	110	90	0	1	200	bswd		210	0	1	1	377	0	1	1
+868	132	80	0	1	100	elrx		14	395	4	37	377	0	1	1
+869	107	80	0	1	13	2hax,spea,bow,xbow,pham,scyh,nagi	elex,awea	91	0	151	170	75	0	40	40	381	0	1	1
+870	107	82	0	1	10	2hax,spea,bow,xbow,pham,scyh,nagi	jave,elex	91	0	171	190	75	0	60	60	381	0	1	1
+871	107	90	0	1	7	2hax,spea,bow,xbow,pham,scyh,nagi	jave,elex	91	0	191	220	75	0	80	80	381	0	1	1
+872	107	82	0	1	10	astw	mw22	91	0	171	190	75	0	60	60	381	0	1	1
+873	107	90	0	1	8	astw	mw22	91	0	191	220	75	0	80	80	381	0	1	1
+874	107	90	0	1	10	a2ha,anrx,aspr,astw	anxx	91	0	221	280	75	0	100	100	381	0	1	1
+875	107	90	0	1	8	a2ha,anrx,aspr,astw	anxx	91	0	240	300	75	0	100	100	381	0	1	1
+876	107	82	0	1	10	jave,tkni,taxe,pclb,pmac,axe,swor	bswd,ajav,aaaa,2hax,elex	91	0	121	130	75	0	40	40	381	0	1	1
+877	107	90	0	1	8	jave,tkni,taxe,pclb,pmac,axe,swor	bswd,ajav,aaaa,2hax,elex	91	0	131	140	75	0	60	60	381	0	1	1
+878	107	82	0	1	10	knif,club,mace,scep	elex,aaaa	91	0	121	130	75	0	40	40	381	0	1	1
+879	107	90	0	1	8	knif,club,mace,scep	elex,aaaa	91	0	131	140	75	0	60	60	381	0	1	1
+880	107	82	0	1	10	bswd,2hsd,scrd,hamm,baxe,h2h,ajav	2hbx,elex,aaaa	91	0	131	150	75	0	40	40	381	0	1	1
+881	107	90	0	1	10	bswd,2hsd,scrd,hamm,baxe,h2h	2hbx,elex	91	0	151	170	75	0	40	40	381	0	1	1
+882	107	90	0	1	10	a2hd		91	0	201	230	75	0	40	40	381	0	1	1
+883	107	90	0	1	10	a2hd		91	0	231	260	75	0	40	40	381	0	1	1
+884	107	64	0	1	20	ring		335	0	3	5	377	0	1	1
+885	107	90	0	1	10	ring		335	0	6	8	377	0	1	1
+886	120	72	0	1	85	amul,shld		171	0	10	15	377	0	1	1
+887	120	90	0	1	55	amul,shld		171	0	16	20	377	0	1	1
+888	102	90	0	1	30	taxe	aaaa	126	0	4	4	377	0	1	1
+889	141	90	0	1	100	glov,belt		433	0	10	10	381	0	1	1
+890	141	90	0	1	40	aglv,ablt		433	0	12	12	381	0	1	1

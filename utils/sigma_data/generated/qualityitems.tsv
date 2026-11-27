@@ -1,0 +1,5 @@
+#index	armor	weapon	shield	scepter	wand	staff	bow	boots	gloves	belt	nummods	prop1	par1	min1	max1	prop2	par2	min2	max2
+0	0	1	0	1	0	0	1	0	0	0	1	75	0	35	60
+1	0	1	0	1	0	0	1	0	0	0	2	0	0	50	100	75	0	35	50
+2	1	0	1	0	0	0	0	1	1	1	1	76	0	35	60
+3	1	0	1	0	0	0	0	1	1	1	2	76	0	35	50	17	0	1	1

@@ -84,6 +84,7 @@ public:
     static QHash<uint, UniqueItemTxt *> *UniqueItemsTxt(); // key is the unique item id
     static QList<QualityItemTxt *> *QualityItemsTxt();   // index is the qualityitems.txt row
     static QList<RareNameTxt *> *RareNames();            // index is id - 1
+    static QList<SkillTxt *> *SkillsTxt();               // skills with a name, by id
     static QString rareItemName(ItemInfo *item);         // rare, crafted and honorific items: "First Second", empty if unknown
     static QString rareNameWord(const RareNameTxt *rareName);
 

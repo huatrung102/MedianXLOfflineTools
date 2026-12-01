@@ -1,5 +1,6 @@
 #include "itemeditorpanel.h"
 #include "itemeditorui.h"
+#include "skillpickerdialog.h"
 #include "itemdatabase.h"
 #include "itemparser.h"
 #include "propertiesviewerwidget.h"
@@ -121,6 +122,9 @@ StatValuesEditor::StatValuesEditor(QWidget *parent) : QWidget(parent), _statId(-
     _paramSpinBox = new QSpinBox(this);
     _skillLabel = new QLabel(tr("Skill ID:"), this);
     _skillSpinBox = new QSpinBox(this);
+    _skillPickButton = new QPushButton(tr("Choose..."), this);
+    _skillPickButton->setAutoDefault(false);
+    _skillPickButton->setToolTip(tr("Find the skill by class, kind, damage or name, with pictures"));
     _skillNameLabel = new QLabel(this);
     _levelLabel = new QLabel(tr("Skill level:"), this);
     _levelSpinBox = new QSpinBox(this);
@@ -138,7 +142,8 @@ StatValuesEditor::StatValuesEditor(QWidget *parent) : QWidget(parent), _statId(-
     grid->addWidget(_paramSpinBox, 0, 1);
     grid->addWidget(_skillLabel, 1, 0);
     grid->addWidget(_skillSpinBox, 1, 1);
-    grid->addWidget(_skillNameLabel, 1, 2, 1, 2);
+    grid->addWidget(_skillPickButton, 1, 2);
+    grid->addWidget(_skillNameLabel, 1, 3);
     grid->addWidget(_levelLabel, 2, 0);
     grid->addWidget(_levelSpinBox, 2, 1);
     grid->addWidget(_classLabel, 3, 0);
@@ -183,6 +188,7 @@ StatValuesEditor::StatValuesEditor(QWidget *parent) : QWidget(parent), _statId(-
     connect(_chargesSpinBox, SIGNAL(valueChanged(int)), SLOT(valuesChanged()));
     connect(_classComboBox, SIGNAL(currentIndexChanged(int)), SLOT(valuesChanged()));
     connect(_chargesMaxButton, SIGNAL(clicked()), SLOT(maxButtonClicked()));
+    connect(_skillPickButton, SIGNAL(clicked()), SLOT(chooseSkill()));
     connect(_outsideRangeCheckBox, SIGNAL(toggled(bool)), SLOT(outsideRangeToggled()));
 
     clearStat();
@@ -199,6 +205,7 @@ void StatValuesEditor::setStat(const ItemStat &stat, const StatRanges &ranges, b
     applyLimits();
     _paramSpinBox->setEnabled(canChangeParam);
     _skillSpinBox->setEnabled(canChangeParam);
+    _skillPickButton->setEnabled(canChangeParam && !ItemDataBase::SkillsTxt()->isEmpty());
     _levelSpinBox->setEnabled(canChangeParam);
     _classComboBox->setEnabled(canChangeParam);
     _isSetting = false;
@@ -253,6 +260,7 @@ void StatValuesEditor::setupForStat(int statId, quint32 param, bool keepsParam)
     bool hasSkill = _paramKind == SkillParam || _paramKind == SkillLevelParam;
     _skillLabel->setVisible(hasSkill);
     _skillSpinBox->setVisible(hasSkill);
+    _skillPickButton->setVisible(hasSkill);
     _skillNameLabel->setVisible(hasSkill);
     _levelLabel->setVisible(_paramKind == SkillLevelParam);
     _levelSpinBox->setVisible(_paramKind == SkillLevelParam);
@@ -417,6 +425,15 @@ void StatValuesEditor::maxButtonClicked()
     int field = _maxButtons.indexOf(qobject_cast<QPushButton *>(sender()));
     if (field >= 0)
         _valueSpinBoxes.at(field)->setValue(maximumValue(field, &isItemRange));
+}
+
+void StatValuesEditor::chooseSkill()
+{
+    if (!_skillSpinBox->isEnabled())
+        return;
+    SkillPickerDialog dialog(_skillSpinBox->value(), _skillSpinBox->maximum(), this);
+    if (dialog.exec() == QDialog::Accepted && dialog.selectedSkillId() >= 0)
+        _skillSpinBox->setValue(dialog.selectedSkillId()); // valuesChanged() updates the row
 }
 
 void StatValuesEditor::setMaximum()

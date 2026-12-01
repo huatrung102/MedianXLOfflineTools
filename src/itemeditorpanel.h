@@ -40,6 +40,9 @@ public:
 signals:
     void statChanged();
 
+public slots:
+    void chooseSkill(); // opens SkillPickerDialog for the skill ID
+
 private slots:
     void valuesChanged();
     void maxButtonClicked();
@@ -67,7 +70,7 @@ private:
     QList<QLabel *> _valueLabels, _rangeLabels;
     QList<QSpinBox *> _valueSpinBoxes;
     QList<QPushButton *> _maxButtons;
-    QPushButton *_chargesMaxButton;
+    QPushButton *_chargesMaxButton, *_skillPickButton;
 
     void setupForStat(int statId, quint32 param = 0, bool keepsParam = false);
     void setValues(const ItemStat &stat);

@@ -1,0 +1,1065 @@
+#id	name	class	kinds	elements	aoe	itemskill	icon	reqlevel	maxlevel	items	examples	description
+1	Kick	-1	other		0	0	3	1	0	0		kick target
+2	Throw	-1	other	physical	0	0	5	1	0	0		throw equipped item
+3	Unsummon	-1	other		0	0	7	1	0	0		releases a summoned creature
+4	Left Hand Throw	-1	other		0	0	5	1	0	0		throw left hand item
+5	Left Hand Swing	-1	other		0	0	3	1	0	0		swing left hand weapon
+38	Charged Bolt	-1	other	lightning	0	0	0	1	20	0		
+43	Telekinesis	-1	spell	lightning	0	1	182	1	99	0		pick up items, use objects, and knock back enemies. uses the power of your mind to
+46	Flamefront	-1	spell	fire	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+48	Nova	-1	other	lightning	1	0	24	12	20	1	Hammer of Jholm	creates an electrically charged ring
+66	Amplify Damage	-1	curse		0	0	0	1	99	1	Panthera's Bite	
+90	Iron Golem	2	summon		0	0	164	20	99	0		requires a metallic item on the ground. consume an item to forge a powerful living servant
+119	Flamefront	-1	spell,aura	physical	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+132	Iron Golem	-1	summon		0	0	164	6	20	0		requires a metallic item on the ground. consume an item to forge a powerful living servant
+212	Flamefront	-1	spell	fire	1	0	92	1	0	0		casts a wave of exploding firebolts in front of you
+250	Pestilence	2	spell	poison	1	0	152	5	99	0		usable under melee locks. conjure a vile storm of toxic wrath
+256	Flamestrike	-1	spell	physical,fire	0	0	34	1	0	0		calls down a massive pillar of flames from the sky
+301	Barrage	0	projectile	physical,fire,cold,lightning,magic	1	0	116	5	99	9	The Black Dame; Thorn Branch; Relic	requires a bow or crossbow. fires a storm of arrows in all directions around you
+302	Magic Missiles	0	spell	magic	1	0	66	2	99	6	Hangman; Ras Algethi; Atanna Khan's Dress	fires a wave of multiple homing magic bolts
+304	Balefire	-1	spell	magic	1	0	281	6	99	0		tap into your life force to power a blast of green hellfire
+306	Lava Pit	0	spell	fire	1	0	98	30	99	0		a volcanic lake erupts under your enemies
+307	Spellbind	0	curse		0	0	80	90	99	0		enemies in front of you are petrified
+308	Eldritch Storm	0	spell	fire	0	0	64	15	99	0		unleash a twister of forbidden power
+309	Trinity Arrow	0	projectile	physical,fire,cold,lightning	0	0	30	1	99	1	Shard of Refraction	requires a bow or crossbow. overhead shot endowed with elemental power
+319	Scorpion Blade	6	projectile	poison	0	0	60	6	99	3	Beads of the Snake Queen; Skull of the Viz-Jaq'taar; Dead Star	requires a throwing knife. knives coated in deadly poison
+320	Hades Gate	6	warp	physical,fire	0	0	36	33	99	0		requires a naginata or halberd. teleport into a corpse, heavily damaging nearby enemies
+321	Shuriken Flurry	6	spell	physical,magic	0	0	72	1	99	3	Black Hand Sigil; Relic; Mekanism	expels a set of shurikens psychically driving them at nearby foes
+322	Psionic Scream	6	spell		0	0	54	5	99	1	Screaming Serpent	mind shockwave that forces nearby enemies to flee
+323	Doom	6	curse		0	0	38	90	99	8	Black Hand Sigil; Hellspeak; Mind Rake	weaken the body and mind of your foes
+324	Mind Ripple	6	spell	physical,magic	1	0	86	20	99	1	Tartarus	aggregate of psionic forces able to bend both space and mind
+336	Fortress	4	projectile	physical,magic	1	0	64	25	99	0		summons a ring of deadly axe thrower towers around you
+350	Raid	5	projectile	physical	1	0	122	12	99	1	Reaper's Hand	requires a dagger. sever nearby enemies with a burst of angry birds
+351	Cascade	5	projectile	physical,fire	1	0	42	3	99	1	Cernunnos	requires a bow or crossbow. rains a volley of arrows on a large area
+352	Heartseeker	5	projectile	physical,fire	0	0	44	10	99	1	Fleshstinger	requires a bow or crossbow. magical homing arrows seek out your foes
+353	Ember Spirit	5	spell	fire	0	0	50	1	99	10	Terra Indiges; Relic; Astral Blade	set the path for the blind charge of a fiery spirit
+354	Hunting Banshee	5	spell	physical,cold	0	0	52	8	99	17	The Wailing Wall; Talon's Reach; Spellgrip	an icy wraith tracks down nearby enemies
+355	Rain of Fire	5	spell	fire	1	0	94	20	99	1	Hellrain	target enemy as a focus for a slowly expanding rain of embers
+356	Harvest	5	spell	poison	0	0	100	1	99	0		harvest the ground, poisoning enemies and restoring life
+357	Infected Roots	5	spell	poison	0	0	74	5	99	7	Corpsefling; Homunculus; Demhe	grow poisonous roots that infect enemies
+358	Pagan Rites	5	spell		0	0	54	12	99	2	Feltongue; Skin of Kabraxis	engulfs corpses in flames, healing you with each sacrifice
+359	Egg Trap	5	projectile	physical,lightning	0	0	116	24	99	2	Strixclaw	requires a dagger. lay a fiery egg which hatches a flock of predatory birds
+369	Sacrifices	2	spell	fire	1	0	70	10	99	0		summons sacrifical corpses to be of use
+371	Catapult Shot	2	projectile	physical,fire	1	0	132	1	99	1	Bone Dart	disables widowmaker. requires a crossbow. blanket the target area with a spread of volatile potions
+372	Widowmaker	2	projectile	physical,magic	0	0	56	1	99	3	In For The Kill	disables catapult shot. requires a crossbow. unleash a barrage of homing bolts
+377	Blood Skeleton	2	summon		0	0	160	1	99	1	Karybdus' Descent	risen skeleton warriors fight for you
+378	Spike Rush	-1	other	physical	0	0	0	1	99	1	Iron Shard	
+379	Jinn	2	summon		0	0	176	90	99	0		burning demon clad in an aura of infernal power. (Totem Specialty)
+391	Drakemaw	3	spell	magic	0	0	0	0	99	1	Black Hand Sigil	(works only during Dragon's Oath). burrow magic claws into the earth and slay those in your way
+392	Annihilation	3	spell,summon	fire	0	0	116	20	99	1	Ignis Demonia	summon fiery serpents to incinerate your foes
+393	Spark of Hope	3	buff		0	0	72	10	99	2		temporarily speeds up nearby allies
+394	Sanguine Covenant	3	buff		0	0	78	35	99	3	Witchblade	(Requires Grim Presence). blood ritual empowering your spells and restoring life
+395	Mind Flay	3	spell	physical,lightning	0	0	62	1	99	3		chaotic beam of lightning that shocks your primary target
+396	Slayer	3	spell,summon	lightning	0	0	66	15	99	0		summons a stationary phantom that electrocutes nearby enemies
+398	Tainted Blood	3	buff		0	0	60	20	99	0		placing a point in this skill will disable Grim Presence. infuse your flesh with a dark prayer
+410	Flamefront	1	spell	fire	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+411	Flamestrike	1	spell	fire	0	0	34	15	99	0		calls down a massive pillar of flames from the sky
+413	Frigid Nova	1	melee spell	cold	1	0	40	1	99	2		requires an orb or scepter. emit a wave of creeping frozen doom
+416	Ice Elementals	1	summon		0	0	48	30	99	5	Dies Metus; Gravetalon	ice elementals with a freezing nova attack
+417	Forked Lightning	1	spell	lightning	0	0	94	1	99	4	Hanabigami; Stormflyer; Shock and Awe	casts multiple bolts of lightning to scorch your enemies
+418	Tempest	1	spell	lightning	1	0	120	25	99	12	Thunderdome; Buriza-Do Tsuru; Bul Kathos' Temper	casts powerful lightning bolts at all nearby enemies
+419	Lorenado	1	spell	poison	1	0	118	1	99	5	Relic; Serpent's Tongue; Chrysopelea	whirlwind of cursed books and forbidden knowledge
+420	Miasma	1	spell		0	0	138	10	99	11	Webspinner; Fangspear; Bogspitter	Usable under melee locks. field of living black magic that haunts enemies
+421	Arachnomancy	1	spell	poison	0	0	112	15	99	15	Snakehair; Death Pit Stake; Webspinner	a mass of venomous spiders envelops the target
+422	Arcane Torrent	1	spell	physical,magic	0	0	74	5	99	3	Atlantis	devastate enemies in front of you with arcane power
+423	Force Blast	1	curse		0	0	146	115	99	4	Hanabigami; Atanna's Key; Champion of the Triune	sonic blast that weakens enemies
+435	Mark of the Wild	-1	buff		0	1	11	1	99	5	Gift of the Spiritbeast	invoke the power of the wild to strengthen self or target ally
+436	Rune of Ice	-1	other	cold	1	1	34	1	99	1	Zann Esu's Binding Circle	places a landmine that freezes enemies at your feet
+437	Venomous Spirit	-1	other	poison	0	1	94	-10	99	5	Horadric Staff; Vipercast	terrifying apparition created from the noxious atmosphere of hell
+438	Frozen Soul	-1	other	cold	0	1	63	-10	99	2		shoots ice orbs at random foes, dealing heavy damage
+439	Lightning Wall	-1	spell	lightning	1	1	39	1	99	1	Apefoot	creates a wall of static energy that explodes on trespassers
+440	Cluster Bomb	-1	spell	fire	1	0	10	1	99	1	Alchemist Apron	lob a device which splits into exploding shrapnel
+441	Orb of Annihilation	-1	spell	magic	1	1	185	1	99	1	Maleficence	frags everyone near this death orb of deathful deathsome death
+442	Guard Tower	-1	projectile	physical	0	1	37	1	99	11	Chargebreaker; Jitan's Kamon; Relic	a stationary tower shoots arrows at your enemies
+443	Squall Wave	-1	other	physical	0	1	214	-10	99	3	Saber of the Stormsail	requires a bow or crossbow. fire multiple arrows comprising a large crushing wave
+444	Fowl Fight	-1	other	physical	0	1	181	-10	99	2	Dementia; Rodeo's Hide	melee attack that unleashes target seeking killer chickens
+445	Powder Keg	-1	spell	physical,fire	1	1	208	-10	99	1	Apehand	throw a barrel full of explosive powder!
+446	Cone of Cold	-1	other	cold	1	1	302	-10	99	0		casts a cone of ice and frost in front of you
+447	ATMG Sentry	-1	projectile	physical,lightning,magic	1	1	109	-10	99	4	Relic; Steel Punisher	places a sentry at a fixed distance that fires an autotracking machine gun
+448	Punisher Barrage	-1	other		0	0	0	-10	99	3	Warshrike; Rusalka; Tzeentch	
+449	Spiral Dance	-1	attack	physical,magic	1	1	93	1	99	0		unleash whirling warriors to strike an area
+450	Trinity Beam	-1	spell	fire,cold,lightning,magic	0	1	255	-10	99	2	Vizjerei Fury; Vizjerei Hunter	a torrent of tri-elemental damage seeks the enemy
+451	Hammertime	-1	projectile	physical	1	0	224	-10	99	4	Akarat's Trek; Shadow Bite	+5% Physical and Magic Resist. +2% Weapon Physical Damage per Character Level. While drinking rejuvenation potion. +1 Life on Striking. +30% Hammers Released. While drinking mana potion. +2 Hammertime targets. +30% Hammer Seek Range. While drinking healing potion. requires a mace, hammer or scepter. bombards nearby enemies with flying ethereal mallets
+452	Bloodstar	-1	other	fire	0	1	53	-10	99	4	Relic; Ljosalf	fires a deadly but slow moving missile of burning blood
+453	Countdown	-1	other	cold	1	1	163	-10	99	0		uses location of target as a focus for a freezing cold explosion
+454	Flash	-1	melee spell	lightning	0	0	62	-10	99	1	Relic	electrocutes and blinds nearby enemies
+455	Rune of Fire	-1	other	fire	1	1	70	1	99	0		places a highly explosive landmine of fire at your feet
+456	Death Star	-1	projectile	poison	0	1	313	-10	99	3	Viper Mandate	noxious star which periodically poisons enemies near it
+457	Ice Bolt Nova	-1	spell	cold	1	1	301	-10	99	5	Iceshell; Boarfrost	casts a nova of ice bolts
+459	Apocalypse	-1	spell	fire	1	1	35	-10	99	5	Infernal Ichor; Sarandeshi Hellcaller; Hammer of Jholm	incinerates all enemies in a large area around you
+461	Timefield	-1	spell,curse		0	0	159	90	99	3	Tylwulf's Betrayal; Herfjotur; Twisted Mind	conjure a field which slows all enemies entering it
+462	Shatterblade	-1	other	physical	0	0	0	-10	99	1	The Xiphos	
+463	Mana Coil	-1	other	physical	0	1	68	1	99	0		magic bolt that steals mana and deals damage based on mana lost
+464	Death Blossom	-1	melee spell	fire,lightning	1	1	58	1	99	4	Flowerspring	requires a melee weapon. conjure a searing shockwave of fire
+465	Glacial Nova	-1	spell	cold	1	1	36	1	99	1	Relic	gigantic nova that freezes and damages nearby enemies
+466	Frozen Crown	-1	other	cold	0	1	85	1	99	1	Gehenna	ice missile that shatters on impact, damaging nearby enemies
+467	Lightning Streak	-1	other	lightning	0	1	116	1	99	2	Nature's Orphan; Manta	fires a bolt of searing lightning at nearby enemies
+468	Nightmare	-1	curse		0	1	103	1	99	2	Shrill Sacrament; Wyand's Perfidy	slows enemies and lowers their physical resistance
+469	Vanquish	-1	buff		0	0	299	1	99	0		quickly vanquish as many foes as you can to gain power
+470	Ignis Fatuus	-1	passive		0	0	282	1	99	0		infuse your spells and weapons with fiery power
+471	Shadow Blade	-1	other	physical,magic	0	1	73	1	99	2	Hexward	requires a throwing knife. deadly throwing knife that instantly kills the target
+472	Dark Power	-1	other		0	1	57	1	99	2	Desolation	summon dark forces, boosting the party's physical attacks
+473	Supernova	-1	other	lightning	1	1	38	1	99	4	Eternal Vigil; Zerae's Holy Wrath	blasts out a gigantic nova of powerful lightning
+474	Searing Glow	-1	spell,curse	physical,fire	1	1	170	1	99	5	Relic; Hellreach; Auriel's Satchel	target enemy explodes with a blast of holy light
+475	Brimstone	-1	spell	fire	1	1	41	1	99	0		plants a holy seed that explodes after a short delay
+476	Cherubim	-1	projectile	physical,magic	0	1	190	1	99	0		requires a melee weapon. summons an avenging avatar of justice
+477	Lightning Shield	-1	buff		0	0	164	-10	99	1	Hadad	monsters killed by reflected damage do not trigger on death effects. shocks monsters that attempt to melee attack you or hit you with ranged attacks. cast a protective static field that shocks attackers
+478	Scorpion Blade	-1	projectile	physical,poison	0	0	60	1	99	5	Death Touch	requires a throwing knife. knives coated in deadly poison
+479	Tremor	-1	spell		0	1	29	90	99	1	Chthon	causes a violent earthquake that damages all visible enemies
+480	Shackles of Ice	-1	other		0	1	200	1	99	8	Haareis; Icebird	traps an enemy in a large ice block, freezing it solid
+481	Banish	-1	curse		0	1	127	1	99	14	Brainhack; Witching Gloves; Tinker's Gambit	renders target vulnerable to magic and elemental damage
+482	Blast Wave	-1	other	physical	1	1	96	1	99	10	Rockshatter; Dragonstone; Fuse	multiple gigantic stunning novas that knock enemies back
+483	Fire Cascade	-1	spell	fire	1	1	84	1	99	1		shoots fireballs at all nearby enemies within a radius
+484	Punishers	-1	other	poison	0	1	69	12	0	14	Xorine's Ring; Shadowstrike; Relic	casts a slow moving bolt of doom that kills or cripples a target
+485	Spike Nova	-1	other	physical	1	1	285	1	99	33	Jared's Fragmentor; Death Spur; Bul Kathos' Teaching	fire a ring of deadly spikes around you
+486	Rune of Ice	-1	other	cold	1	1	34	1	99	0		places a landmine that freezes enemies at your feet
+487	Pain Spirit	-1	other	magic	0	1	88	1	99	2		Lol?
+488	Sun Strike	-1	projectile	physical,fire	0	0	311	1	99	3	Ranger's Disguise; Athulua's Wrath	requires a bow or crossbow. shoots an arrow that leaves a scorching fire trail
+489	Fire Splash	-1	other	fire	0	0	0	1	99	1	Hell Forge Hammer	
+490	Flurry of Javelins	-1	other	physical	0	0	0	1	99	7	Mooncurse; Danmaku; Lancea	
+491	Energy Beam	-1	other	magic	0	1	133	1	99	4	The Warped Blade	casts a devastating beam of searing energy
+492	Stormpike	-1	other	physical	0	0	0	1	99	3	Devil's Dance; Zular Khan's Tempest; Stormshaper's Gift	Stormpike
+493	Rising Dawn	-1	spell	magic	0	1	91	-6	99	1	Killing Vector	casts a searing sun that burns enemies while passing overhead
+494	Abyss	-1	spell	cold	1	0	46	18	99	5	Starkiller; Relic	create a whirling vortex of frost around a target point
+495	Cryo Beam	-1	other	physical,cold	0	1	100	1	99	1	The Flying Saucer	fires an energy ray that freezes enemies in their tracks
+496	Seal of Fire	-1	other	fire	1	1	187	-10	99	14	Wasp Sting; Dragon Tail; Archon's Wrath	magical proximity trap that emits fiery radiation
+497	Hounfor	-1	other		0	1	114	1	99	1		sacred circle that increases the power of spells cast within
+498	Fire Fountain	-1	other	fire	1	1	180	1	99	1	Geleb's Greed	scatters many volatile fire spikes around the caster
+499	Ice Lance	-1	spell	cold	0	1	87	1	99	13	Hanabigami; Frostbringer; Icehunter's Fang	rapidly accelerating shard of ice which delivers heavy damage
+500	Bloodlust	-1	buff		0	1	19	6	99	22	Banner of Duncraig; Koth's Lesson; Na-Krul's Spine	the power of the war god increases your damage
+501	Immolation Bomb	-1	other	fire	0	1	65	18	99	1	Taqiyya	places a powerful explosive timed bomb at your target
+502	Nova Bomb	-1	spell	lightning	1	1	90	12	99	2	Klaatu Barada Nikto; Taqiyya	places a powerful electric time bomb
+503	Wrath	-1	other	physical,fire	1	1	78	-10	99	4	Dragon's Blood	cleanses the area with a nova of deadly holy fireballs
+504	Gamma Field	-1	other	poison	0	1	44	18	99	4	Edge of Extinction	withering field of natural radioactivity that poisons foes
+505	Hailstorm	-1	spell	cold	1	1	148	24	99	1		uses target enemy as a focus for a storm of ice and frost
+506	Rain of Bombs	-1	spell	physical,fire	1	1	45	1	99	1		pound the target area with a hail of explosives
+507	Deathstrike	-1	projectile	physical,magic	1	1	61	24	99	3		requires a bow or crossbow. blasts the target zone with concentrated magical energy
+508	Bladestorm	-1	attack	physical,magic	0	0	95	24	99	7	Scirocco; Marchosias' Anger; Marchosias' Evil Grin	requires a sword. unleashes magical homing blades
+509	Shatter the Flesh	-1	spell	cold	1	0	100	6	99	6	Icepick; Relic; Cold Blood	shatter a corpse freezing all nearby enemies
+510	Singularity	-1	spell	physical	1	0	300	12	99	0		focuses all psionic energies in a point to collapse nearby space
+511	Flametail Shot	-1	projectile	physical,fire	0	0	92	1	99	8	Wicked Torch; Relic; Hwanin's Hwacha	requires a crossbow. fires rapid alchemical rockets that always pierce
+512	Bloodstorm	-1	spell	fire	0	0	282	0	99	2	Relic	skull trap that fires blood stars at multiple enemies
+513	Balefire	-1	spell	magic	1	0	281	10	99	2		tap into your life force to power a blast of green hellfire
+514	Lava Pit	-1	spell	fire	1	0	98	30	99	5	Skullhammer	a volcanic lake erupts under your enemies
+515	Rebound	-1	projectile	physical,magic	0	0	284	20	99	2	Griefbringer; Madawc Val Narian	requires a throwing axe. throwing axe that shatters on walls into homing shards
+516	Screaming Eagle	-1	projectile	physical	1	0	76	30	99	2	Hunter's Claw Fist; Dragon Seed	requires a throwing axe. throwing axe impacts at target point, weakening nearby enemies
+517	Cataclysm	-1	spell	fire	1	1	35	1	99	2	Hellrain; Cerberus	cast a ring of deadly fireballs in all directions around you
+518	Heaven's Fury	-1	attack	physical,magic	1	1	201	1	99	1	Malleus Maleficarum	consecrate an area bringing divine wrath upon those within
+519	Serafiend Prison	-1	warp		0	0	291	1	99	0		Some areas and enemy positions can prevent Prison from spawning. Teleport range debuff still applies. Slows enemy Movement Speed by 25%. Temporarily reduces range of most enemy teleport skills. teleport to the target, enclosing both of you in a Bone Prison
+520	Ignis Mortem	-1	buff		0	0	292	1	99	0		Drains 1% of Maximum Life per second while active. (cast again to turn off). instantly releases newly summoned Fire Elementals from their service
+522	Pyroblast	-1	spell	fire	1	0	98	1	99	3	Relic; Heart of Fire; Styx	a massive boulder of fire that explodes on impact
+523	Flamefront	-1	spell	fire	1	0	92	1	99	34	Cindercone; Catechumen; Lanterne Rouge	casts a wave of exploding firebolts in front of you
+524	Flamestrike	-1	spell	fire	0	0	34	1	99	3	Ice Breaker	calls down a massive pillar of flames from the sky
+526	Brace for Impact	-1	buff		0	0	296	1	99	0		hunker down to withstand the incoming blast
+527	Lunar Assault	-1	buff	physical,fire	1	0	160	1	99	0		Requires a Sword. Your attacks assault your foes with blasts of lunar energy
+551	Jitan's Gate	-1	warp		0	1	8	-10	99	0		teleports you to the target location
+566	Inner Fire	-1	other		0	1	66	1	99	1	Malus Domestica	heal yourself or a target party member with the power of fire
+567	Corrupted Vines	-1	other	physical	0	0	0	6	99	3	Void-Touched; Void-Infused; Acokanthera	
+568	Iceburst	-1	attack	physical,cold	1	0	110	6	99	0		requires a melee weapon. unleashes a chilling blast of arctic death
+569	Stormblast	-1	attack	physical	1	0	60	1	99	6	Gjallarhorn; Yaggai's Sagaris; Titanomachia	requires a melee weapon. unleashes a thundering blast of lightning
+570	Lionheart	-1	buff		0	0	0	1	99	1		only allows the use of melee, summoning and buff/debuff skills. increases offensive and defensive power
+571	Spiral Dance	-1	other	physical	1	1	93	1	99	3	Ord Rekar's Testament	requires a staff or crystal sword. melee attack that unleashes whirling warriors to strike an area
+572	Starfire	-1	curse		0	1	106	1	99	0		creates a furious storm of energy at the target location
+573	Disintegrate	-1	spell		1	0	132	1	99	4	Relic; Bone Scalpel	Usable under melee locks. powerful energy wave that destroys everything nearby
+574	Shockwave	-1	other	physical,magic	1	1	0	1	99	5	Zakarum Stoning Rock; Earth Rouser; Durandal the Blazing Sword	requires a melee weapon. (works only after using Blood Hatred). melee attack that blasts out a gigantic crushing wave
+575	Blade Spirits	-1	summon	physical	0	0	156	1	99	1	Alnair	Zann swordwraiths fight alongside you
+576	Blizzard	-1	other	cold	0	1	148	24	99	3	Aeterna; Cold Blood; Buriza-Do Kyanon	Summons an ice storm to rain cold death onto your enemies
+577	Charged Strike	-1	attack	physical,lightning	0	0	247	1	100	7	Guardian of Scosglen; Saber of the Stormsail; Mente Scura	requires a melee weapon. release piercing charged bolts from your weapon
+578	Singularity	-1	spell	physical	1	0	300	12	99	4	Niradyahk; Empyrean Band; Empyrean Glory	focuses all psionic energies in a point to collapse nearby space
+579	Life Spark	-1	other		0	0	0	1	99	12	Thunder King of Sescheron; Flameskin; Stormstrike	
+580	Punisher Bolt	-1	other	poison	0	1	69	1	99	4	Mr. Painless; Manticore Sting; Angel of Death	casts a slow moving bolt of doom that kills or cripples a target
+581	Rotting Flesh	-1	spell	poison	0	0	0	6	99	4	Herald of Pestilence; Blacktongue; Serenthia's Scorn	harvest spirit energy to create a massive choking cloud
+582	Goblin Glee	-1	spell		0	0	289	-10	99	7	Paragon Soulstone (2); Paragon Soulstone (3); Paragon Soulstone (4)	grants big boost to your Magic Find for a few seconds
+583	Snake Bite	-1	projectile	physical	0	0	70	-10	99	2	Bear Grin; The Colonel	requires a throwing axe. throwing axe attack that stuns and poisons
+584	Sacrifices	-1	spell	fire	0	0	70	-10	99	1		summons sacrifical corpses to be of use
+585	Mana Sweep	-1	spell		0	0	76	-10	99	6	Witchmoon; Stillwater; Crimson Dream	you cannot learn this skill if you have points in elemental proficiency skills. steals mana and damages nearby enemies based on lost mana
+586	Bolt	-1	other	physical	0	0	0	-10	99	3	Larzuk's Bandolier; Advent of Hatred; Scosglen's Myths	Bolt
+587	Lifeblood	-1	other		0	1	115	6	99	20	Desolation; Jackal's Hunger; Heartrend	Lifeblood
+588	Javelin	-1	other	physical	0	0	0	-20	99	9	Bag of Tricks; Demon's Flight; Danmaku	
+589	Fortress	-1	projectile	physical,magic	1	0	64	-10	99	12	Sudis Murale; Banner of Duncraig; Luminescence	summons a ring of deadly axe thrower towers around you
+590	Cold Fear	-1	debuff		0	1	56	-10	99	5	Ironsleet; Eyes of Septumos	nova of icy terror that forces nearby monsters to flee
+591	Knife Throw	-1	other	physical	0	0	0	-10	99	12	Bag of Tricks; Ironsleet; Relic	
+592	Vizjerei Rage	-1	spell	physical,magic	1	1	0	-10	99	1	Valthek's Command	emit arcane lightning around you
+593	Thunder Slam	-1	attack	physical	1	0	34	1	99	6	Faithshaker; The Doom Gong of Xiansai; Raptor	requires a melee weapon. blast out a stunning thunderclap
+594	Glacial Nova	-1	spell	cold	1	1	36	1	99	22	Toorc's Gift; Anthem De Frost; Iceshell	gigantic nova that freezes and damages nearby enemies
+595	Warp Crash	-1	other	physical,cold,magic	0	0	0	1	99	18	Hephasto's Reaver; Warmonger; Gotterdammerung	Warp Crash
+596	Charm	-1	other		0	1	32	1	99	1		converts a small area of monsters, forcing them to fight for you
+598	Ancients' Hand	-1	attack	physical	1	0	139	1	99	1	Galeona's Lash	requires a melee weapon. melee swing that unleashes a fiery blast in a straight line
+599	Thunder Hammer Nova	-1	projectile	physical	1	0	0	1	99	6	In For The Kill; Malleus Maleficarum; Akarat's Trek	a nova of thunder hammers, no I am not insulting your intelligence
+601	Shower of Rocks	-1	attack	physical	0	0	36	1	99	21	Finis Terra; Deadfall; Titan's Burden	requires a melee target. requires a melee weapon. a cascade of rocks, damaging and weakening enemies
+602	Time Wave	-1	projectile	physical	0	1	138	-10	99	2	Relic; Amanita	every nearby enemy is hit with a timed strike, causing delayed damage
+603	Azure Orb	-1	other	physical,cold	1	0	178	1	99	1	Azurewrath	creates a furious storm of energy at the target location
+604	Time Strike	-1	other	physical	0	1	74	1	99	17	Cold Fusion Schematics; Dyers Eve; Inarius' Rock	requires a melee weapon. melee attack followed by a second delayed attack
+605	Thunder Hammer	-1	other	physical	0	0	0	1	99	8	Gjallarhorn; Segnitia; Lightforge	
+606	Thunder Wave	-1	other	physical	0	0	0	1	99	4	Akarat's Trek; Stonefist	
+607	Crucify	-1	attack	physical	0	0	32	1	99	17	Arihan's End; Visegrip; Bonefiend	requires a melee weapon. impales the enemy with homing spikes
+608	Tornado	-1	attack	physical	1	1	83	1	99	10	Werecat; Dervish of Aranoch; Windforce	requires a staff, spear, or naginata. the speed of your weapon conjures a storm of twisters
+609	Arrow	-1	other	physical	0	0	0	1	99	30	Valkyrie's Prime; Locust Hive; Bag of Tricks	
+610	Unseelie Curse	-1	other		0	1	0	1	99	1		
+611	Funeral Pyre	-1	spell	fire	0	0	125	1	99	1	Stygian Fury	spawn an undead horde to be incinerated in horrid flame
+612	Devastation	-1	other	physical	0	0	0	1	99	2	Giyua's Grace; Crescent Moon	
+616	Fire Cannonade	-1	spell	fire	0	0	297	1	99	3	Holy Wars; Reapers; Blazing Armament	conjure a massive barrage of fireballs
+617	Fire Bolt Nova	-1	other	fire	1	0	219	1	99	0		creates a furious storm of energy at the target location
+618	Detonate	-1	other	physical	0	0	21	1	99	0		deal 25000-50000 physical damage. 1% chance per 10 points of base energy to. attempt to disrupt the target's essence, destroying it
+619	Mythal	-1	debuff,curse		0	0	138	18	99	3	Astral Blade; Golden Chariot	field of wild magic that pierces resistances
+620	Burning Veil	-1	other		0	0	23	1	99	4	Bloodbond; Night's Embrace	creates a wall that enrages allies passing through
+621	Parasite	-1	attack	physical	0	0	128	1	99	0		requires a scythe or dagger. releases a magic scourge that tears between multiple targets
+622	Spellbind	-1	curse		0	0	80	1	99	1		enemies in front of you are petrified
+623	Harvest	-1	spell	poison	0	0	100	1	99	5	Slimedrool; Grotesque Bite	harvest the ground, poisoning enemies and restoring life
+624	Death Ripple	-1	projectile	physical,magic	1	0	146	12	99	1	The Angiris Star	conjure a deathly ghost lance that explodes on impact
+625	Javelin Nova	-1	other	physical	1	0	0	1	99	8	Danmaku; Storm Blade; Screaming Serpent	
+626	Hammertime	-1	projectile	physical	1	0	224	-10	99	1	Stormhammer	+5% Physical and Magic Resist. +2% Weapon Physical Damage per Character Level. While drinking rejuvenation potion. +1 Life on Striking. +30% Hammers Released. While drinking mana potion. +2 Hammertime targets. +30% Hammer Seek Range. While drinking healing potion. requires a mace, hammer or scepter. bombards nearby enemies with flying ethereal mallets
+627	Short Duration Superbeast	-1	buff		0	1	0	-10	99	1	Panthera's Bite	morph into a shadow beast, increasing damage
+628	Meteor Shower	-1	other	fire	1	1	47	-10	99	3	Hepsheeba's Mantle; Azgar's Mark; Stardust	bombard the target area with a continuous rain of meteors
+629	Trinity Nova	-1	spell		0	0	220	-10	99	1	Relic	cast a powerful tri-elemental nova
+630	Pentagram	-1	melee spell	fire	1	1	186	1	99	8	Demon's Flight; Sarandeshi Hellcaller; Qarak's Will	creates an expanding pentagram of fire around you
+631	Phalanx	-1	projectile	physical	0	0	34	12	99	4	Herald of Skartara	requires a bow or crossbow. create a legion of deadly archers to attack enemies
+632	Broadside	-1	projectile	physical,magic	1	0	68	24	99	1		requires a throwing knife or naginata. plants a mechanical device that fires a barrage of knives
+633	APF-20 'Maelstrom' MkV	-1	projectile	physical,magic	1	0	66	12	99	1	In For The Kill	requires a throwing knife. piercing knife that emits flechettes while moving
+634	Vampiric Icon	-1	spell	physical	0	0	88	90	99	1		trace a deadly female glyph with arcane flames
+635	Psionic Scream	-1	spell		0	0	54	12	99	3	Maffer's Frenzy; Fiend	mind shockwave that forces nearby enemies to flee
+636	Rend	-1	attack	physical	1	0	120	6	99	1	Mad King's Spine	requires an axe or mace. impale your enemies on a burst of spines
+637	Ward of Fate	-1	buff		0	0	76	18	99	1	Celestia's Passion	protect yourself with a glowing shield
+638	Rust Storm	-1	other		0	0	0	1	99	2	Metalhead; Darkspite	
+639	Vindicate	-1	buff		0	0	17	24	99	0		heals the party and boosts damage
+640	Vanquish	-1	buff		0	0	299	1	99	1	Siegfried	quickly vanquish as many foes as you can to gain power
+641	Flamefront	-1	spell	fire	1	0	92	1	99	1	Burning Contagion	casts a wave of exploding firebolts in front of you
+642	Life Spark	-1	other		0	0	0	1	99	1	Duress	
+643	Life Spark	-1	other	cold	0	0	0	1	99	0		
+647	Stormclash	-1	spell	lightning	1	1	204	-10	100	0		conjure lightning spears that explode on impact
+648	Stormclash	-1	spell	lightning	1	1	204	6	99	0		conjure lightning spears that explode on impact
+649	Pyroblast	-1	spell	fire	1	0	98	24	99	0		a massive boulder of fire that explodes on impact
+650	Cherubim	-1	projectile	physical	0	1	190	1	99	1	Angelhost	requires a melee weapon. summons an avenging avatar of justice
+651	Slayer	-1	spell,summon	lightning	0	0	66	1	99	1	Staff of Shadows	summons a stationary phantom that electrocutes nearby enemies
+652	Thunderstorm	-1	projectile	physical	1	0	60	1	99	0		requires Conflux. Signature Skill. electrocutes a large area around you
+653	Eldritch Storm	-1	spell	fire	0	0	64	15	99	1	Relic	unleash a twister of forbidden power
+654	Slayer	-1	spell	physical	0	0	66	1	99	2	Blood of Creation	summons a stationary phantom that electrocutes nearby enemies
+655	Brimstone	-1	spell	fire	1	1	41	1	99	2		plants a holy seed that explodes after a short delay
+657	Wyrd	-1	projectile	magic	1	1	206	-10	99	1	Bitter Harvest	cast your nephalem soul to destroy the wicked with holy energy
+664	Retaliate	-1	attack	physical,fire	0	0	30	1	99	1	Signet of the Gladiator	requires a melee weapon. strike back with a vengeance
+665	Eviscerate	-1	projectile	physical	0	0	44	1	99	1	The Eviscerator	requires a javelin. throw hollow point javelins splitting into shrapnel on impact
+668	Magnetic field	-1	projectile	physical,lightning	0	0	0	24	99	1	Schaefer's Hammer	requires a javelin. throw hollow point javelins splitting into shrapnel on impact
+670	Visions of the Past	-1	spell		0	0	293	1	99	1	Tylwulf's Betrayal	Specter is hostile but starts to quickly dematerialize when damaged. summon a vengeful specter from Tylwulfs past
+673	Collateral Damage	-1	other		0	0	164	1	99	1	Ground Zero	Collateral Damage
+675	Chaotic Spark	-1	spell	lightning	1	1	225	-10	99	0		an unstable incantation which conjures a charged volley or nova
+677	Cursebreaker	-1	other		0	0	0	1	99	0		Cursebreaker
+678	Earthquake	-1	attack	physical,magic	1	0	38	1	99	1	Earth Rouser	requires a melee weapon, cannot be used with elemental weapons. unleash a tremor followed by an aftershock
+679	Backstab	-1	attack	physical	0	0	132	25	99	1	Life Shear	requires a target. requires a naginata or halberd. attacks the enemy's weak spot with enhanced damage
+694	Time Freeze	-1	other		0	0	0	1	99	0		
+696	Crater	-1	other	fire	0	0	0	1	99	0		
+697	Spellbind	-1	curse		0	0	80	1	99	0		enemies in front of you are petrified
+698	Flash	-1	melee spell	lightning	0	0	62	-10	99	0		electrocutes and blinds nearby enemies
+699	Respawner	-1	other		0	1	0	1	99	0		
+701	Celerity	-1	other		0	0	0	1	99	13	Ring of Disengagement; Vindicatress; Herald of Skartara	
+704	Gift of Celerity	-1	other		0	0	0	1	99	2	Celestial Sigil; Lynx	
+705	Gift of Inner Fire	-1	other		0	0	0	1	99	4	Berserrker; Amok	
+706	Gift of the Wild	-1	buff		0	1	101	1	99	7	Invictus; Celestia's Passion; Loa	invoke the power of the wild to strengthen all allies
+707	Gift of Vanquishing	-1	other		0	0	113	1	99	0		creates a furious storm of energy at the target location
+754	Athulua's Wrath	-1	other	physical,magic	0	0	0	6	99	1	Valkyrie's Prime	
+761	Athulua's Wrath	-1	other	lightning	1	0	0	1	99	0		
+767	Judgement Day	-1	spell	physical,poison	0	0	298	12	99	0		destruction rains down on your foes
+791	Doom	-1	curse	physical	0	0	38	1	99	0		weaken the body and mind of your foes
+795	Hellgate	-1	other		0	1	0	1	99	0		
+798	Ring of Flames	-1	other	fire	1	0	0	6	99	1	Herfjotur	
+802	Doom	-1	curse		0	0	38	1	99	0		weaken the body and mind of your foes
+806	Veil King Plague Grasp	-1	other	physical,poison	0	0	0	1	99	1	Shadowfang	
+823	Doom	-1	curse		0	0	38	1	99	0		weaken the body and mind of your foes
+824	Doom	-1	curse		0	0	38	1	99	0		weaken the body and mind of your foes
+944	Guard Tower	-1	projectile	physical,magic	1	1	37	1	99	0		a stationary tower shoots arrows at your enemies
+945	Doom	-1	curse	physical,magic	0	0	38	-10	99	0		weaken the body and mind of your foes
+947	Guard Tower	-1	projectile	physical	0	1	37	1	99	0		a stationary tower shoots arrows at your enemies
+949	Noctule	-1	attack	physical,magic	1	0	130	1	99	0		requires a claw. conjures bats which burst away on impact
+950	Balefire	-1	spell	physical,fire	1	0	281	1	99	0		tap into your life force to power a blast of green hellfire
+951	Batstrike	-1	attack	physical,magic	0	0	177	1	99	0		requires a claw. charge to unleash various finishers
+1025	Bloodlust	-1	buff		0	0	18	-10	99	0		the power of the war god increases your damage
+1027	Phalanx	0	projectile	physical	0	0	34	30	99	0		requires a bow or crossbow. create a legion of deadly archers to attack enemies
+1028	Dragonlore	0	passive		0	0	92	10	99	0		enhances your damage and physical resist
+1029	Wyrmshot	0	projectile	physical	1	0	96	30	99	0		requires a bow or crossbow. fire a dragon spirit that bombards nearby enemies with spines
+1030	Scorpion Sting	0	passive		0	0	40	25	99	0		increases your physical and poison damage
+1031	Eviscerate	0	projectile	physical	0	0	44	1	99	0		requires a javelin. throw hollow point javelins splitting into shrapnel on impact
+1032	Impale	0	attack	physical	0	0	46	10	99	0		requires a javelin. a powerful strike exposing your enemy's weakness
+1033	Second Wind	0	upgrade		0	0	90	20	99	0		requires 10 points in Shieldmaiden. Shieldmaiden regenerates life after you block
+1034	Bulwark	0	passive		0	0	48	50	99	0		requires 8 points in Elemental Aegis. increases your physical resistance
+1035	Blood Magic	0	passive		0	0	132	1	99	0		Your Skills Cost Life Instead of Mana. sacrifice your life force to obtain ruinous power
+1036	Takedown	0	attack	physical	0	0	50	10	99	0		requires a spear. enter a state of fury and improve your combat abilities
+1037	Hyena Strike	0	attack	poison	0	0	104	5	99	0		Scales with Innate Elemental Damage bonuses. 9% of poison damage to weapon added as total damage multiplier. requires a spear. infectious strike that spreads damage to nearby enemies
+1038	Great Hunt	0	attack	physical,magic	0	0	102	1	99	0		requires a spear. unleash Ban-Seth's spirits of the hunt
+1039	Lioness	0	passive		0	0	56	20	99	0		only allows the use of melee, summoning and buff/debuff skills. increases damage and defense
+1040	Pounce	0	warp	physical,magic	0	0	100	30	99	0		requires a spear. blink on top of the target, damaging nearby monsters
+1041	Wild and Free	0	passive		0	0	78	1	99	0		increases movement and hit recovery speed
+1042	Fire Elementals	0	summon		0	0	72	20	99	0		fire elementals with a fiery healing spell
+1043	Balance	0	passive		0	0	74	10	99	0		adds a flat bonus to your defense rating
+1044	Ecstatic Frenzy	0	buff		0	0	68	20	99	0		(cast again to turn off). wild rite that drives you into a self-destructive frenzy
+1045	Defensive Harmony	0	passive		0	0	70	30	99	0		the gods protect you in battle, slowing your attackers
+1046	Curare	0	passive	poison	0	0	82	90	99	0		adds deadly poison to your weapon and increases your poison tolerance
+1047	Paragon	0	passive		0	0	84	90	99	0		grants a life bonus for each gem equipped
+1048	Spirit of Vengeance	0	summon		0	0	86	90	99	0		and has an aura that increases spell damage and life. calls upon a vengeful spirit that summons random undead
+1051	War Spirit	0	buff	physical	1	0	88	115	99	0		shoots spike novas when near enemies and adds bonuses based on your devotion
+1053	Stormcall	0	spell	lightning	0	0	108	2	99	0		lightning strikes the earth electrocuting nearby enemies. (Thunder - Caster Path)
+1054	Hammer of Zerae	0	projectile	physical,cold,lightning	1	0	110	2	99	0		requires a mace, hammer, or scepter. an electrically charged hammer whirls around you, dealing damage in its path. (Hammer - Melee Path)
+1055	Thundermaiden	0	passive		0	0	112	1	99	0		you are enshrouded in storm, increasing your combat powers
+1056	Resistance	0	passive		0	0	144	75	99	0		improves your defenses and blocking based on your path
+1057	Askari Lightning	0	spell	lightning	0	0	118	5	99	0		conjure a devastating lightning strike
+1058	Elemental Command	0	passive		0	0	120	25	99	0		increases the elemental power of your arrows
+1059	Fire at Will	0	upgrade		0	0	122	25	99	0		increases speeds while Decoy is active
+1060	Fortitude	0	upgrade		0	0	38	40	99	0		become a Tireless Warrior
+1061	Keen Sight	0	upgrade		0	0	124	40	99	0		and gives critical strike chance with bows and crossbows. increases the seek range of wyrmshot
+1062	Shieldmaiden	0	passive		0	0	126	5	99	0		requires an Amazon class shield. increases block and grants bonuses for a short time after blocking
+1063	Indomitable	0	passive		0	0	32	110	99	0		improves your blocking prowess
+1064	Elemental Aegis	0	upgrade		0	0	138	35	99	0		requires 10 points in Second Wind. Shieldmaiden grants elemental absorb after you block
+1065	Fend	0	buff	physical	0	0	42	40	99	0		requires a spear. bulks up and fends off enemies at all sides
+1066	Hunter's Prowess	0	upgrade		0	0	128	15	99	0		takedown improves combat abilities per attack
+1067	Reckoning of Zerae	0	passive	physical	0	0	143	40	99	0		requires a mace, hammer, or scepter. zerae rewards your devotion by imbuing your hammers to strike with even more force
+1068	Unstable Essence	0	upgrade		0	0	156	40	99	0		summon more elementals more often
+1069	Discharge	0	debuff	lightning	1	0	58	25	99	0		periodically strike enemies with a burst of weakening energy
+1070	Concentrated Effect	0	buff		0	0	160	80	99	0		decreases explosion radius but increases damage
+1071	Conductivity	0	upgrade		0	0	130	50	99	0		Stormcall has a chance to cast Askari Lightning on hit
+1072	Gemling	0	passive		0	0	136	100	99	0		requires Paragon. improves damage based on socketed gems
+1073	Noxious Mastery	0	passive		0	0	140	100	99	0		requires Curare. improves Curare and your defenses
+1074	Deadly Dance	0	passive		0	0	36	20	99	0		adds your crushing blow as deadly strike
+1075	Power Shift	0	projectile	physical,lightning	0	0	142	10	99	0		requires a mace, hammer, or scepter. launch a short range hammer that sacrifices its piercing capabilities for greatly increased impact damage
+1076	Blast Radius	0	upgrade		0	0	146	50	99	0		increases the explosion area of your Magic Missiles
+1077	Entropy	0	upgrade		0	0	150	60	99	0		increases Eldritch Storm area and range
+1078	Hungering Flames	0	upgrade		0	0	154	70	99	0		increases Lava Pit damage and adds healing
+1079	Crimson Rite	0	upgrade		0	0	148	10	99	0		increases the damage of Magic Missiles and Eldritch Storm
+1080	Forbidden Knowledge	0	upgrade		0	0	152	120	99	0		your blood spells gain a bonus to total damage at high skill levels
+1081	Spiritual Invocation	0	passive		0	0	158	40	99	0		mana regeneration also increases your physical resist
+1082	Decoy	0	summon		0	0	162	15	99	0		spawn a decoy to distract your foes
+1083	Lightning Shield	0	buff		0	0	164	30	99	0		monsters killed by reflected damage do not trigger on death effects. shocks monsters that attempt to melee attack you or hit you with ranged attacks. cast a protective static field that shocks attackers
+1084	Rapid Wyrmshot	0	projectile	physical	1	0	166	120	99	0		requires a bow or crossbow. fire a dragon spirit that bombards nearby enemies with spines
+1092	Continuity	0	passive		0	0	0	1	99	0		increases the duration of your buff/debuff skills
+1093	Melee Devotion	0	passive		0	0	2	1	99	0		WARNING: disables most non-melee and summon skills. a melee exclusive layer of damage protection
+1094	Purity	0	passive		0	0	4	1	99	0		protects you against poison damage and curses
+1095	Chemistry	0	passive		0	0	6	1	99	0		increases potion effectiveness compared to other sustain
+1096	Specialization	0	passive		0	0	8	1	99	0		increases the skill cap of your active (non-ultimate) abilities
+1097	Meditation	0	passive		0	0	10	1	99	0		increases your maximum mana and mana regeneration
+1098	Endurance	0	passive		0	0	12	1	99	0		increases your maximum life
+1099	Tenacity	0	passive		0	0	14	1	99	0		increases physical resistance
+1100	Freedom	0	passive		0	0	16	1	99	0		increases defensive speeds and reduces chilled duration
+1101	Paragon of Fate	0	passive		0	0	18	130	99	0		high level bonuses tied to Heroic Library of Fate progression
+1102	Paragon of Sanctity	0	passive		0	0	20	130	99	0		high level bonuses tied to Heroic Duncraig progression
+1103	FLYING POLAR BUFFALO ERROR	0	passive		0	0	22	1	99	0		
+1104	FLYING POLAR BUFFALO ERROR	0	passive		0	0	24	1	99	0		
+1105	FLYING POLAR BUFFALO ERROR	0	passive		0	0	26	1	99	0		
+1106	FLYING POLAR BUFFALO ERROR	0	passive		0	0	28	1	99	0		
+1109	Bloodbath	-1	buff		0	0	20	-10	99	0		requires a melee target. enrages you restoring your life with every kill while active
+1110	Crucify	6	attack	physical,magic	0	0	32	1	99	0		requires a melee weapon. impales the enemy with homing spikes
+1111	Batstrike	6	attack	physical,magic	0	0	177	20	99	0		requires a claw. charge to unleash various finishers
+1112	Shadow Dancer	6	passive		0	0	134	15	99	0		enhances your combat prowess while using a claw
+1113	Noctule	6	attack	physical,magic	1	0	130	1	99	0		requires a claw. conjures bats which burst away on impact
+1114	Anathema	6	buff		0	0	122	50	99	0		(cast again to turn off). neutralizes enemy elemental damage and enhances your own
+1115	Backstab	6	attack	physical	0	0	132	25	99	0		requires a target. requires a naginata or halberd. attacks the enemy's weak spot with enhanced damage
+1116	Barrier Strike	6	attack	physical,magic	1	0	114	15	99	0		requires a naginata or halberd. create a circle of blades that repel enemies
+1117	Laserblade	6	passive		0	0	120	10	99	0		requires a naginata or halberd. augments your offense and defense while wielding a naginata
+1119	Shadow Refuge	6	buff		0	0	42	10	99	0		briefly shield yourself in a mantle of shadows
+1120	Storm Crows	6	projectile	physical	0	0	62	1	99	0		requires a throwing knife. throw a volley of randomly homing knives
+1121	APF-20 'Maelstrom' MkV	6	projectile	physical,magic	1	0	66	10	99	0		requires a throwing knife. piercing knife that emits flechettes while moving
+1122	Broadside	6	projectile	physical,magic	1	0	68	30	99	0		requires a throwing knife or naginata. plants a mechanical device that fires a barrage of knives
+1123	Black Wind	6	buff	magic	0	0	176	50	99	0		your study of dark magic enables your knives to whistle with dark wind
+1124	Subterfuge	6	passive		0	0	138	1	99	0		only allows the use of traps, melee and buff/debuff skills. unlocks the path to the obscure arts of the traps artificer
+1125	Incineration Trap	6	trap,summon	fire	1	0	112	1	99	0		Requires Subterfuge, Disables Shockwave Trap. place a device which burns all nearby enemies
+1127	Shockwave Trap	6	trap,summon	lightning	1	0	110	1	99	0		Requires Subterfuge, Disables Incineration Trap. detonates into a chaotic nova near enemies
+1129	Catalyst Trap	6	trap,summon		0	0	126	20	99	0		Requires Subterfuge, Disables Beacon. activates near enemies slowing them, empowers your other traps
+1132	Artifice Mastery	6	passive		0	0	136	70	99	0		proficiency in the craft imparts advanced field survival techniques
+1133	Way of the Spider	6	passive	poison	0	0	40	5	99	0		enables you to inflict powerful poisonous attacks
+1134	Blink	6	warp		0	0	70	1	99	0		teleport to a target, stunning enemies around you
+1135	Queen of Blades	6	buff	physical,lightning	0	0	34	25	99	0		spinning blades periodically strike at enemies within melee range
+1136	Way of the Phoenix	6	passive	fire	0	0	48	5	99	0		enables you to inflict powerful fiery attacks
+1137	Perfect Being	6	passive		0	0	78	20	99	0		merge with the shadows to become intangible
+1138	Psionic Storm	6	spell	magic	1	0	106	10	99	0		creates a tempest of mental energy at the target point
+1139	Pinnacle	6	buff		0	0	116	30	99	0		strength for mental prowess. the assassin forgoes combat
+1140	Vampiric Icon	6	spell	physical	0	0	88	115	99	0		trace a deadly female glyph with arcane flames
+1141	Prismatic Cloak	6	passive		0	0	128	90	99	0		reduces incoming elemental and magical damage
+1142	Beacon	6	trap	physical,fire	1	0	90	20	99	0		Requires Subterfuge, Disables Catalyst Trap. mark an area for nuclear annihilation
+1145	Way of the Raven	6	passive	cold	0	0	98	90	99	0		enables you to inflict powerful cold attacks
+1146	Way of the Gryphon	6	passive	lightning	0	0	84	5	99	0		enables you to inflict powerful shocking attacks
+1147	Domain	6	upgrade		0	0	148	5	99	0		expands the range of your displacing skills
+1148	Shadowrush	6	upgrade		0	0	164	15	99	0		move quicker while clad in shadows
+1149	Shred	6	upgrade		0	0	166	50	99	0		but leave yourself fatigued. unleash a crushing fury of blades,
+1150	Summon Familiars	6	summon		0	0	30	30	99	0		requires a claw. surprise your enemies with deadly bat summons
+1151	Vampiric Strike	6	attack	physical,magic	0	0	150	115	99	0		requires a claw. unleash a devastating melee blow while inspired by the night
+1152	Winged Calamity	6	upgrade		0	0	170	70	99	0		familiars become exceptional in combat
+1153	Execution	6	upgrade		0	0	144	40	99	0		requires Broadside. adds magic damage to Broadside after backstabbing
+1154	Momentum	6	upgrade		0	0	142	66	99	0		increases proficiency by reducing the cooldown
+1155	Void Gazer	6	upgrade		0	0	168	100	99	0		channel the void, the void protects
+1156	Lethal Incision	6	buff		0	0	160	15	99	0		(cast again to turn off). concentrate the power of your poisonous blades
+1157	Deadly Constructs	6	upgrade		0	0	162	10	99	0		boosts the piercing potential of Your Basic Traps
+1158	Shadow Flow	6	passive		0	0	185	90	99	0		flow through combat unhindered by any opponent
+1159	Forger's Hegemony	6	passive		0	0	158	80	99	0		regenerate life after being struck by weapon damage
+1160	Cognition	6	passive		0	0	152	50	99	0		enhances your psionic capabilities
+1161	Fanged Assault	6	upgrade		0	0	146	80	99	0		your familiars have a chance to attack with more bats
+1162	Energize	6	upgrade		0	0	172	15	99	0		heal yourself with every cast above 10% mana
+1163	Pneumatic Burst	6	projectile	physical	1	0	175	20	99	0		Requires a Throwing Knife. exploding payload that pelts nearby enemies with dagger shards
+1164	Ring of Steel	6	projectile	physical,magic	1	0	174	50	99	0		Requires a Throwing Knife. a whirling ring of shrapnel that shreds your foes to pieces
+1181	Continuity	6	passive		0	0	0	1	99	0		increases the duration of your buff/debuff skills
+1182	Melee Devotion	6	passive		0	0	2	1	99	0		WARNING: disables most non-melee and summon skills. a melee exclusive layer of damage protection
+1183	Purity	6	passive		0	0	4	1	99	0		protects you against poison damage and curses
+1184	Chemistry	6	passive		0	0	6	1	99	0		increases potion effectiveness compared to other sustain
+1185	Specialization	6	passive		0	0	8	1	99	0		increases the skill cap of your active (non-ultimate) abilities
+1186	Meditation	6	passive		0	0	10	1	99	0		increases your maximum mana and mana regeneration
+1187	Endurance	6	passive		0	0	12	1	99	0		increases your maximum life
+1188	Tenacity	6	passive		0	0	14	1	99	0		increases physical resistance
+1189	Freedom	6	passive		0	0	16	1	99	0		increases defensive speeds and reduces chilled duration
+1190	Paragon of Fate	6	passive		0	0	18	130	99	0		high level bonuses tied to Heroic Library of Fate progression
+1191	Paragon of Sanctity	6	passive		0	0	20	130	99	0		high level bonuses tied to Heroic Duncraig progression
+1192	FLYING POLAR BUFFALO ERROR	6	passive		0	0	22	1	99	0		
+1193	FLYING POLAR BUFFALO ERROR	6	passive		0	0	24	1	99	0		
+1194	FLYING POLAR BUFFALO ERROR	6	passive		0	0	26	1	99	0		
+1195	FLYING POLAR BUFFALO ERROR	6	passive		0	0	28	1	99	0		
+1198	Titan's Fortitude	-1	buff		0	0	13	1	99	0		booming shout that briefly turns you into mighty stone
+1199	Earthquake	4	attack	physical,magic	1	0	38	1	99	0		requires a melee weapon, cannot be used with elemental weapons. unleash a tremor followed by an aftershock
+1200	Conflux	4	buff	physical	0	0	32	1	99	0		only allows the use of melee and buff/debuff skills. requires an elemental melee weapon. sacrifice physical prowess for elemental power
+1201	Thunder Slam	4	attack	physical	1	0	34	10	99	0		requires a melee weapon. blast out a stunning thunderclap
+1202	Shower of Rocks	4	attack	physical,magic	0	0	36	25	99	0		requires a melee target. requires a melee weapon. a cascade of rocks, damaging and weakening enemies
+1203	Thunderstorm	4	projectile	physical,lightning	1	0	60	15	99	0		requires Conflux. Signature Skill. electrocutes a large area around you
+1204	Lion Stance	4	stance		0	0	42	1	99	0		this stance affects you and your ancient spirits. increases damage dealt and damage received
+1205	Lion Stance	-1	stance		0	0	42	1	99	0		this stance affects you and your ancient spirits. increases damage dealt and damage received
+1206	Snake Stance	4	stance		0	0	44	10	99	0		this stance affects you and your ancient spirits. imbues weapons with deadly poison damage
+1207	Snake Stance	-1	stance		0	0	44	1	99	0		this stance affects you and your ancient spirits. imbues weapons with deadly poison damage
+1208	Eagle Stance	4	stance		0	0	48	20	99	0		this stance only affects you. replenish the body and focus the elements
+1209	Bear Stance	4	stance		0	0	46	15	99	0		this stance only affects you. greatly increases defensive fortitude
+1210	Bear Stance	-1	stance		0	0	46	1	99	0		this stance only affects you. greatly increases defensive fortitude
+1211	Wolf Stance	4	stance		0	0	80	25	99	0		this stance affects you and your ancient spirits. increases attack, hit recovery and movement speed
+1212	Wolf Stance	-1	stance		0	0	80	1	99	0		this stance affects you and your ancient spirits. increases attack, hit recovery and movement speed
+1213	Guardian Spirit	4	summon		0	0	50	1	99	0		a spirit who attacks enemies with axe skills
+1214	Stampede Nova	-1	other	physical	1	0	0	1	99	0		
+1215	Defender Spirit	4	summon		0	0	52	6	99	0		a spirit who attacks in melee and takes damage for you
+1216	Protector Spirit	4	summon		0	0	54	12	99	0		a spirit who attacks in melee and buffs the party
+1217	Shamanic Trance	4	passive		0	0	86	20	99	0		improves the combat prowess of your ancient spirits
+1218	Spirit Walk	4	warp		0	0	102	25	99	0		teleports you and your minions on target enemy, healing you
+1219	Gladiator's Dominance	4	passive		0	0	118	90	99	0		improves both offensive and defensive prowess
+1220	Wolf Companion	4	summon	physical	0	0	96	1	99	0		special - hunt with your faithful wolves
+1223	Ancient Blood	4	passive		0	0	40	5	99	0		increases your life and attack rating
+1224	Wolven Guide	4	upgrade		0	0	66	25	99	0		being near your wolves increases your power
+1225	Mountain King	4	passive		0	0	68	20	99	0		increases strength, dexterity, vitality and energy
+1226	Snake Bite	4	projectile	physical,poison	0	0	70	12	99	0		requires a throwing axe. throwing axe attack that stuns and poisons
+1227	Stampede	4	projectile	physical,lightning	0	0	72	1	99	0		requires a throwing axe. skill changes depending on combat stance. throw multiple axes in a deadly volley
+1228	Overkill	4	projectile	physical	1	0	100	12	99	0		requires a throwing axe. throw a massive shower of axes over a narrow area
+1229	Immortal	4	passive		0	0	104	90	99	0		avoid attacks in battle and recover more quickly
+1230	Thundergod	4	buff	physical,lightning	1	0	90	115	99	0		your attacks stun the target and you emit stun novas
+1231	Runemaster	4	passive		0	0	84	90	99	0		grants a total defense bonus for each rune equipped
+1232	Nephalem Spirit	4	passive		0	0	106	90	99	0		this skill affects you and your ancient spirits. enhance your weapons with ancestral elemental power
+1233	Nephalem Spirit	-1	passive		0	0	106	90	99	0		this skill affects you and your ancient spirits. enhance your weapons with ancestral elemental power
+1234	Whirlwind	4	attack	physical	1	0	112	1	99	0		you cannot learn this skill if you have points in Heart of Stone. requires a melee weapon. become one with the wind in a dance of death
+1235	Elemental Overload	4	passive		0	0	132	15	99	0		requires Conflux. grants elemental absorption after using a signature skill
+1236	Iron Spiral	4	attack	physical,lightning	1	0	116	3	99	0		requires conflux. a vortex of blades shreds the enemy
+1237	Purifying Flame	4	buff		0	0	108	30	99	0		requires Conflux. Signature Skill. a restorative cleansing
+1238	Deep Freeze	4	attack	physical,cold	1	0	92	25	99	0		requires Conflux. Signature Skill. a concentrated burst of deadly ice
+1239	Gale Force	4	upgrade	physical	1	0	130	50	99	0		your Whirlwind attacks splash to nearby enemies
+1240	Precision	4	upgrade		0	0	122	10	99	0		makes your Whirlwind attacks more accurate
+1241	Savagery	4	upgrade		0	0	126	20	99	0		adds deadly strike to your attacks during Whirlwind
+1242	Stoneskin	4	upgrade		0	0	128	30	99	0		increases your defense during Whirlwind
+1243	Lifestealer	4	upgrade		0	0	124	40	99	0		Whirlwind attacks restore life
+1244	Hunter's Mark	4	upgrade		0	0	58	10	99	0		your wolves expose weaknesses in enemy defenses
+1245	Primordial Hunt	4	upgrade		0	0	78	30	99	0		your wolves reduce elemental defenses instead of physical
+1246	Bloodthirst	4	passive		0	0	136	40	99	0		requires 30 points in throwing axe skills. additional bonuses from life steal depending on your stance
+1247	Citadel	4	upgrade		0	0	134	30	99	0		increases your maximum block chance
+1248	Spirit Reave	4	attack	magic	0	0	88	20	99	0		requires a melee target. magic damage over time melee attack
+1249	Primordial Strike	4	attack	physical,magic	0	0	110	40	99	0		requires Conflux. discharge the power of the elements
+1250	Upheaval	4	upgrade		0	0	120	15	99	0		adds physical damage to your Thunder Slam
+1251	Leap	4	warp		0	0	94	15	20	0		jump over your foes
+1252	Aftermath	4	upgrade		0	0	98	50	99	0		Requires Heart of Stone. Shower of Rocks is improved by the might of Arreat
+1253	Heart of Stone	4	passive		0	0	114	20	99	0		you cannot learn this skill if you have points in Whirlwind. only allows the use of melee, summoning and buff/debuff skills. amplifies your physical prowess and nullifies your elemental power
+1254	Executioner	4	upgrade		0	0	138	60	99	0		improves Whirlwind if wielding a two handed weapon
+1255	Spirit Bond	4	upgrade		0	0	140	70	99	0		Spirit Reave's duration increases with your summon count
+1256	Galvanism	4	upgrade		0	0	144	93	99	0		empowers Iron Spiral and Thunderstorm
+1257	Ancestral Endurance	4	upgrade		0	0	148	30	99	0		requires 45 points in Shaman tree skills. increases your damage mitigation after using Spirit Reave
+1258	Tectonics	4	upgrade		0	0	142	110	99	0		your Earthquakes trigger Shower of Rocks if powerful enough
+1260	Mighty Vigor	4	proficiency		0	0	152	50	99	0		you may pick up to 2. passive - your strength increases your bloodthirst
+1261	Pillage	4	proficiency		0	0	146	100	99	0		you may pick up to 2. passive - find extra loot when you slay monsters
+1262	Unyielding	4	proficiency		0	0	154	45	99	0		you may pick up to 2. passive - gain physical resistance after being hit
+1263	Aptitude	4	proficiency		0	0	156	120	99	0		you may pick up to 2. passive - your combat stance becomes more effective with experience
+1264	Warder	4	proficiency		0	0	150	90	99	0		requires a barbarian class shield. you may pick up to 2. passive - protects you from damage for a short time after blocking
+1274	Continuity	4	passive		0	0	0	1	99	0		increases the duration of your buff/debuff skills
+1275	Melee Devotion	4	passive		0	0	2	1	99	0		WARNING: disables most non-melee and summon skills. a melee exclusive layer of damage protection
+1276	Purity	4	passive		0	0	4	1	99	0		protects you against poison damage and curses
+1277	Chemistry	4	passive		0	0	6	1	99	0		increases potion effectiveness compared to other sustain
+1278	Specialization	4	passive		0	0	8	1	99	0		increases the skill cap of your active (non-ultimate) abilities
+1279	Meditation	4	passive		0	0	10	1	99	0		increases your maximum mana and mana regeneration
+1280	Endurance	4	passive		0	0	12	1	99	0		increases your maximum life
+1281	Tenacity	4	passive		0	0	14	1	99	0		increases physical resistance
+1282	Freedom	4	passive		0	0	16	1	99	0		increases defensive speeds and reduces chilled duration
+1283	Paragon of Fate	4	passive		0	0	18	130	99	0		high level bonuses tied to Heroic Library of Fate progression
+1284	Paragon of Sanctity	4	passive		0	0	20	130	99	0		high level bonuses tied to Heroic Duncraig progression
+1285	FLYING POLAR BUFFALO ERROR	4	passive		0	0	22	1	99	0		
+1286	FLYING POLAR BUFFALO ERROR	4	passive		0	0	24	1	99	0		
+1287	FLYING POLAR BUFFALO ERROR	4	passive		0	0	26	1	99	0		
+1288	FLYING POLAR BUFFALO ERROR	4	passive		0	0	28	1	99	0		
+1291	Mark of the Wild	-1	buff		0	0	14	1	99	0		invoke the power of the wild to strengthen self or target ally
+1292	Wereowl Form	5	morph		0	0	60	1	99	0		requires a dagger. transform into a mythical creature with deadly capabilities
+1294	Ferocity	5	upgrade		0	0	90	6	99	0		your predatory instincts enhance your lethality
+1295	Earth Talons	5	projectile	physical,lightning	0	0	128	3	99	0		create a wall of surging spikes below your preys
+1296	Steady Shot	5	projectile	physical,fire	0	0	140	1	99	0		requires a bow or crossbow. focuses the hunter for more complex shots
+1297	Pathfinder	5	passive		0	0	46	35	99	0		requires a bow or crossbow. increases your damage and mobility
+1298	Bear Companion	5	summon		0	0	48	20	99	0		hunters are bonded to an animal from a young age
+1299	Armageddon	5	buff	fire	0	0	76	30	99	0		cannot be used with Frigid Domain. rain meteors from the sky to obliterate your foes
+1300	Frigid Domain	5	buff	physical,cold	0	0	134	30	99	0		cannot be used with Armageddon. conjure a field of frozen air that slows nearby enemies
+1303	Werebear Morph	5	morph		0	0	88	1	99	0		requires an axe or mace. transform into a deadly werebear with exceptional life and damage
+1304	Rend	5	attack	physical	1	0	120	4	99	0		requires an axe or mace. impale your enemies on a burst of spines
+1305	Hunger	5	passive		0	0	72	30	99	0		recover lost life by eating your enemies
+1306	Wildfire	5	melee spell	fire	0	0	130	10	99	0		requires an axe or mace. your unrelenting might burns as wildfire through demonic ranks
+1307	Idol of Scosglen	5	buff	physical,fire	0	0	136	20	99	0		transmutes the surrounding air into a layer of impervious stone
+1308	Werewolf Form	5	morph		0	0	142	1	99	0		requires a sword. transform into a nocturnal hunter with savage melee abilities
+1309	Mana Pulse	5	attack	physical,cold	0	0	144	3	99	0		requires a melee target. requires a sword. gelid melee strike that restores mana and stamina
+1310	Harbinger	5	warp	physical,cold	0	0	146	5	99	0		requires a sword. collide with prey in a surge of ravenous hunger
+1311	Feed the Pack	5	passive		0	0	58	10	99	0		reanimate feral wolf spirits and heal your wounds
+1313	Twisted Claw	5	attack	physical,cold	0	0	148	15	99	0		requires a sword. melee hit which unleashes a spiral of damaging twisters
+1314	Elvensong	5	summon		0	0	114	15	99	0		an elfin spirit whose song charms nearby enemies
+1316	Barkskin	5	passive		0	0	106	10	99	0		the resiliency of nature imbues your flesh
+1317	Harvesters	5	summon		0	0	78	20	99	0		ferocious plant creatures with a poison attack
+1318	Venomous Aura	-1	aura		0	0	0	1	99	0		
+1319	Mythal	5	debuff		0	0	138	90	99	2		field of wild magic that pierces resistances
+1320	Symbiosis	5	buff		0	0	104	115	99	0		develop the traits of Scosglen's wilderness. harmony with nature allows druids to
+1321	Vine Companion	5	summon	poison	0	0	152	90	99	0		that petrifies enemies and empowers you. invoke a poisonous ally
+1323	Survival Instinct	5	passive		0	0	92	90	99	0		survival in harsh conditions has taught you well
+1324	Faerie Fire	5	buff	physical	0	0	84	90	99	0		dazzling lights that damage enemies. protects you and leaves a trail of
+1325	Growth	5	passive		0	0	30	35	99	0		increased resistances make the Harvesters ripe for battle
+1326	Bloom	5	upgrade		0	0	32	25	99	0		increases efficiency for the party. harvesters gain an aura that
+1327	Bestial Potency	5	upgrade		0	0	34	5	99	0		the magic pervading the Werebear form slows down your prey
+1328	Ancestral Protection	5	upgrade		0	0	38	25	99	0		become unbreakable like the ridges of Scosglen under its cold storms. a blessing from Fiacla-Gear
+1329	Primal Dominance	5	upgrade		0	0	36	15	99	0		your bestial senses boost battle proficiency
+1330	Feral Escalation	5	passive		0	0	56	25	99	0		but causes your mana to drain even faster. adds deadly strike chance during wolf form,
+1331	Ceaseless Fury	5	upgrade		0	0	40	6	99	0		a reduced cooldown enables a limitless ferociousness
+1332	Howl of the Spirits	5	buff		0	0	150	50	99	0		allied undead minions and reanimates are paralyzed in fear. the feral call echoes in the fury of the hunt
+1333	Charged Talons	5	upgrade		0	0	64	9	99	0		the sharp spikes puncture the enemy and shock its body
+1334	Steel Wings	5	upgrade		0	0	66	30	99	0		increases your chance to block while in Wereowl Form
+1335	Progeny's Blessing	5	upgrade		0	0	62	40	99	0		Egg Traps empower you upon hatching
+1336	Erupting Strike	5	upgrade		0	0	68	15	99	0		increases the fire damage of your hunter skills
+1337	Heart of the Pack	5	upgrade		0	0	70	25	99	0		the link with your companion manifests as a powerful party buff
+1338	Spiritual Alignment	5	passive		0	0	82	15	99	0		increases your fire and cold spell damage
+1340	Tracking	5	passive		0	0	110	70	99	0		requires 70 points in other hunter tree skills. the expertise of a Hunter traces your path to greater heights
+1341	Ancestral Force	5	upgrade		0	0	108	40	99	0		emit heavy shockwaves like the winds of Scosglen against its invaders. a blessing from Bul-Kathos
+1342	Primal Bond	5	passive		0	0	156	30	99	0		requires 25 points in Bear Companion. increases weapon physical damage based on summon resists
+1343	Devouring Cloud	5	spell	poison	0	0	154	15	99	0		advancing contagion that creates deadly acid clouds on impact
+1344	Ravage	5	attack	physical,fire	1	0	158	15	99	0		requires an axe or mace. Recklessly tear through an area causing death and destruction
+1345	Lunar Assault	5	buff	physical	1	0	160	4	99	0		Requires a Sword. Your attacks assault your foes with blasts of lunar energy
+1360	Continuity	5	passive		0	0	0	1	99	0		increases the duration of your buff/debuff skills
+1361	Melee Devotion	5	passive		0	0	2	1	99	0		WARNING: disables most non-melee and summon skills. a melee exclusive layer of damage protection
+1362	Purity	5	passive		0	0	4	1	99	0		protects you against poison damage and curses
+1363	Chemistry	5	passive		0	0	6	1	99	0		increases potion effectiveness compared to other sustain
+1364	Specialization	5	passive		0	0	8	1	99	0		increases the skill cap of your active (non-ultimate) abilities
+1365	Meditation	5	passive		0	0	10	1	99	0		increases your maximum mana and mana regeneration
+1366	Endurance	5	passive		0	0	12	1	99	0		increases your maximum life
+1367	Tenacity	5	passive		0	0	14	1	99	0		increases physical resistance
+1368	Freedom	5	passive		0	0	16	1	99	0		increases defensive speeds and reduces chilled duration
+1369	Paragon of Fate	5	passive		0	0	18	130	99	0		high level bonuses tied to Heroic Library of Fate progression
+1370	Paragon of Sanctity	5	passive		0	0	20	130	99	0		high level bonuses tied to Heroic Duncraig progression
+1371	FLYING POLAR BUFFALO ERROR	5	passive		0	0	22	1	99	0		
+1372	FLYING POLAR BUFFALO ERROR	5	passive		0	0	24	1	99	0		
+1373	FLYING POLAR BUFFALO ERROR	5	passive		0	0	26	1	99	0		
+1374	FLYING POLAR BUFFALO ERROR	5	passive		0	0	28	1	99	0		
+1377	Bend the Shadows	-1	warp		0	0	248	1	99	0		teleports you and your army to a nearby location
+1379	Death Ripple	2	projectile	physical,magic	1	0	146	1	99	0		conjure a deathly ghost lance that explodes on impact
+1380	Soul Sever	2	passive		0	0	144	60	99	0		requires 50 points in other malice tree skills. the soul of a target afflicted in mind and body departs its shell
+1381	Dream Eater	2	spell	physical	0	0	148	10	99	0		target foe is consumed by horror
+1382	Nightwalker	2	passive		0	0	150	50	99	0		gain mastery over the black arts
+1384	Carnage	2	attack	physical,fire	1	0	114	5	99	0		requires a melee target. requires a scythe or dagger. channel a fiery shockwave through your weapon
+1385	Parasite	2	attack	physical,cold,magic	0	0	128	1	99	0		requires a scythe or dagger. releases a magic scourge that tears between multiple targets
+1386	Famine	2	passive		0	0	102	20	99	0		increases damage and returns life when you hit
+1387	Angel of Death	2	warp	physical,poison	0	0	50	15	99	0		requires a melee weapon. step through the shadows to gouge the souls of your enemies
+1388	Deathlord	2	buff		0	0	110	20	99	0		only allows the use of melee, special summon and buff/debuff skills. embrace the dark title in exchange for an upsurge of power
+1389	Embalming	2	passive		0	0	134	1	99	0		ritual of the initiates fortifies you and your minions
+1390	Bane	2	curse		0	0	142	30	99	0		enemies near target minion are weaker to physical damage
+1391	Death Pact	2	passive		0	0	162	37	99	0		your devotion determines your combat strengths
+1392	Death Ward	2	passive		0	0	96	15	99	0		dark masteries increase your defense
+1394	Abyss Knight	2	summon		0	0	156	12	99	0		death knights with a ranged void blast
+1396	Night Hawks	2	summon		0	0	166	6	99	0		immolating hawks that seek their preys to deal focused damage
+1397	Resurgence	2	passive		0	0	168	25	99	0		your dark army grows stronger
+1398	Frostclaw Totem	2	totem,summon	cold	1	0	72	15	99	0		casts an intense burst of cold at nearby enemies
+1400	Fireheart Totem	2	totem,summon	fire	0	0	74	1	99	0		casts explosive fireballs at nearby enemies
+1402	Apprenticeship	2	passive		0	0	192	1	99	0		the hidden path of totemancy is revealed to you
+1403	Soulbond	2	passive		0	0	170	40	99	0		when all elemental totems are present a mystic bond empowers them
+1408	Stormeye Totem	2	totem,summon	lightning	0	0	78	10	99	0		casts a crackling discharge of lightning
+1410	Debilitating Concoction	2	projectile		0	0	100	30	99	0		requires a crossbow. lob a mixture of vile liquids that greatly hinders your foes
+1411	Alchemical Preparation	2	passive		0	0	180	20	99	0		your alchemy skills allow you to prepare more numerous and powerful mixtures
+1412	Talon's Hold	2	passive		0	0	54	90	99	0		slows down targets and reanimates them as skeleton warriors
+1414	Thunder Wave	-1	other	physical	0	0	0	1	99	0		
+1415	Rathma's Chosen	2	summon		0	0	84	90	99	0		empowering your combat prowess. evoke rathma's avatar upon sanctuary,. (Melee/Crossbow Specialty)
+1417	Veil King	2	summon		0	0	178	90	99	0		skeletal warlord, the Veil King. bind to the mortal plane the might of the supreme. (Summoner Specialty)
+1423	Mold the Flesh	2	upgrade		0	0	30	5	99	0		with deeper knowledge the adepts further empower themselves
+1424	Grim Vision	2	upgrade		0	0	32	30	99	0		skeletons provide an offensive aura to allies
+1425	Violent Immolation	2	upgrade		0	0	34	40	99	0		deprived of any hesitation the hawks deal higher damage
+1426	From the Abyss	2	upgrade		0	0	36	50	99	0		knights trigger Chaos Novas on death
+1427	Metal Solace	2	upgrade		0	0	38	60	99	0		the metal flesh mends itself and the golem regenerates its wounds
+1428	Onslaught	2	upgrade		0	0	42	10	99	0		reduced cooldown for more killing power
+1429	Reaper	2	upgrade		0	0	40	25	99	0		requires 5 points in parasite. deepens the parasite bloodthirst granting more damage and range
+1430	Ominous Vigor	2	passive		0	0	44	40	99	0		requires 30 points in other melee tree skills. heightens your chances to block, your strength and dexterity
+1431	Demonic Commune	2	upgrade		0	0	46	30	99	0		increased movement speed gifted by a profane bond
+1433	Flameburst Shot	2	projectile	physical,fire	1	0	182	10	99	0		requires a crossbow. blasts out a short ranged spread of fire in front of you
+1434	Ignite	2	upgrade		0	0	184	30	99	0		through occult practices fire damage is greatly increased
+1435	Occult Path	2	passive		0	0	186	30	99	0		requires 20 points in other malice tree skills. across the darkness a new path is revealed
+1436	Exile	2	curse		0	0	188	1	99	0		causing them to be mercilessly assaulted. the cursed victims are perceived as enemies by their ranks,
+1437	Terror	2	upgrade		0	0	190	20	99	0		inflicts a deepening terror upon your target
+1438	Dark Gathering	2	upgrade		0	0	172	15	99	0		your authority in the dark arts grows jointly with your army
+1439	Dirge	2	upgrade		0	0	194	30	99	0		totems unleash their spell when killed
+1440	Soulchain	2	passive		0	0	196	40	99	0		sacrifice two elements for greater proficiency in a third
+1441	Blight Descent	2	upgrade		0	0	198	35	99	0		gain poison damage to all your attacks after jumping
+1442	Voodoo Practice	2	passive		0	0	200	30	99	0		your devoted practice to the dark arts grants you power
+1443	Life From Death	2	passive		0	0	184	50	99	0		requires voodoo practice or debilitating concoction. insight on the secrets of life and death heighten your endurance
+1444	Deathly Effigy	2	trap,summon	physical	0	0	204	10	99	0		Requires a Crossbow. conjure a terrifying effigy that fires rings of bolts and shreds nearby corpses
+1448	Brutal Effigy	2	upgrade		0	0	202	20	99	0		your effigy gains an aura that boosts your combat prowess while nearby
+1449	Torment	2	melee spell	physical,poison	1	0	208	1	99	0		bombard your target with toxic souls of the damned
+1450	Relentless	2	upgrade		0	0	144	115	99	0		mastery of the profane arts allows you to summon more spirits
+1451	Gift of Blood	2	passive		0	0	154	50	99	0		only allows the use of melee, special summon and buff/debuff skills. sacrifice blood to become that which you control
+1452	Land of the Dead	2	buff		0	0	206	115	99	0		your mastery of the macabre arts rewards you
+1458	Continuity	2	passive		0	0	0	1	99	0		increases the duration of your buff/debuff skills
+1459	Melee Devotion	2	passive		0	0	2	1	99	0		WARNING: disables most non-melee and summon skills. a melee exclusive layer of damage protection
+1460	Purity	2	passive		0	0	4	1	99	0		protects you against poison damage and curses
+1461	Chemistry	2	passive		0	0	6	1	99	0		increases potion effectiveness compared to other sustain
+1462	Specialization	2	passive		0	0	8	1	99	0		increases the skill cap of your active (non-ultimate) abilities
+1463	Meditation	2	passive		0	0	10	1	99	0		increases your maximum mana and mana regeneration
+1464	Endurance	2	passive		0	0	12	1	99	0		increases your maximum life
+1465	Tenacity	2	passive		0	0	14	1	99	0		increases physical resistance
+1466	Freedom	2	passive		0	0	16	1	99	0		increases defensive speeds and reduces chilled duration
+1467	Paragon of Fate	2	passive		0	0	18	130	99	0		high level bonuses tied to Heroic Library of Fate progression
+1468	Paragon of Sanctity	2	passive		0	0	20	130	99	0		high level bonuses tied to Heroic Duncraig progression
+1469	FLYING POLAR BUFFALO ERROR	2	passive		0	0	22	1	99	0		
+1470	FLYING POLAR BUFFALO ERROR	2	passive		0	0	24	1	99	0		
+1471	FLYING POLAR BUFFALO ERROR	2	passive		0	0	26	1	99	0		
+1472	FLYING POLAR BUFFALO ERROR	2	passive		0	0	28	1	99	0		
+1475	Vindicate	-1	buff		0	0	17	-10	99	0		heals the party and boosts damage
+1476	Retaliate	3	attack	physical,fire	0	0	30	1	99	0		requires a melee weapon. strike back with a vengeance
+1477	Divine Judgement	3	attack	physical	0	0	100	10	99	0		requires a melee weapon. invoke a cascade of heavenly power to purify evil
+1478	Holy Fire	3	passive	fire	0	0	86	20	99	0		endows the weapons of the honorable with blessed light
+1479	Lionheart	3	buff		0	0	128	20	99	0		only allows the use of melee, summoning and buff/debuff skills. increases offensive and defensive power
+1480	Colosseum	3	warp,curse	physical,fire	1	0	110	55	99	0		weakening foes within the impact zone. crash into an enemy target
+1481	Solar Flare	3	spell	physical,fire	1	0	130	10	99	0		usable under melee locks. burn and blind enemies in a large area around you
+1482	Dragon Jaws	3	spell,curse	physical	1	0	104	1	99	0		shreds the target area with monstrous fangs
+1483	Scion	3	passive		0	0	154	20	99	0		(works only during Solar Flare). the power of the light strengthens you in combat
+1484	Flamestrike	-1	spell	fire	0	0	34	1	0	0		calls down a massive pillar of flames from the sky
+1486	Vessel of Retribution	3	spell	physical	1	0	120	1	99	0		periodically blasts nearby threats with divine magic
+1487	Solstice and Equinox	3	upgrade		0	0	74	5	99	0		increase damage and targets
+1488	Ward of Fate	3	buff		0	0	76	30	99	0		protect yourself with a glowing shield
+1490	Grim Presence	3	buff		0	0	40	1	99	0		placing a point in this skill will disable Tainted Blood. only allows the use of melee, summoning and buff/debuff skills. enemies near you are weaker
+1492	Lemures	3	melee spell	cold	0	0	44	3	99	0		requires a melee weapon. (requires Grim Presence). unleashes multiple homing ice wraiths
+1493	Possession	3	passive		0	0	90	10	99	0		only allows the use of melee, summoning and buff/debuff skills. improves your combat fortitude
+1494	Blood Thorns	3	melee spell	fire	1	0	46	20	99	0		requires a melee weapon. (requires Grim Presence). blasts enemies with burning thorns
+1495	Symphony of Destruction	3	upgrade		0	0	114	30	99	0		your Mind Flay is enhanced near your Slayer
+1497	Stormlord	3	passive		0	0	68	10	99	0		bonus to strength, dexterity, vitality and energy
+1498	Vessel of Judgement	3	spell	physical	1	0	70	1	99	0		periodically assaults enemies with righteous blasts
+1499	Elemental Wisdom	3	buff		0	0	124	1	99	0		your spells and attacks ignore a fraction of enemy resistance
+1500	Life and Death	3	upgrade		0	0	118	10	99	0		increase damage and targets
+1501	Veneration of Justice	3	buff		0	0	126	5	99	0		increases vitality, energy and weapon damage
+1502	Servants of Valor	3	summon		0	0	94	35	99	0		a zealous coven of followers shows no mercy to the enemy
+1503	Absolution	3	spell	physical,magic	0	0	132	15	99	0		concentrate the power of your vessels to purge evil
+1504	Divine Apparition	3	warp	cold	1	0	92	90	99	0		teleport to target location, freezing nearby monsters
+1505	Blessed Life	3	passive		0	0	38	115	99	0		reduces all incoming physical damage
+1506	Resurrect	3	spell		0	0	82	90	99	0		requires 10 points in Servants of Valor. revive target corpses as powerful holy Revenants
+1508	Superbeast	3	buff		0	0	84	90	99	0		morph into a shadow beast, increasing damage
+1509	Dragon's Blessing	3	passive		0	0	98	90	99	0		the dragon gods increase your combat power
+1510	Counterattack	3	upgrade		0	0	146	5	99	0		increase fire damage after taking weapon damage
+1511	Consecration	3	passive		0	0	144	15	99	0		Turn from holy flames and embrace the realm of the physical
+1512	Valiance	3	upgrade		0	0	158	35	99	0		increases your movement speed
+1513	Conclave	3	upgrade		0	0	140	40	99	0		empowers your servants of valor
+1514	Fervor	3	upgrade		0	0	148	50	99	0		empowers your servants of valor
+1515	Reverence	3	passive		0	0	152	40	99	0		disables casting ward of fate and veneration of justice. applies relevant effects from ward of fate and veneration of justice
+1516	Transcendence	3	upgrade		0	0	156	50	99	0		(requires Grim Presence). Grim Presence adds fire pierce to your servants of valor
+1517	Frostbite	3	upgrade		0	0	150	90	99	0		(requires Grim Presence). Grim Presence adds cold damage to Divine Apparition
+1518	Confluence	3	upgrade		0	0	142	10	99	0		Mind Flay is stronger when you are healthy
+1519	Acumen	3	passive		0	0	134	70	99	0		mastery over the dark arts improves your abilities
+1520	Dragonbone Armor	3	buff		0	0	160	15	99	0		surrounds you with a protective barrier
+1521	Dragon's Breath	3	debuff		0	0	96	40	99	0		reduces enemy fire resistance and fire damage
+1522	Combustion	3	upgrade		0	0	138	75	99	0		increases the offensive potency of Annihilation
+1523	Apex Predator	3	upgrade		0	0	136	25	99	0		Command holy servants and sap the life from your enemies
+1524	Rite of Thorns	3	upgrade		0	0	162	30	99	0		you cannot learn this skill if you have Rite of the Restless. increases Blood Thorns damage but reduces its area of effect
+1525	Rite of the Restless	3	upgrade		0	0	164	30	99	0		you cannot learn this skill if you have Rite of Thorns. increases Lemures damage but reduces its area of effect
+1526	Sanctity	3	passive		0	0	122	15	99	0		abandon the physical to increase elemental prowess
+1527	Habeas Corpus	3	spell		0	0	168	90	99	0		spawn corpses of enemies you've Resurrected last
+1528	Sentence	3	spell	physical,magic	0	0	170	15	99	0		condemn nearby enemies to endure centuries of torment in an instant
+1529	Arbiter	3	buff		0	0	172	90	99	0		become a disciple of justice; protected by light that blinds lesser enemies
+1544	Continuity	3	passive		0	0	0	1	99	0		increases the duration of your buff/debuff skills
+1545	Melee Devotion	3	passive		0	0	2	1	99	0		WARNING: disables most non-melee and summon skills. a melee exclusive layer of damage protection
+1546	Purity	3	passive		0	0	4	1	99	0		protects you against poison damage and curses
+1547	Chemistry	3	passive		0	0	6	1	99	0		increases potion effectiveness compared to other sustain
+1548	Specialization	3	passive		0	0	8	1	99	0		increases the skill cap of your active (non-ultimate) abilities
+1549	Meditation	3	passive		0	0	10	1	99	0		increases your maximum mana and mana regeneration
+1550	Endurance	3	passive		0	0	12	1	99	0		increases your maximum life
+1551	Tenacity	3	passive		0	0	14	1	99	0		increases physical resistance
+1552	Freedom	3	passive		0	0	16	1	99	0		increases defensive speeds and reduces chilled duration
+1553	Paragon of Fate	3	passive		0	0	18	130	99	0		high level bonuses tied to Heroic Library of Fate progression
+1554	Paragon of Sanctity	3	passive		0	0	20	130	99	0		high level bonuses tied to Heroic Duncraig progression
+1555	FLYING POLAR BUFFALO ERROR	3	passive		0	0	22	1	99	0		
+1556	FLYING POLAR BUFFALO ERROR	3	passive		0	0	24	1	99	0		
+1557	FLYING POLAR BUFFALO ERROR	3	passive		0	0	26	1	99	0		
+1558	FLYING POLAR BUFFALO ERROR	3	passive		0	0	28	1	99	0		
+1561	Mana Shield	-1	buff		0	0	22	1	0	0		expend arcane energy to protect your well-being
+1562	Living Flame	1	passive		0	0	132	15	99	0		grants life regeneration and increases max life
+1563	Firedance	1	buff		0	0	136	30	99	1		a circle of sacred fire that empowers spells and attacks
+1564	Snow Queen	1	passive		0	0	140	15	99	0		block chance based on energy and damage to class spells
+1566	Thunderstone	1	spell	lightning	1	0	52	15	99	0		throw a charged stone that emits charged bolts on impact
+1567	Warp Armor	1	passive		0	0	96	15	99	0		magically increases your total defense rating
+1568	Nova Charge	1	buff	lightning	1	0	102	30	99	0		periodically discharge static novas when near enemies
+1569	Vengeful Power	1	passive		0	0	142	15	99	0		increases spell damage when struck and crushes attackers
+1570	Hive	1	buff	poison	0	0	68	30	99	0		periodically unleash deadly insect swarms when near enemies
+1571	Mooncall	1	buff		0	0	70	1	99	0		requires a melee weapon. improves your melee combat prowess
+1573	Fusillade	1	projectile	physical,magic	1	0	148	30	99	0		only allows the use of melee, summoning and buff/debuff skills. requires a staff, orb or crystal sword. a mystic trap that spits waves of bladed steel
+1575	Bladestorm	1	attack	physical,magic	0	0	134	3	99	0		requires a staff, orb, or a sword. unleash magical homing blades
+1576	Immersion	1	spell	physical	0	0	154	1	99	0		an energy wave dealing damage based on lost mana
+1577	Raven Familiar	1	summon	physical	0	0	128	20	99	0		grants an aura which increases caster prowess
+1579	Mana Sweep	1	spell	physical	0	0	76	30	99	0		you cannot learn this skill if you have points in elemental proficiency skills. steals mana and damages nearby enemies based on lost mana
+1580	Antimass	1	spell		0	0	152	30	99	0		converts your mana to health
+1581	Symbol of Esu	1	passive		0	0	122	90	99	0		increases your elemental absorption and spell focus
+1582	Chronofield	1	curse		0	0	42	90	99	0		warp spacetime to slow enemies and distort matter
+1583	Witch Blood	1	passive		0	0	56	90	99	0		sorceress spells cast from a full life orb do more damage
+1584	Baneblade	1	buff		0	0	144	90	99	0		(cast again to turn off). only allows the use of melee, summoning and buff/debuff skills. gain the powers of a warrior crowned by the goddess
+1585	Havoc	1	proficiency	fire	1	0	158	60	99	0		requires overheat and at least 50% heat to cast, otherwise has no effect. you cannot learn this skill if you have points in Mana Sweep. requires 50 points in other fire tree skills. spell - a devastating fiery incantation
+1587	Crystalline Barrier	1	buff	cold	0	0	38	10	99	0		disables Mooncall damage bonuses. requires an orb or scepter. a protective shield freezing melee attackers
+1588	Superposition	1	warp		0	0	36	25	99	0		short ranged teleport
+1589	Glacial Torrent	1	attack	cold	0	0	46	15	99	0		requires an orb or scepter. unleash a freezing cascade through your weapon
+1590	Wintertide	1	warp	cold	0	0	44	30	99	0		requires an orb or scepter. teleports you to a target enemy
+1591	Frostborn	1	proficiency		0	0	60	100	99	0		only allows the use of melee, summoning and buff/debuff skills. you cannot learn this skill if you have points in Mana Sweep. requires 50 points in other cold tree skills. passive - empowers your cold tree spells
+1592	Rime	1	upgrade		0	0	64	50	99	0		your energy reserves improve Wintertide
+1593	Hoar Frost	1	upgrade		0	0	62	40	99	0		adds cold damage to Wintertide
+1594	Eye of the Storm	1	upgrade		0	0	54	20	99	0		you become shielded while casting Thunderstone
+1595	Mind Spark	1	upgrade		0	0	58	100	99	0		your energy reserves enhance Tempest
+1596	Elucidation	1	upgrade		0	0	78	80	99	0		Lorenado damage increases with poison duration
+1597	Inoculation	1	upgrade		0	0	170	40	99	0		requires 5 skill points to unlock effects. Miasma heals you and repels incoming poisons
+1598	Blight	1	proficiency		0	0	66	100	99	0		you cannot learn this skill if you have points in Mana Sweep. requires 50 points in other poison tree skills. passive - energy enhances entropy
+1599	Incineration	1	upgrade		0	0	30	50	99	0		your heat empowers Flamefront
+1600	Pyre	1	upgrade		0	0	164	50	99	0		your heat empowers flamestrike
+1601	Primordial Might	1	upgrade		0	0	84	40	99	0		only allows the use of melee, summoning and buff/debuff skills. Mooncall increases elemental power instead of physical
+1602	Cold Blooded	1	upgrade		0	0	82	70	99	0		does not work with Warp Blades. using Bladestorm with a crystal sword triggers a Glacial Burst
+1603	Premonition	1	upgrade		0	0	86	90	99	0		maximum block chance is increased during Fusillade
+1604	Arcane Sustenance	1	upgrade		0	0	160	40	99	0		Mana Shield is improved while Fusillade is active
+1605	Arcane Fury	1	buff		0	0	116	100	99	0		requires 50 points in other arcane tree skills. unleash powerful reserves of arcane energy
+1606	Determination	1	passive		0	0	162	40	99	0		only allows the use of melee, summoning and buff/debuff skills. offense is the best defense
+1607	Fatal Focus	1	passive		0	0	80	70	99	0		increases your deadly strike at the cost of your maximum block chance
+1608	Entanglement	1	proficiency		0	0	172	100	99	0		requires 50 points in other lightning tree skills. you cannot learn this skill if you have points in Mana Sweep or Molten Core. upgrade - Superposition leaves you entangled
+1609	Overheat	1	buff	fire	0	0	168	15	99	0		expend excess heat to burn nearby foes and empower your spells
+1610	Molten Core	1	passive		0	0	166	1	99	0		your fire skills build heat to devastate your enemies and melt their weapons
+1611	Decay	1	upgrade		0	0	72	60	99	0		requires 5 skill points in Inoculation to learn. requires 5 skill points to unlock effects. Miasma temporarily increases your poison spell damage and duration
+1612	Warmth	1	passive		0	0	100	5	99	0		provides faster heat generation and resistance to the cold
+1614	Emberstep	1	warp		0	0	130	15	99	0		teleport to the target location and generate heat
+1620	Continuity	1	passive		0	0	0	1	99	0		increases the duration of your buff/debuff skills
+1621	Melee Devotion	1	passive		0	0	2	1	99	0		WARNING: disables most non-melee and summon skills. a melee exclusive layer of damage protection
+1622	Purity	1	passive		0	0	4	1	99	0		protects you against poison damage and curses
+1623	Chemistry	1	passive		0	0	6	1	99	0		increases potion effectiveness compared to other sustain
+1624	Specialization	1	passive		0	0	8	1	99	0		increases the skill cap of your active (non-ultimate) abilities
+1625	Meditation	1	passive		0	0	10	1	99	0		increases your maximum mana and mana regeneration
+1626	Endurance	1	passive		0	0	12	1	99	0		increases your maximum life
+1627	Tenacity	1	passive		0	0	14	1	99	0		increases physical resistance
+1628	Freedom	1	passive		0	0	16	1	99	0		increases defensive speeds and reduces chilled duration
+1629	Paragon of Fate	1	passive		0	0	18	130	99	0		high level bonuses tied to Heroic Library of Fate progression
+1630	Paragon of Sanctity	1	passive		0	0	20	130	99	0		high level bonuses tied to Heroic Duncraig progression
+1631	FLYING POLAR BUFFALO ERROR	1	passive		0	0	22	1	99	0		
+1632	FLYING POLAR BUFFALO ERROR	1	passive		0	0	24	1	99	0		
+1633	FLYING POLAR BUFFALO ERROR	1	passive		0	0	26	1	99	0		
+1634	FLYING POLAR BUFFALO ERROR	1	passive		0	0	28	1	99	0		
+1637	Move Only	-1	other	physical	0	0	226	1	0	0		walk to target location
+1638	Town Portal	-1	other		0	0	6	1	0	0		create a magic portal to the nearest town
+1639	Summon Edyrem	-1	summon		0	1	4	1	99	0		but they are the only beings that can harm their sworn foes!. the spirits are powerless against most physical enemies,. may only be used near Lilith's minions
+1640	Pentagram	-1	melee spell	fire	1	1	186	1	99	0		creates an expanding pentagram of fire around you
+1641	Trinity Nova	-1	spell		0	0	220	-10	99	0		cast a powerful tri-elemental nova
+1642	Meteor Shower	-1	other	fire	1	1	47	-10	99	1		bombard the target area with a continuous rain of meteors
+1643	Blindside	-1	other	physical,magic	0	1	0	1	99	0		requires a bow or crossbow. arrow that hits and stuns a random nearby enemy
+1644	Sandstorm	-1	attack	physical	1	1	83	-10	99	0		requires a staff, spear, or naginata. the speed of your weapon conjures a storm of twisters
+1645	Harbinger	-1	warp	physical,cold	0	0	97	12	99	0		requires a sword. collide with prey in a surge of ravenous hunger
+1646	Ultimate Chaos	-1	projectile	physical	0	1	104	-10	99	0		devastate enemies by drawing power from the Void
+1647	Voidstar	-1	spell	cold	0	0	105	1	99	0		evil entity which fires bone spears at nearby enemies
+1648	Noctule	-1	attack	physical,magic	1	0	130	24	99	0		requires a claw. conjures bats which burst away on impact
+1649	Rapid Wyrmshot	-1	projectile	physical	1	0	166	1	99	0		requires a bow or crossbow. fire a dragon spirit that bombards nearby enemies with spines
+1650	Smite	-1	attack	physical,fire	0	0	237	1	99	0		use holy light as a weapon to destroy your enemies
+1652	Arcane Swarm	-1	spell	magic	0	1	16	1	99	0		requires a bow or crossbow. shred enemies with crisscrossing magic arrows
+1653	Barrage	-1	projectile	physical,magic	1	0	238	6	99	0		requires a bow or crossbow. fires a storm of bolts in all directions around you
+1654	Parasite	-1	attack	physical,magic	0	0	239	6	99	0		requires a melee weapon. releases a blood eater that jumps between multiple targets
+1655	Lex Talionis	-1	buff	physical	1	0	244	90	99	0		enemies near you trigger special retaliate novas that multi-hit
+1656	Ravenous Flames	-1	aura	fire	1	0	245	1	99	0		burns nearby enemies with all-consuming fire
+1657	War Cry	-1	spell	physical,magic	1	0	246	1	99	0		to channel their shouts into devastating shockwaves. legends tell of elder shamans who were able
+1659	Bear Claw Nova	-1	projectile	physical,magic	1	0	240	1	99	0		throwing axe nova attack
+1660	Ranged Blood Thorns	-1	spell		0	0	241	1	99	0		target enemy to blast them with burning thorns
+1662	APF-20 'Maelstrom' MkI	-1	projectile	physical,magic	1	0	243	1	99	0		requires a throwing weapon. emits flechettes while moving and explodes on impact
+1663	Charged Strike	-1	attack	physical,lightning	0	0	247	1	100	0		requires a melee weapon. release piercing charged bolts from your weapon
+1664	Treewarden Form	-1	buff		0	1	0	1	99	0		requires an axe or mace. only allows the use of melee, summoning and buff/debuff skills. transform into a massive treant with a crushing attack
+1665	Funeral Pyre	-1	spell	fire	0	0	125	1	99	0		spawn an undead horde to be incinerated in horrid flame
+1666	Spore Shot	-1	projectile	physical,magic	0	0	14	12	99	0		a parasitic arrow which splits in two, which split in two...
+1667	Nova Shot	-1	projectile	physical,fire	1	0	18	24	99	0		a ring of arrows around you
+1668	Split Arrow	-1	projectile	physical,magic	0	0	12	6	99	0		requires a bow or crossbow. fires arrows at nearby enemies
+1669	Laughing Ghost	-1	projectile	physical,magic	1	0	110	1	99	0		a bone fetish leaps and explodes at a fixed range
+1670	Divine Apparition	-1	warp	cold	1	0	92	-10	99	0		teleport to target location, freezing nearby monsters
+1671	Teleport	-1	other		0	1	31	1	99	0		teleport to target location
+1672	Ring of Light	-1	spell	fire	1	1	43	6	99	0		creates a stationary ring of holy fire to burn nearby enemies
+1673	Winter Avatar	-1	melee spell	cold	1	1	42	-10	99	0		requires a melee weapon. floating avatar that blasts the area with frost novas
+1674	Pounce	-1	warp	physical,magic	0	0	28	1	99	0		requires a spear. blink on top of the target, damaging nearby monsters
+1675	Skeletal Flayer	-1	summon		0	1	249	1	99	0		multiple undead Fetish with an aura of blood
+1677	Lamia	-1	summon		0	1	251	1	99	0		many powerful shadow ghost creatures
+1678	Void Archon	-1	summon		0	1	252	1	99	0		a mighty void spirit with an aura that weakens enemy attacks
+1680	Sky Siege	-1	other	physical	1	1	223	1	99	0		requires a bow or crossbow. teleports to target blasting the surrounding area with shrapnel from your bow
+1681	Venomcloud Totem	-1	totem,summon	poison	0	1	253	1	99	0		casts poisonous waves at nearby enemies
+1683	Psicrown	-1	spell	physical	0	1	149	-10	99	0		circle of bouncing psionic missiles whose damage is based on energy
+1684	Splitfire	-1	other	fire	0	1	137	-10	99	0		launches two devastating piercing fireballs to your left and right
+1685	Stormclash	-1	spell	lightning	1	1	204	-10	100	0		conjure lightning spears that explode on impact
+1686	Static Spike	-1	other	lightning	1	1	202	-10	99	0		emit a circle of charged bolts in all directions
+1687	Avalanche	-1	spell	cold	0	1	140	-10	99	0		summon two parallel rolling clouds of frost and ice
+1688	Churel	-1	spell	cold	0	1	98	-10	99	0		gravestone that periodically emits a seeking spirit of ice
+1689	Devouring Cloud	-1	spell	poison	0	1	130	-10	99	0		advancing contagion that creates deadly acid clouds on impact
+1690	Emerald Prison	-1	other	poison	0	1	112	-18	99	0		surrounds target enemy with poison-filled glass globules
+1691	Time Wave	-1	projectile	physical	0	1	138	-10	99	0		every nearby enemy is hit with a timed strike, causing delayed damage
+1692	Shunpo	-1	warp	physical,magic	1	1	189	1	99	0		requires a spear or naginata. teleport to target enemy, dealing weapon damage around you
+1693	Titan's Fortitude	-1	buff		0	1	12	1	99	0		booming shout that briefly turns you into mighty stone
+1694	Soulshatter	-1	other	physical,fire	1	1	89	1	99	0		requires a scythe or dagger. kills target minion and emit a shockwave around you
+1695	Black Lotus Strike	-1	melee spell	poison	0	1	51	1	99	0		requires a melee weapon. creates a wave of expanding poison
+1696	Graveyard	-1	buff	poison	0	0	310	1	99	0		periodically casts a deadly punisher at a nearby enemy
+1697	OHMAN	-1	other	physical	1	1	197	-10	99	0		requires a bow or crossbow. fires the legendary Orb of Homing Multishot Arrow Novas!
+1698	Windform	-1	attack	physical	1	1	174	1	99	0		requires a melee weapon. hit all enemies in your path
+1699	Rock Shock	-1	other	physical,magic	0	1	172	-10	99	0		requires a melee weapon. melee attack that produces a rock that bounces off enemies
+1700	Unholy Armor	-1	other		0	1	108	-10	99	1		turns you or a target ally invulnerable for a short time
+1701	Mana Tide Totem	-1	totem,summon		0	1	50	1	99	0		rapidly regenerates the party's mana
+1703	Elemental Totem	-1	totem,summon		0	1	49	1	99	0		increases elemental damage of the party
+1705	Frozen Orb	-1	spell	cold	0	1	178	1	99	0		creates a globe of frozen death
+1706	Diseased Cattle	-1	other	poison	1	1	46	1	99	0		magically create hexed cows that emit poison clouds
+1707	Slicer Blade	-1	other	physical	1	1	0	1	99	0		
+1708	Lightning Arena	-1	buff	lightning	1	1	184	1	99	0		welcome to the thunderdome!
+1709	Overlord	-1	summon		0	1	122	1	99	0		a shadow overlord to lead your phantom army
+1711	Slicer Blade	-1	other	physical	1	1	173	-10	99	0		throw multiple hovering blades creating a barrier in front of you
+1712	Lightning Fury	-1	projectile	physical,lightning	0	1	254	1	99	0		requires a javelin. lightning bolt that splits on impact
+1713	Limpet Laser	-1	spell	cold	1	0	15	1	99	0		usable under melee locks. device that attaches to a wall and shoots freezing bolts
+1714	Thunder Arena	-1	buff	lightning	1	1	184	1	99	0		welcome to the thunderdome!
+1715	Electrobolt	-1	other	lightning	1	1	111	-10	99	0		fires wide piercing blasts of lightning in front of you
+1716	Ice Beam	-1	other	cold	0	1	194	1	99	0		casts a powerful - wait for it - ice beam
+1717	Shadow Avatar	-1	other	cold	0	1	120	1	99	0		floating avatar that casts freezing waves around it
+1718	Demonic Speed	-1	other		0	1	146	1	99	0		(cast again to turn off). boosts movement speed but renders you vulnerable
+1719	Frostfire Wave	-1	other	cold	0	1	135	1	99	0		unleash homing waves of frost upon your enemies
+1720	Raven Flight	-1	other	magic	0	1	118	1	99	0		unleash a flock of demonic ravens upon your enemies
+1721	Raven Heart	-1	other		0	1	171	1	99	0		increases cold damage but slowly drains your life away
+1722	Typhoon Sentry	-1	other		1	1	123	1	99	0		sentry that blows away nearby enemies with wind blasts
+1723	Death Blossom	-1	melee spell	fire	1	1	58	1	99	0		requires a melee weapon. conjure a searing shockwave of fire
+1724	Death Shards	-1	other	physical	1	1	59	1	99	0		requires a javelin. explodes a corpse in a flurry of razor sharp steel spikes
+1725	Vortex	-1	spell	lightning	1	1	76	1	99	0		creates a rotating whirlpool of electricity at the target spot
+1726	Ice Whirl	-1	other	cold	0	1	196	1	99	0		fires whirling loops of ice and frost to strike multiple targets
+1727	Cautious Strike	-1	attack	physical	0	1	55	1	99	0		requires two melee weapons. temporarily reduce damage taken
+1728	Bloodspeaker's Mark	-1	summon	physical	0	1	141	1	99	0		requires a spear. melee attack that summons one or more allied blood knights
+1729	Blizzard	-1	other	cold	0	1	148	24	99	0		Summons an ice storm to rain cold death onto your enemies
+1730	Golden Calf	-1	summon		0	1	192	1	99	0		summons a golden calf that forces enemies to attack it
+1731	Call Treewarden	-1	other		0	1	54	-10	99	0		summons a mighty hostile treant creature for you to charm
+1732	Overpower	-1	other	physical	0	1	40	1	99	0		requires a melee weapon. melee attack followed by multiple delayed melee attacks
+1733	Wychwind	-1	projectile	physical,magic	1	0	309	20	99	0		requires a throwing knife. throwing this knife weakens you, leaving you susceptible to damage. knife infused with a void spell that tears a rift field on hit
+1734	Exorcism	-1	melee spell	magic	0	1	134	1	99	0		gains half of your energy as base attack rating. requires a melee target. requires a melee weapon. inflicts heavenly flames that spread to others
+1735	Silver Dart	-1	projectile	physical	0	1	121	1	99	0		requires a crossbow. fires a bolt that shatters into more seeking bolts
+1736	Conquest	-1	buff		0	1	144	1	99	0		requires a melee weapon. allows you to avoid incoming damage for a short time
+1737	Time Strike	-1	other	physical	0	1	74	1	99	0		requires a melee weapon. melee attack followed by a second delayed attack
+1738	Hamstring	-1	other		0	1	167	1	99	0		requires a melee weapon. your attack and subsequent attacks stun the target
+1739	Guided Chain	-1	projectile	physical	0	1	79	24	99	0		requires a bow or crossbow. piercing arrow that chases down nearby enemies
+1740	Sunspear	-1	other	physical	0	1	107	1	99	0		requires a javelin. javelin attack that bounces, turning into a stunning bolt
+1741	Overcharged	-1	passive		0	1	162	1	99	0		increased spell damage scaling after skill level 28. increases lightning spell damage and mana costs
+1742	Wyrd	-1	projectile	magic	1	1	206	-10	99	0		cast your nephalem soul to destroy the wicked with holy energy
+1743	Razor Spines	-1	other	poison	0	0	119	-10	99	0		sends a wave of spikes to protect the zerg hive cluster
+1744	Summon Fallen	-1	summon		0	1	176	-10	99	0		summon a lot of really useless little demons to die for you
+1745	Chaotic Spark	-1	spell	lightning	1	1	225	-10	99	0		an unstable incantation which conjures a charged volley or nova
+1746	Winter Avatar	-1	melee spell	cold	1	1	42	1	99	1		requires a melee weapon. floating avatar that blasts the area with frost novas
+1747	Shock Flower	-1	other	lightning	1	1	188	-10	99	0		requires a melee weapon. melee attack that unleashes an electrical shockwave
+1748	Rune of Mana	-1	other	physical	0	1	71	-10	99	0		mine that steals mana and does damage based on mana lost
+1749	Patriot Sentry	-1	other	physical,fire	1	1	211	-10	99	0		per fire and lightning pierce, up to 199. Every 5 skill levels: gains 1 extra fire damage. Converts 60% of physical damage to fire. sentry that fires a barrage of rockets at multiple targets
+1750	Feral Strike	-1	other	physical	0	1	191	-10	99	0		Requires an Axe, Sword or Dagger. Only allows the use of melee, summoning and buff/debuff skills. Melee attack that increases attack and movement speed
+1751	Tantrum	-1	projectile	physical,cold	1	0	177	-10	99	0		requires a bow or crossbow. blasts the surrounding area with shrapnel from your bow
+1752	Rainbow Storm	-1	spell	magic	0	1	164	1	99	0		a mysterious ability discovered in Tristram
+1753	Gorefest	-1	attack	physical,fire	1	1	193	-10	99	0		requires a melee weapon. powerful melee attack that splatters an area with damage
+1754	Ancients' Hand	-1	attack	physical,fire	1	0	139	60	99	0		requires a melee weapon. melee swing that unleashes a fiery blast in a straight line
+1755	Cyclone	-1	other	physical	1	1	222	-10	99	0		requires a bow or crossbow. cast a tremendous blast of wind from your bow or crossbow
+1756	Squall Gust	-1	other	physical	1	1	154	-10	99	0		requires a bow or crossbow. cast a rolling blast of wind from your bow or crossbow
+1757	Medusa	-1	attack	physical,magic	0	1	117	-10	99	0		100 bonus attack rating per 1% minion attack rating. -3 attack rating per 1 strength. -5 attack rating per 1 dexterity. While attacking:. 200% minion damage for 5 serpents, 400% minion damage for 6. requires a scythe or spear. command powerful water serpents to attack your enemies
+1758	Hail of Stones	-1	other	physical	1	1	183	-10	99	0		bombard your enemies with a hail of thrown rocks!
+1759	Arrow Swarm	-1	projectile	physical	1	1	126	-10	99	0		requires a bow or crossbow. fire a blast of multiple zigzagging arrows in front of you
+1760	Clobber	-1	other	physical	0	1	143	-10	99	0		requires a melee weapon. hard and fast melee attack that knocks the target back
+1761	Maelstrom	-1	other	physical,magic	1	1	67	1	99	0		requires an amazon javelin or throwing knife. javelin that emits multiple spike novas while moving
+1763	Wraith Arrow	-1	other	physical,magic	0	1	77	24	99	0		requires a bow or crossbow. arrow that releases multiple homing spirits of light on striking
+1764	SMG	-1	other	physical,magic	0	1	153	1	99	0		fires a machine gun at your enemies!
+1765	Amatoxin	-1	passive	poison	0	1	303	1	99	0		adds poison damage to attacks
+1766	Path of Flames	-1	buff	fire	0	1	198	1	99	0		while active, causes a lake of fire when approached
+1767	Body of the Savior	-1	other		0	1	129	1	99	0		summons the body of the Zakarumite prophet, Akarat to be resurrected!
+1768	Cold Fear	-1	debuff		0	1	56	1	99	0		nova of icy terror that forces nearby monsters to flee
+1769	Searing Orb	-1	spell	fire	1	1	72	1	99	0		blast the target area with an explosive orb of holy fire
+1770	Disintegrate	-1	spell	physical,magic	1	0	132	90	99	0		Usable under melee locks. powerful energy wave that destroys everything nearby
+1771	Disco Inferno	-1	other	physical	0	1	131	-10	99	0		burn baby burn!
+1772	Virulence	-1	spell	poison	0	1	179	-10	99	0		press and hold mouse button to channel. channel a toxic beam causing your enemies to wither
+1773	Hawk Talons	-1	other	physical,magic	0	1	64	1	99	0		requires a throwing axe. mechanical mine that sends out a flurry of axes when struck
+1774	Dominate	-1	other		0	1	147	1	99	0		converts target monster for a longer time than a normal charm
+1775	Whirlpool	-1	attack	physical,magic	1	1	124	1	99	0		requires a melee weapon. devastate an area with vicious floods of random sizes
+1776	Charm	-1	other		0	1	32	-10	99	0		converts a small area of monsters, forcing them to fight for you
+1777	Summon Darklings	-1	summon		0	1	145	1	99	0		shadow beasts which tear your enemies apart
+1779	Phoenix Wave	-1	spell	fire	0	1	169	-10	99	0		casts a wide flame wave in front of you
+1780	Death Coil	-1	other	physical	0	1	60	1	99	0		dark bolt that steals life and deals damage based on life lost
+1781	Summon Thunder Bear	-1	summon		0	1	155	1	99	0		summons a ferocious bear to rain stone blocks on your enemies
+1782	Blade Barrier	-1	other	physical	0	1	128	1	99	0		creates a meat grinding wall of blades that carry weapon damage
+1783	Summon Shock Beast	-1	summon		0	1	213	-10	99	0		summons multiple creatures with a lightning attack to fight for you
+1784	Blood Flash	-1	other		0	1	52	1	99	0		short ranged radius blast that steals life
+1785	Pyroclastic Flow	-1	other	physical,fire	0	1	150	-10	99	0		summons a devastating volcanic wave of molten rock and fire
+1786	Summon Daystar	-1	summon		0	1	210	-10	99	0		summon a powerful fire monster to slay your enemies
+1787	Summon Shredder	-1	summon		0	1	215	-10	99	0		summon a powerful cold monster to destroy your enemies
+1788	Summon Bane Monster	-1	summon		0	1	207	-10	99	0		summon a powerful shock monster to annihilate your enemies
+1789	Frozen Heart	-1	buff	cold	1	1	280	-10	99	0		(requires Hive, Nova Charge and Path of Flames Relics). periodically freezes and damages nearby enemies
+1790	Sacrifices	-1	spell	fire	0	0	70	1	99	0		summons sacrifical corpses to be of use
+1791	Champions of the Sun	-1	summon		0	1	142	1	99	0		golden spearwomen with a powerful defensive aura
+1793	Summon Sinner	-1	summon	fire	0	1	151	-10	99	0		Cannot Summon if you can summon Frostwalkers or Glowing Funguses. bend a powerful fire demon to your will
+1794	Summon Frostwalker	-1	summon	cold	0	1	160	-10	99	0		Cannot Summon if you can summon Sinners or Glowing Funguses. bend a powerful cold demon to your will
+1795	Summon Glowing Fungus	-1	summon	lightning	0	1	166	-10	99	0		Cannot Summon if you can summon Frostwalkers or Sinners. bend a powerful lightning demon to your will
+1798	Liche Form	-1	other	poison	0	1	136	90	0	0		become resistant to physical damage and slay enemies without lifting a finger
+1799	Ricochet	-1	projectile	physical,fire	0	0	44	1	99	0		requires a javelin. enchanted javelin that bounces between targets, damaging each
+1800	Crystalline Arsenal	-1	projectile	physical	0	0	287	0	99	0		can be used with Lioness, but not with Melee Devotion. requires a spear, javelin, or bow. imbue your attack with frigid crystals, adapting them to your current weapon
+1802	Clear Mind	-1	spell	magic	0	0	288	1	99	0		conjure magical ripples accross the landscape, empowered by your unspent skill points
+1804	Ranged Egg Trap	-1	projectile	physical,lightning	0	1	279	25	99	0		requires Wereowl Form. spawn a fiery egg at a distance
+1805	Egg Trap	-1	projectile	physical	1	0	116	1	99	0		requires a dagger. lay a fiery egg which hatches a flock of predatory birds
+1806	Hurricane	-1	spell	physical	1	0	286	1	99	0		press and hold mouse button to channel. sustain ravenous raging winds around you
+1807	Coronation	-1	buff	physical,cold	1	0	295	1	99	0		periodically triggers Frozen Crowns around you
+1809	Stormblast	-1	attack	physical,lightning	1	0	60	12	99	0		requires a melee weapon. unleashes a thundering blast of lightning
+1810	Iceburst	-1	attack	physical,cold	1	0	110	20	99	0		requires a melee weapon. unleashes a chilling blast of arctic death
+1812	Deathgaze	-1	attack	physical,cold	0	0	312	3	99	0		requires an axe or a sword. a mighty swing that unleashes homing projectiles
+1813	Blade Sentinels	-1	spell,summon	magic	0	0	304	1	99	0		concentrate your energy to animate blades that spin with magical force
+1814	Hurricane	-1	spell	physical	1	0	286	30	99	0		press and hold mouse button to channel. sustain ravenous raging winds around you
+1815	Void Tendrils	-1	attack	physical,magic	1	1	314	1	99	0		blast your enemies with otherworldly forces
+1825	Mind Control	-1	curse		0	1	165	1	99	0		lure him to his servant Malic, and control him until he dies. use this spell to convert Lucion, Primus of the Triune
+1826	Purify	-1	other	fire	0	1	9	-10	99	0		damages Assur's Avatar in the Corrupted Abbey and the MCS in Vizjun!
+1827	Fire Cannonade	-1	spell	physical,fire	0	0	297	1	99	0		conjure a massive barrage of fireballs
+1832	Hellgate	-1	other		0	1	0	1	99	0		
+1833	Teleport	-1	other		0	1	31	1	99	0		teleport to target location
+1837	Fire Cannonade	-1	spell	physical,poison	0	0	297	1	99	0		conjure a massive barrage of fireballs
+1838	Hellgate	-1	other	poison	0	1	0	1	99	0		
+1845	Trinity Arrow	-1	projectile	physical,fire,cold,lightning	0	0	258	90	99	0		overhead shot endowed with elemental power
+1846	Heartseeker	-1	projectile	physical,fire	0	0	257	90	99	0		magical homing arrows seek out your foes
+1848	Barrage	-1	projectile	physical	1	0	256	1	99	0		fires a storm of arrows in all directions around you
+1849	Vindicate	-1	buff		0	0	17	24	99	0		heals the party
+1850	Dark Power	-1	other		0	1	57	1	99	0		summon dark forces, boosting the party's physical attacks
+1851	Arrowside	-1	projectile	physical	1	0	126	60	99	0		a torrent of arrows seek the enemy
+1853	Werebear Morph	-1	morph		0	0	265	1	99	0		transform into a deadly werebear with exceptional life and damage
+1854	Retaliate	-1	attack	physical,magic	0	0	259	1	99	0		strike back with a vengeance
+1855	Sandstorm	-1	attack	physical	0	0	83	-10	99	0		unleash multiple weapon damage whirlwinds
+1856	Blood Thorns	-1	attack	fire	1	0	262	18	99	0		blasts enemies with burning thorns
+1857	Lionheart	-1	buff		0	0	260	18	99	0		increases offensive and defensive power
+1858	Bloodlust	-1	buff		0	0	19	6	99	0		the power of the war god increases your damage
+1859	Glacial Nova	-1	spell	cold	1	0	36	6	99	0		gigantic nova that freezes and damages nearby enemies
+1860	Pounce	-1	warp	physical	0	0	264	12	99	0		blink on top of the target, damaging nearby monsters
+1861	Lifeblood	-1	buff		0	0	115	6	99	0		quickly restores your life
+1862	Lemures	-1	attack	cold	0	0	263	6	99	0		unleashes multiple homing ice wraiths
+1863	Colosseum	-1	warp,curse	physical,fire	1	0	261	24	99	0		weakening foes within the impact zone. crash into an enemy target
+1864	Thorn Field	-1	attack	physical	0	0	157	90	99	0		unleashes a ripple of deadly spikes
+1865	Timefield	-1	spell,curse		0	0	159	90	99	0		conjure a field which slows all enemies entering it
+1868	Frigid Nova	-1	spell	cold	1	0	269	1	99	0		emit a wave of creeping frozen doom
+1869	Pyroblast	-1	spell	fire	1	0	266	24	99	0		a massive boulder of fire that explodes on impact
+1870	Forked Lightning	-1	spell	lightning	0	0	272	1	99	0		casts multiple bolts of lightning to scorch your enemies
+1871	Hailstorm	-1	spell	cold	1	0	148	24	99	0		uses target enemy as a focus for a storm of ice and frost
+1872	Flamefront	-1	spell	fire	1	0	267	1	99	0		casts a wave of exploding firebolts in front of you
+1873	Thunderstone	-1	spell	lightning	1	0	273	6	99	0		throw a charged stone that emits charged bolts on impact
+1874	Miasma	-1	spell	poison	0	0	270	12	99	0		Usable under melee locks. field of living black magic that haunts enemies
+1875	Gift of Inner Fire	-1	buff		0	0	24	12	99	0		rapidly heals the party
+1876	Tempest	-1	spell	lightning	1	0	274	12	99	0		casts powerful lightning bolts at all nearby enemies
+1877	Force Blast	-1	curse		1	0	271	90	99	0		sonic blast that weakens enemies
+1878	Firedance	-1	buff		0	0	268	24	99	0		a circle of sacred fire that empowers spells and attacks
+1879	Short Duration Superbeast	-1	buff		0	0	275	90	99	0		morph into a shadow beast, increasing damage
+1881	Wraithsword	-1	attack	physical	1	0	276	6	99	0		strike which explodes into ghostly blades
+1882	Thunder Slam	-1	attack	physical,magic	1	0	277	18	99	0		blast out a stunning thunderclap
+1883	Ancients' Hand	-1	attack	physical,fire	1	0	139	60	99	0		melee swing that unleashes a fiery blast in a straight line
+1884	Screaming Eagle	-1	projectile	physical	1	0	278	18	99	0		throwing axe impacts at target point, weakening nearby enemies
+1890	Wolf Stance	-1	stance,aura		0	0	80	24	99	0		this stance affects you and your ancient spirits. increases attack, hit recovery and movement speed
+1891	Lion Stance	-1	stance,aura		0	0	42	1	99	0		this stance affects you and your ancient spirits. increases damage dealt and damage received
+1892	Snake Stance	-1	stance,aura		0	0	44	6	99	0		this stance affects you and your ancient spirits. imbues weapons with deadly poison damage
+1893	Bear Stance	-1	stance		0	0	315	12	99	0		this stance only affects you. greatly increases defensive fortitude
+1894	Eagle Stance	-1	stance,aura		0	0	48	18	99	0		this stance only affects you. replenish the body and focus the elements
+1901	Kraken Stance	-1	stance,aura		0	1	102	90	99	0		adds fire, cold and lightning damage to attacks
+1902	Crane Stance	-1	stance,aura		0	1	99	-10	99	0		only affects you. increases damage and chance to avoid attacks
+1912	Herald of Zakarum Gematria	-1	passive		0	0	305	1	99	0		Capped by number of sockets on the item. Bonus for each socketed Great/Elemental Rune
+1913	The Collector Gematria	-1	passive		0	0	305	1	99	0		Capped by number of sockets on the item. Bonus for each socketed Great/Elemental Rune
+1921	Nihlathak's Bombard Gematria	-1	passive		0	0	307	1	99	0		Capped by number of sockets on the item. Bonus for each socketed Great/Elemental Rune
+1924	Serenthia's Scorn Gematria	-1	passive		0	0	306	1	99	0		Capped by number of sockets on the item. Bonus for each socketed Great/Elemental Rune
+1934	Golden Chariot Gematria	-1	passive		0	0	305	1	99	0		Capped by number of sockets on the item. Bonus for each socketed Great/Elemental Rune
+1942	Chillstring Gematria	-1	passive		0	0	307	1	99	0		Capped by number of sockets on the item. Bonus for each socketed Great/Elemental Rune
+1944	Lightforge Gematria	-1	passive		0	0	305	1	99	0		Capped by number of sockets on the item. Bonus for each socketed Great/Elemental Rune
+2065	Jerhyn's Tawiz	-1	passive		0	0	308	0	0	0		
+2112	Doom	-1	curse		0	0	38	1	99	0		weaken the body and mind of your foes
+2142	Doom	-1	curse	fire	0	0	38	12	99	0		weaken the body and mind of your foes
+2164	Flamefront	-1	spell	fire	1	0	92	0	0	0		casts a wave of exploding firebolts in front of you
+2240	Flamefront	-1	spell	fire	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+2332	Flamefront	-1	spell	fire	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+2360	MIRV	-1	other	physical,fire,poison	1	1	0	90	99	0		
+2385	Holybolt	-1	other	fire	0	1	27	1	99	0		Damages Valthek in the Yshari Sanctum
+2386	Arcane Blast	-1	other	magic	1	1	25	50	99	0		Use the magical force to create a storm of devastating power!
+2428	Scream of Trag'Oul	-1	other		0	0	30	1	1	0		use the power of the dragon Trag'Oul to summon Inarius and Lilith
+2433	Flamefront	-1	spell	cold	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+2441	Flamefront	-1	spell	fire	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+2453	Flamefront	-1	spell	fire	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+2496	Flamefront	-1	spell	fire	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+2497	Thunderstone	-1	spell	lightning	1	0	52	1	99	0		throw a charged stone that emits charged bolts on impact
+2540	Thunderstone	-1	spell	cold	0	0	52	0	0	0		throw a charged stone that emits charged bolts on impact
+2545	Flamefront	-1	spell	fire	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+2616	Wrath	-1	other	physical,fire	1	1	78	-10	99	0		cleanses the area with a nova of deadly holy fireballs
+2617	Fire Fountain	-1	other	fire	1	1	180	1	99	0		scatters many volatile fire spikes around the caster
+2618	Diseased Cattle	-1	other	poison	1	1	46	1	99	0		magically create hexed cows that emit poison clouds
+2619	Slicer Blade	-1	other	physical	1	1	0	1	99	0		
+2620	Lightning Arena	-1	buff	lightning	1	1	184	1	99	0		welcome to the thunderdome!
+2621	Pestilence	-1	spell	poison	1	0	152	24	99	0		usable under melee locks. conjure a vile storm of toxic wrath
+2622	Barrage	-1	projectile	physical,magic	1	0	116	6	99	0		requires a bow or crossbow. fires a storm of arrows in all directions around you
+2623	Phalanx	-1	projectile	physical	0	0	34	12	99	0		requires a bow or crossbow. create a legion of deadly archers to attack enemies
+2624	Barrage	-1	projectile	physical,fire	1	0	116	6	99	0		requires a bow or crossbow. fires a storm of arrows in all directions around you
+2625	Pounce	-1	warp	physical	0	0	100	12	99	0		requires a spear. blink on top of the target, damaging nearby monsters
+2626	Flamestrike	-1	spell	fire	1	0	34	6	99	0		calls down a massive pillar of flames from the sky
+2627	Thunder Slam	-1	attack	physical	1	0	34	12	99	0		requires a melee weapon. blast out a stunning thunderclap
+2628	Snake Bite	-1	projectile	physical	0	0	70	1	99	0		requires a throwing axe. throwing axe attack that stuns and poisons
+2629	Rend	-1	attack	physical	1	0	120	6	99	0		requires an axe or mace. impale your enemies on a burst of spines
+2631	Infected Roots	-1	spell	poison	0	0	74	12	99	0		grow poisonous roots that infect enemies
+2635	Shatter the Flesh	-1	spell	cold	1	0	100	1	99	0		shatter a corpse freezing all nearby enemies
+2636	Hive	-1	buff	poison	0	0	68	24	99	0		periodically unleash deadly insect swarms when near enemies
+2638	Flurry of Javelins	-1	other	physical	0	0	0	1	99	0		
+2639	Ice Beam	-1	other	cold	0	1	194	1	99	0		casts a powerful - wait for it - ice beam
+2640	Fire Splash	-1	other	fire	0	0	0	1	99	0		
+2642	Slayer Bolt	-1	other	magic	0	0	0	1	99	0		
+2643	Tornado	-1	attack	physical	1	1	83	-10	99	0		requires a staff, spear, or naginata. the speed of your weapon conjures a storm of twisters
+2644	Death Spiral	-1	other	physical,magic	0	0	0	1	99	0		
+2646	Guided Chain	-1	projectile	physical	0	1	79	24	99	0		requires a bow or crossbow. piercing arrow that chases down nearby enemies
+2647	Exorcism	-1	melee spell	magic	0	1	134	1	99	0		gains half of your energy as base attack rating. requires a melee target. requires a melee weapon. inflicts heavenly flames that spread to others
+2648	Thundergod	-1	buff	physical,lightning	1	0	90	90	99	0		your attacks stun the target and you emit stun novas
+2649	Graveyard	-1	buff	poison	0	0	310	90	99	0		periodically casts a deadly punisher at a nearby enemy
+2650	Supernova	-1	other	lightning	1	1	38	1	99	0		blasts out a gigantic nova of powerful lightning
+2651	Cataclysm	-1	spell	fire	1	1	35	1	99	0		cast a ring of deadly fireballs in all directions around you
+2652	Ice Bolt Nova	-1	spell	cold	1	1	301	-10	99	0		casts a nova of ice bolts
+2653	Razor Spines	-1	other	poison	0	0	119	-10	99	0		sends a wave of spikes to protect the zerg hive cluster
+2654	Wyrd	-1	projectile	physical	0	1	206	-10	99	0		cast your nephalem soul to destroy the wicked with holy energy
+2655	Knife Throw	-1	other	physical	0	0	0	-10	99	0		
+2657	Shock Flower	-1	other	lightning	1	1	188	-10	99	0		requires a melee weapon. melee attack that unleashes an electrical shockwave
+2658	Spiral Dance	-1	attack	physical	1	1	93	1	99	0		unleash whirling warriors to strike an area
+2659	Medusa	-1	attack	physical,magic	0	1	117	-10	99	0		100 bonus attack rating per 1% minion attack rating. -3 attack rating per 1 strength. -5 attack rating per 1 dexterity. While attacking:. 200% minion damage for 5 serpents, 400% minion damage for 6. requires a scythe or spear. command powerful water serpents to attack your enemies
+2660	Clobber	-1	other	physical	0	1	143	-10	99	0		requires a melee weapon. hard and fast melee attack that knocks the target back
+2661	Guard Tower	-1	projectile	physical	0	1	37	1	99	0		a stationary tower shoots arrows at your enemies
+2662	Frozen Soul	-1	other	cold	0	1	63	-10	99	0		shoots ice orbs at random foes, dealing heavy damage
+2663	Flamefront	-1	spell	cold	1	0	92	0	99	0		casts a wave of exploding firebolts in front of you
+2664	Phoenix Wave	-1	spell	fire	0	1	169	-10	99	0		casts a wide flame wave in front of you
+2665	Avalanche	-1	spell	cold	0	1	140	-10	99	0		summon two parallel rolling clouds of frost and ice
+2666	Ring of Light	-1	spell	fire	1	1	43	6	99	0		creates a stationary ring of holy fire to burn nearby enemies
+2667	Iron Spiral	-1	attack	physical	1	0	116	6	99	0		requires conflux. a vortex of blades shreds the enemy
+2668	Funeral Pyre	-1	spell	fire	0	0	125	6	99	0		spawn an undead horde to be incinerated in horrid flame
+2669	Ice Lance	-1	spell	cold	0	1	87	1	99	0		rapidly accelerating shard of ice which delivers heavy damage
+2688	Flamefront	-1	spell	fire	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+2703	War Spirit	-1	buff	physical	1	0	88	115	99	0		shoots spike novas when near enemies and adds bonuses based on your devotion
+2708	Frozen Breath	-1	spell	cold	0	0	0	12	99	0		(works only during Dragon's Oath). freeze your enemies with the breath of winter
+2711	Black Lotus Strike	-1	melee spell	poison	0	1	51	1	99	0		requires a melee weapon. creates a wave of expanding poison
+2739	Thunderstone	-1	spell	magic	1	0	52	1	99	0		throw a charged stone that emits charged bolts on impact
+2743	Thunderstone	-1	spell	magic	0	0	52	0	0	0		throw a charged stone that emits charged bolts on impact
+2744	Flamefront	-1	spell	magic	1	0	92	0	0	0		casts a wave of exploding firebolts in front of you
+2745	Frozen Breath	-1	spell	cold	0	0	0	0	0	0		(works only during Dragon's Oath). freeze your enemies with the breath of winter
+2747	Thunderstone	-1	spell	magic	0	0	52	0	0	0		throw a charged stone that emits charged bolts on impact
+2750	Thunderstone	-1	spell	lightning	0	0	52	18	99	0		throw a charged stone that emits charged bolts on impact
+2752	Thunderstone	-1	spell	fire	0	0	52	0	0	0		throw a charged stone that emits charged bolts on impact
+2758	Frozen Breath	-1	spell	cold	1	0	0	0	0	0		(works only during Dragon's Oath). freeze your enemies with the breath of winter
+2789	Discharge	-1	debuff	lightning	1	0	58	1	99	0		periodically strike enemies with a burst of weakening energy
+2820	Void Armor	-1	buff		0	1	108	0	99	0		only works in the Heart of Darkness. become invlulnerable for a short duration
+2825	Time Warp	-1	other		0	0	283	1	99	0		teleport to target location
+2847	Void Armor	-1	buff	physical,lightning	1	1	108	-10	99	0		only works in the Heart of Darkness. become invlulnerable for a short duration
+2849	Frigid Domain	-1	buff	cold	0	0	134	1	99	0		cannot be used with Armageddon. conjure a field of frozen air that slows nearby enemies
+2850	Flamefront	-1	spell	cold,lightning	1	0	92	1	99	0		casts a wave of exploding firebolts in front of you
+2852	Unseelie Curse	-1	curse		0	1	0	1	99	0		
+2854	Queen of Blades	-1	other	physical	0	0	283	1	99	0		Queen of Blades
+2857	Thunderstone	-1	spell	fire	0	0	52	0	0	0		throw a charged stone that emits charged bolts on impact
+2864	Thunderstone	-1	spell	lightning	0	0	52	-10	99	0		throw a charged stone that emits charged bolts on impact
+2867	Singularity	-1	spell	physical	1	0	300	12	99	0		focuses all psionic energies in a point to collapse nearby space
+2869	Flamefront	-1	spell	fire	1	0	92	0	99	0		casts a wave of exploding firebolts in front of you
+2870	Disintegrate	-1	spell	physical,magic	1	0	132	90	99	0		Usable under melee locks. powerful energy wave that destroys everything nearby
+2891	The Last Warchief	-1	buff		0	0	290	0	0	0		Slain Monsters Rest in Peace. +8% Grit if your army has at least 25 Ancient Spirits. Ancestral Endurance:. Cooldown and duration set to 8 seconds. +12% Total Damage for each Ancient Spirit in your army. Spirit Reave:. Unsummons and disables all your minions for 60 seconds. withdraw your army to empower yourself
+2903	Impale	-1	attack	physical	0	0	46	10	99	0		requires a javelin. a powerful strike exposing your enemy's weakness
+2938	Flamefront	-1	spell	physical,magic	1	0	92	-10	99	0		casts a wave of exploding firebolts in front of you
+2939	Fortress	-1	projectile	physical	1	0	64	25	99	0		summons a ring of deadly axe thrower towers around you
+2943	Night Hawks	-1	summon		0	0	166	0	99	0		immolating hawks that seek their preys to deal focused damage
+2956	Fortress	-1	projectile,curse	physical	1	0	64	1	99	0		summons a ring of deadly axe thrower towers around you
+2975	Mana Pulse	-1	attack	physical,cold	0	0	144	3	99	0		requires a melee target. requires a sword. gelid melee strike that restores mana and stamina
+2976	Howl of the Spirits	-1	buff,curse		0	0	150	1	99	0		allied undead minions and reanimates are paralyzed in fear. the feral call echoes in the fury of the hunt
+2986	Heaven's Fury	-1	attack	physical,magic	1	1	201	1	99	0		consecrate an area bringing divine wrath upon those within
+2989	Absolution	-1	spell	physical,magic	0	0	132	15	99	0		concentrate the power of your vessels to purge evil
+3009	Judgement Day	-1	spell	physical,poison	0	0	298	12	99	0		destruction rains down on your foes
+3016	Flamefront	-1	spell	fire	1	0	92	-10	99	0		casts a wave of exploding firebolts in front of you
+3017	Thunderstone	-1	spell	lightning	0	0	52	-10	99	0		throw a charged stone that emits charged bolts on impact

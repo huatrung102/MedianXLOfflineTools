@@ -1121,6 +1121,42 @@ QList<RareNameTxt *> *ItemDataBase::RareNames()
     return &rareNames;
 }
 
+QList<SkillTxt *> *ItemDataBase::SkillsTxt()
+{
+    static QList<SkillTxt *> skills;
+    static bool isLoaded = false;
+    if (!isLoaded)
+    {
+        isLoaded = true;
+        QByteArray fileData = itemEditorFileData("skillinfo.dat");
+        QBuffer buf(&fileData);
+        if (fileData.isEmpty() || !buf.open(QIODevice::ReadOnly))
+            return &skills;
+        while (!buf.atEnd())
+        {
+            QList<QByteArray> data = stringArrayOfCurrentLineInFile(buf);
+            if (data.size() < 11)
+                continue;
+            SkillTxt *skill = new SkillTxt;
+            skill->id = data.at(0).toInt();
+            skill->name = QString::fromUtf8(data.at(1));
+            skill->classCode = static_cast<qint8>(data.at(2).toShort());
+            skill->kinds = listAt(data, 3);
+            skill->elements = listAt(data, 4);
+            skill->isAreaDamage = data.at(5).toShort();
+            skill->isItemSkill = data.at(6).toShort();
+            skill->icon = data.at(7).toUShort();
+            skill->requiredLevel = data.at(8).toShort();
+            skill->maxLevel = data.at(9).toShort();
+            skill->itemCount = data.at(10).toInt();
+            skill->itemExamples = QString::fromUtf8(columnAt(data, 11));
+            skill->description = QString::fromUtf8(columnAt(data, 12));
+            skills << skill;
+        }
+    }
+    return &skills;
+}
+
 QString ItemDataBase::rareItemName(ItemInfo *item)
 {
     const QList<RareNameTxt *> *rareNames = RareNames();

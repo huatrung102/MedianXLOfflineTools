@@ -50,6 +50,7 @@ SOURCES += src/main.cpp \
            src/itemeditor.cpp \
            src/itemeditordialogs.cpp \
            src/itemeditorpanel.cpp \
+           src/skillpickerdialog.cpp \
            src/propertiesviewerwidget.cpp \
            src/itemsviewerdialog.cpp \
            src/itemstoragetablemodel.cpp \
@@ -85,6 +86,7 @@ HEADERS += src/medianxlofflinetools.h \
            src/itemeditordialogs.h \
            src/itemeditorpanel.h \
            src/itemeditorui.h \
+           src/skillpickerdialog.h \
            src/structs.h \
            src/propertiesviewerwidget.h \
            src/itemsviewerdialog.h \

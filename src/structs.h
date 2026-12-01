@@ -363,6 +363,24 @@ struct RareNameTxt
     RareNameTxt() : id(0), isPrefix(false) {}
 };
 
+// a skill for the item editor's skill picker (skillinfo.dat, made from the game's skills, skilldesc, states and missiles tables)
+struct SkillTxt
+{
+    int id;
+    QString name;
+    qint8 classCode;                  // 0-6, -1 for skills without a class
+    QList<QByteArray> kinds;          // Sigma's category word (spell, attack, buff, curse...), plus aura, curse and summon from the game's flags; "other" if none
+    QList<QByteArray> elements;       // physical, fire, cold, lightning, poison, magic: the damage the skill does
+    bool isAreaDamage;                // does damage and hits an area (radius, exploding missile or its description); a radius alone isn't enough
+    bool isItemSkill;                 // its tooltip says "item granted skill"
+    quint16 icon;                     // frame in the class's icon file, or in icons-shared for skills without a class
+    qint16 requiredLevel, maxLevel;
+    int itemCount;                    // properties of uniques, set items, runewords and affixes that cast it or give charges of it
+    QString itemExamples, description;
+
+    SkillTxt() : id(0), classCode(-1), isAreaDamage(false), isItemSkill(false), icon(0), requiredLevel(0), maxLevel(0), itemCount(0) {}
+};
+
 // possible values of one item stat as defined by the game data: worst and best roll (best is lower than worst for negative ranges)
 struct StatRange
 {

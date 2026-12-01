@@ -37,6 +37,8 @@ target_sources(MedianXLOfflineTools PRIVATE
 	itemeditorpanel.cpp
 	itemeditorpanel.h
 	itemeditorui.h
+	skillpickerdialog.cpp
+	skillpickerdialog.h
 	itemnamestreewidget.hpp
 	itemparser.cpp
 	itemparser.h

@@ -8,6 +8,7 @@
 #include "colorsmanager.h"
 #include "helpers.h"
 
+#include <QAction>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -612,6 +613,23 @@ ItemEditorPanel::ItemEditorPanel(QWidget *parent) : QWidget(parent), _item(0), _
     _listTabBar->addTab(tr("Item properties"));
     _listTabBar->addTab(tr("Runeword properties"));
     _chosenTree = createTree(QStringList() << tr("Property") << tr("Value") << tr("Range") << tr("From") << QString(), chosenBox);
+    // the delete buttons stay at the right edge: the property column takes the free width (long texts are cut, the tooltip has them) instead of pushing them out
+    QHeaderView *chosenHeader = _chosenTree->header();
+    chosenHeader->setStretchLastSection(false);
+#if IS_QT5
+    chosenHeader->setSectionResizeMode(0, QHeaderView::Stretch);
+    chosenHeader->setSectionResizeMode(4, QHeaderView::Fixed);
+#else
+    chosenHeader->setResizeMode(0, QHeaderView::Stretch);
+    chosenHeader->setResizeMode(4, QHeaderView::Fixed);
+#endif
+    chosenHeader->resizeSection(4, 28);
+    QAction *removeAction = new QAction(tr("Remove property"), _chosenTree);
+    removeAction->setShortcut(QKeySequence::Delete);
+    removeAction->setShortcutContext(Qt::WidgetShortcut);
+    _chosenTree->addAction(removeAction);
+    _chosenTree->setContextMenuPolicy(Qt::ActionsContextMenu);
+    connect(removeAction, SIGNAL(triggered()), SLOT(removeSelectedProperty()));
     _valuesEditor = new StatValuesEditor(chosenBox);
     QVBoxLayout *chosenLayout = new QVBoxLayout(chosenBox);
     chosenLayout->addWidget(_listTabBar);
@@ -1269,6 +1287,7 @@ void ItemEditorPanel::updateChosenItem(int row)
     if (statRow.expandsDamage)
         description += tr(" (all damage kinds of the base)");
     treeItem->setText(0, description);
+    treeItem->setToolTip(0, description);
     treeItem->setText(1, statValuesText(statRow.stat));
     treeItem->setText(2, ranges);
     treeItem->setText(3, sourceName(statRow.source));
@@ -1368,6 +1387,13 @@ void ItemEditorPanel::removeButtonClicked()
     QObject *button = sender();
     if (button)
         removeProperty(button->property("row").toInt());
+}
+
+void ItemEditorPanel::removeSelectedProperty()
+{
+    QTreeWidgetItem *treeItem = _chosenTree->currentItem();
+    if (treeItem)
+        removeProperty(treeItem->data(0, Qt::UserRole).toInt());
 }
 
 bool ItemEditorPanel::removeProperty(int row)

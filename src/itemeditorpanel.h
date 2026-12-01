@@ -151,6 +151,7 @@ private slots:
     void addSelectedProperty();
     void chosenSelectionChanged();
     void removeButtonClicked();
+    void removeSelectedProperty(); // Delete key and the list's context menu
     void valuesEdited();
     void listChanged(int index);
 

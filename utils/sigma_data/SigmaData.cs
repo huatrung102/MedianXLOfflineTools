@@ -29,6 +29,7 @@ string[] wanted =
     @"data\global\excel\itemtypes.bin", @"data\global\excel\weapons.bin", @"data\global\excel\armor.bin", @"data\global\excel\misc.bin",
     @"data\global\excel\properties.bin", @"data\global\excel\setitems.bin", @"data\global\excel\runes.bin", @"data\global\excel\automagic.bin",
     @"data\global\excel\uniqueitems.bin", @"data\global\excel\magicprefix.bin", @"data\global\excel\magicsuffix.bin", @"data\global\excel\qualityitems.bin",
+    @"data\global\excel\rareprefix.bin", @"data\global\excel\raresuffix.bin",
     @"data\local\lng\eng\string.tbl", @"data\local\lng\eng\expansionstring.tbl", @"data\local\lng\eng\patchstring.tbl", "version.mxl",
 };
 foreach (string archivePath in Directory.GetFiles(gameDir, "medianxl-*.mpq"))
@@ -52,7 +53,8 @@ Console.WriteLine($"Median XL version {version} in {gameDir}");
 var bin = new Func<string, byte[]>(table => files[$@"data\global\excel\{table}.bin"]);
 // record sizes used below; a different size means the layout changed and the offsets are wrong
 var recordSizes = new Dictionary<string, int> { ["itemtypes"] = 228, ["weapons"] = 424, ["armor"] = 424, ["misc"] = 424, ["properties"] = 46, ["setitems"] = 440, ["runes"] = 384,
-                                                ["automagic"] = 144, ["magicprefix"] = 144, ["magicsuffix"] = 144, ["uniqueitems"] = 332, ["qualityitems"] = 112 };
+                                                ["automagic"] = 144, ["magicprefix"] = 144, ["magicsuffix"] = 144, ["uniqueitems"] = 332, ["qualityitems"] = 112,
+                                                ["rareprefix"] = 72, ["raresuffix"] = 72 };
 foreach (var (table, size) in recordSizes)
 {
     byte[] b = bin(table);
@@ -187,6 +189,22 @@ for (int r = 0; r < Bin.Count(qib); ++r)
     qualityItems.Append(slots.Length > 0 ? "\t" + slots : "").Append('\n');
 }
 
+// rare names (D2RareAffixTxt, 72 bytes: itypes 7 x u16 0x10, etypes 4 x u16 0x1E, name key 0x26): the game joins both tables, suffixes first,
+// and rare, crafted and tempered items save index + 1 in 8 bits each, so prefix ids start after the suffixes (ids above 255 can't be saved)
+var rareNames = new StringBuilder("#id\tprefix\tname\titypes\tetypes\n");
+int rareId = 0;
+foreach (var (table, isPrefix) in new[] { ("raresuffix", 0), ("rareprefix", 1) })
+{
+    byte[] b = bin(table);
+    for (int r = 0; r < Bin.Count(b); ++r)
+    {
+        int s = 4 + r * 72;
+        var itypes = Enumerable.Range(0, 7).Select(i => TypeCode(BitConverter.ToUInt16(b, s + 0x10 + 2 * i))).Where(c => c != null);
+        var etypes = Enumerable.Range(0, 4).Select(i => TypeCode(BitConverter.ToUInt16(b, s + 0x1E + 2 * i))).Where(c => c != null);
+        rareNames.Append(string.Join("\t", ++rareId, isPrefix, Bin.String(b, s + 0x26, 32), string.Join(",", itypes), string.Join(",", etypes))).Append('\n');
+    }
+}
+
 // string tables: the runeword id saved in items is the string table index of the runeword name (D2RunesTxt.wStringId)
 var tables = new (string file, int offset)[] { ("patchstring", 10000), ("expansionstring", 20000), ("string", 0) }; // lookup order
 var tblKeys = tables.Select(t => Tbl.Read(files[$@"data\local\lng\eng\{t.file}.tbl"], t.file)).ToList();
@@ -217,7 +235,8 @@ Console.WriteLine("socketables used by complete runewords: " + string.Join(" ", 
 
 // --- write
 var outputs = new (string name, StringBuilder text)[] { ("itembases", bases), ("txtproperties", props), ("setitemprops", sets), ("runewordprops", rws), ("automagic", autoMagic),
-                                                       ("uniqueprops", uniques), ("magicprefix", magicPrefixes), ("magicsuffix", magicSuffixes), ("qualityitems", qualityItems) };
+                                                       ("uniqueprops", uniques), ("magicprefix", magicPrefixes), ("magicsuffix", magicSuffixes), ("qualityitems", qualityItems),
+                                                       ("rarenames", rareNames) };
 foreach (var (name, text) in outputs)
 {
     byte[] data = new UTF8Encoding(false).GetBytes(text.ToString());

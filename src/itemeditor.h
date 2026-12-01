@@ -23,6 +23,46 @@ struct ItemStat
 typedef QList<ItemStat> ItemStatList;
 
 
+// Every saved field of an extended item, read with ItemEditor::readFields() and written with ItemEditor::fieldsBits().
+// readFields() accepts an item only if writing its fields back gives its bits unchanged, so unknown layouts are never changed.
+struct ItemFields
+{
+    enum Flag { IdentifiedFlag = 4, SocketedFlag = 11, CompactFlag = 21, EtherealFlag = 22, JustSavedFlag = 23, PersonalizedFlag = 24, RunewordFlag = 26 };
+
+    quint32 flags;                 // bits 0-31
+    quint32 version;               // 10 bits
+    quint32 locationBits;          // 18 bits: location 3, body position 4, column 4, row 4, storage 3 (lowest bits first)
+    QByteArray code;               // base item code
+    int insertedItems;             // number of socketed items, 3 bits
+    quint32 seed;
+    int ilvl, quality;
+    int variableGraphics;          // -1 if absent, else the 3-bit index
+    bool hasAutoPrefix;
+    int autoPrefix;                // automagic row + 1, 11 bits
+    int qualityType;               // low quality and superior items: lowqualityitems / qualityitems row, 3 bits
+    int magicPrefix, magicSuffix;  // magic items: magicprefix / magicsuffix row + 1, 11 bits each, 0 = none
+    int setOrUniqueId;             // set and unique items, 15 bits
+    int rareNames[2];              // rare, crafted and honorific items: RareNameTxt ids, 8 bits each
+    int rareAffixes[6];            // rare and crafted items: prefix 1, suffix 1, prefix 2... (11 bits each, 0 = absent)
+    int runewordId;                // runewords, 16 bits
+    QByteArray personalizedName;   // personalized items, up to 16 characters of 7 bits
+    int realmBit;
+    int tomeBits;                  // tomes: 5 bits, -1 for other items
+    int defense;                   // armor
+    int maxDurability, durability; // armor and weapons; durability is saved only if maxDurability != 0
+    int quantity;                  // stackable items, 9 bits
+    int sockets;                   // socketed items, 4 bits
+    int setListsMask;              // set items: which of the 5 set bonus lists follow the main list
+    ItemStatList mainStats, setLists[5], runewordStats;
+    QStringList childrenBits;      // socketed items, unchanged
+
+    ItemFields();
+
+    bool hasFlag(int flag) const { return (flags & (1u << flag)) != 0; }
+    void setFlag(int flag, bool isSet) { if (isSet) flags |= 1u << flag; else flags &= ~(1u << flag); }
+};
+
+
 // Edits and creates items. Changed bits are always read back with ItemParser before they replace the item's bits.
 class ItemEditor
 {
@@ -90,6 +130,39 @@ public:
     // minimum or maximum damage like the game's damage properties: the 1-hand, 2-hand and throw damage stats that fit the base (all of them for non-weapons)
     static bool isDamageStat(int statId, bool *isMinimum = 0);
     static ItemStatList damageStats(const ItemBase *base, int value, bool isMinimum);
+
+    // whole items as fields (see ItemFields)
+    static bool readFields(ItemInfo *item, ItemFields *fields, QString *error = 0);
+    static QString fieldsBits(const ItemFields &fields, QString *error = 0); // padded bits without 'JM', empty if a value doesn't fit
+    static ItemInfo *itemFromFields(const ItemFields &fields, QString *error = 0); // a new item with row and column -1
+    static bool applyFields(ItemInfo *item, const ItemFields &fields, QString *error = 0); // replaces the item's bits, keeps its place
+    static ItemFields newItemFields(const QByteArray &code, int ilvl); // normal quality, base values at the maximum, no properties
+
+    // rules of the game for the item editor panel
+    static bool canBeEthereal(const ItemBase *base, int quality, QString *reason = 0); // weapons and armor with durability, not low quality or set items
+    static bool isAlwaysMagic(const ItemBase *base); // rings, amulets, charms and jewels: magic or better in the game
+    // sets defense, durability and quantity to the base's maximum (defense + 1 with defense properties, like the game), with the ethereal changes
+    static void resetBaseValues(ItemFields *fields, const ItemBase *base);
+    // turns the ethereal flag on or off like the game: armor defense x3/2, durability max/2 + 1 (and back)
+    static void setEthereal(ItemFields *fields, const ItemBase *base, bool isEthereal);
+    static bool isValidPersonalizedName(const QString &name, QString *reason = 0);
+    static QList<QByteArray> tiersOfBase(const QByteArray &code); // codes of the base's tiers (1) to (4) and (Sacred), empty if it has none
+
+    // choices for the item editor panel
+    static QList<const AutoMagicTxt *> magicAffixesForBase(const ItemBase *base, int ilvl, bool isPrefix); // the game can roll them on the base
+    static QList<const RareNameTxt *> rareNamesForBase(const ItemBase *base, bool isPrefix); // the ones that fit in a save
+    static QList<int> uniquesForBase(const QByteArray &code);
+    static QList<int> superiorTypesForBase(const ItemBase *base); // qualityitems rows
+    static QStringList lowQualityNames();                          // index is the saved type
+    static QString propertiesSummary(const QList<TxtPropertyRoll> &properties, const ItemBase *base); // best values with their ranges
+
+    enum StatCategory
+    {
+        AttributesCategory, LifeManaCategory, ResistancesCategory, DamageCategory, DefenseCategory, SkillsCategory, SpeedCategory,
+        FindCategory, OtherCategory, HiddenCategory, StatCategoriesCount
+    };
+    static int statCategory(int statId);
+    static QString statCategoryName(int category);
 };
 
 #endif // ITEMEDITOR_H

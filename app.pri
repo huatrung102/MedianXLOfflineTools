@@ -49,6 +49,7 @@ SOURCES += src/main.cpp \
            src/itemdatabase.cpp \
            src/itemeditor.cpp \
            src/itemeditordialogs.cpp \
+           src/itemeditorpanel.cpp \
            src/propertiesviewerwidget.cpp \
            src/itemsviewerdialog.cpp \
            src/itemstoragetablemodel.cpp \
@@ -82,6 +83,8 @@ HEADERS += src/medianxlofflinetools.h \
            src/itemdatabase.h \
            src/itemeditor.h \
            src/itemeditordialogs.h \
+           src/itemeditorpanel.h \
+           src/itemeditorui.h \
            src/structs.h \
            src/propertiesviewerwidget.h \
            src/itemsviewerdialog.h \

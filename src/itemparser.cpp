@@ -168,13 +168,15 @@ ItemInfo *ItemParser::parseItem(QDataStream &inputDataStream, const QByteArray &
                     item->setOrUniqueId = bitReader.readNumber(15);
                     break;
                 case Enums::ItemQuality::Rare: case Enums::ItemQuality::Crafted:
-                    bitReader.skip(16); // first & second names
+                    item->rareNames[0] = bitReader.readNumber(8); // first & second names
+                    item->rareNames[1] = bitReader.readNumber(8);
                     for (int i = 0; i < 6; ++i)
                         if (bitReader.readBool())
                             (i % 2 ? item->magicSuffixes : item->magicPrefixes)[i / 2] = bitReader.readNumber(11); // prefix 1, suffix 1, prefix 2...
                     break;
                 case Enums::ItemQuality::Honorific:
-                    bitReader.skip(16); // no idea what these bits mean
+                    item->rareNames[0] = bitReader.readNumber(8); // like D2's tempered items: rare names
+                    item->rareNames[1] = bitReader.readNumber(8);
                     break;
                 default:
                     qDebug("Item '%s' of unknown quality %d found!", itemBase->name.toUtf8().constData(), item->quality);

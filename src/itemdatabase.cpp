@@ -547,6 +547,8 @@ QString ItemDataBase::completeItemName(ItemInfo *item, bool shouldUseColor, bool
         specialName = Uniques()->contains(item->setOrUniqueId) ? Uniques()->value(item->setOrUniqueId)->name : QString();
     else if (item->isRW)
         specialName = item->rwName;
+    else if (item->quality == Enums::ItemQuality::Rare || item->quality == Enums::ItemQuality::Crafted || item->quality == Enums::ItemQuality::Honorific)
+        specialName = rareItemName(item); // like the game: the rare name above the base name
 
     if (isUberCharm(item))
     {
@@ -1084,6 +1086,61 @@ QList<AutoMagicTxt *> *ItemDataBase::MagicSuffixes()
     return &suffixes;
 }
 
+QList<RareNameTxt *> *ItemDataBase::RareNames()
+{
+    static QList<RareNameTxt *> rareNames;
+    static bool isLoaded = false;
+    if (!isLoaded)
+    {
+        isLoaded = true;
+        QByteArray fileData = itemEditorFileData("rarenames.dat");
+        QBuffer buf(&fileData);
+        if (fileData.isEmpty() || !buf.open(QIODevice::ReadOnly))
+            return &rareNames;
+        while (!buf.atEnd())
+        {
+            QList<QByteArray> data = stringArrayOfCurrentLineInFile(buf);
+            if (data.size() < 3)
+                continue;
+
+            RareNameTxt *rareName = new RareNameTxt;
+            rareName->id = data.at(0).toInt();
+            rareName->isPrefix = data.at(1).toUShort();
+            rareName->nameKey = data.at(2);
+            rareName->allowedTypes = listAt(data, 3);
+            rareName->excludedTypes = listAt(data, 4);
+            if (rareName->id != rareNames.size() + 1)
+            {
+                qWarning("rarenames.dat: id %d is out of order, the rest of the file is ignored", rareName->id);
+                delete rareName;
+                break;
+            }
+            rareNames << rareName;
+        }
+    }
+    return &rareNames;
+}
+
+QString ItemDataBase::rareItemName(ItemInfo *item)
+{
+    const QList<RareNameTxt *> *rareNames = RareNames();
+    const RareNameTxt *first = rareNames->value(item->rareNames[0] - 1), *second = rareNames->value(item->rareNames[1] - 1);
+    if (!first || !second)
+        return QString();
+    QString firstWord = rareNameWord(first), secondWord = rareNameWord(second);
+    return firstWord.isEmpty() || secondWord.isEmpty() ? QString() : QString("%1 %2").arg(firstWord, secondWord);
+}
+
+QString ItemDataBase::rareNameWord(const RareNameTxt *rareName)
+{
+    QString key = rareName ? QString::fromLatin1(rareName->nameKey) : QString();
+    if (!tblIndexLookup.contains(key)) // stringFromTblKey() returns the first string of the table for unknown keys
+        return QString();
+    QString word = stringFromTblKey(key);
+    removeColorCodesFromString(word);
+    return word.trimmed();
+}
+
 QHash<uint, UniqueItemTxt *> *ItemDataBase::UniqueItemsTxt()
 {
     static QHash<uint, UniqueItemTxt *> uniqueItems;
@@ -1130,6 +1187,8 @@ QList<QualityItemTxt *> *ItemDataBase::QualityItemsTxt()
                 continue;
 
             QualityItemTxt *row = new QualityItemTxt;
+            for (int kind = 0; kind < QualityItemTxt::ItemKindsCount; ++kind)
+                row->kinds[kind] = data.at(1 + kind).toUShort();
             row->properties = propertyRollsAt(data, 12, 2);
             qualityItems << row;
         }

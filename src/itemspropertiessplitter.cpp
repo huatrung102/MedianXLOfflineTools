@@ -12,6 +12,7 @@
 #include "qd2charrenamer.h"
 #include "itemeditor.h"
 #include "itemeditordialogs.h"
+#include "itemeditorpanel.h"
 
 #include <QMenu>
 #include <QInputDialog>
@@ -634,10 +635,15 @@ void ItemsPropertiesSplitter::editItem()
         return;
     }
 
-    ItemEditorDialog dialog(item, this);
+    EditItemDialog dialog(item, this);
+    if (!dialog.isValid(&error))
+    {
+        ERROR_BOX(error);
+        return;
+    }
     if (dialog.exec() != QDialog::Accepted || !dialog.hasChanges())
         return;
-    if (!ItemEditor::applyEdits(item, dialog.sockets(), dialog.mainStats(), dialog.runewordStats(), &error))
+    if (!ItemEditor::applyFields(item, dialog.resultFields(), &error))
     {
         ERROR_BOX(error);
         return;

@@ -29,6 +29,7 @@ Compressed in the `utils/CompressFiles` format into `resources/data`, and as pla
 | runewordprops.dat | runewords | index, name key, string id (the value saved in runeword items), complete, allowed types, excluded types, runes, 13 slots of prop, par, min, max |
 | uniqueprops.dat | unique items | index (= unique id in saves), base code, lvl, lvlreq, 12 slots of prop, par, min, max |
 | magicprefix.dat, magicsuffix.dat | magic affixes | same columns as automagic.dat; saved magic, rare and crafted items store index + 1 |
+| rarenames.dat | rare name words | id (saved in rare, crafted and tempered items; the game joins raresuffix then rareprefix, id = index + 1, only ids up to 255 fit), prefix (1 for the first word), name key, allowed types, excluded types |
 | qualityitems.dat | superior bonuses | index (saved in superior items), 10 item kind flags (armor, weapon, shield, scepter, wand, staff, bow, boots, gloves, belt), number of mods, 2 slots of prop, par, min, max |
 
 The last four are used only to show the roll ranges of an item's properties. `prop` in the slots is a row of txtproperties.dat. Record layouts are described in the notes (`e:\GIT Diablo\notes\05-game-data-and-reuse.md`).

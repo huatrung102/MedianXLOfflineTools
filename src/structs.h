@@ -72,6 +72,7 @@ public:
     // affixes (row + 1 in automagic.txt, magicprefix.txt and magicsuffix.txt, 0 if absent); set by ItemParser::parseItem() and used by ItemEditor
     int autoPrefix;
     int magicPrefixes[3], magicSuffixes[3]; // magic items use the first ones, rare and crafted items up to 3 of each
+    int rareNames[2];                       // rare, crafted and honorific (tempered) items: ids of the first and second word (RareNameTxt), 0 if absent
 
     ItemInfo() { init(); }
     ItemInfo(const QString &bits) : bitString(bits) { init(); }
@@ -94,7 +95,7 @@ public:
 private:
     void init() { plugyPage = 0; hasChanged = false; ilvl = 1; variableGraphicIndex = 0; location = row = column = storage = -1; whereEquipped = 0; shouldDeleteEverything = true;
                   socketsNumberOffset = propsOffset = propsEndOffset = rwPropsOffset = rwPropsEndOffset = -1;
-                  autoPrefix = 0; for (int i = 0; i < 3; ++i) magicPrefixes[i] = magicSuffixes[i] = 0; }
+                  autoPrefix = 0; for (int i = 0; i < 3; ++i) magicPrefixes[i] = magicSuffixes[i] = 0; rareNames[0] = rareNames[1] = 0; }
 };
 
 
@@ -344,7 +345,22 @@ struct UniqueItemTxt
 // bonuses of superior items (qualityitems.txt); saved superior items store the row index
 struct QualityItemTxt
 {
+    enum ItemKind { Armor, Weapon, Shield, Scepter, Wand, Staff, Bow, Boots, Gloves, Belt, ItemKindsCount }; // column order
+    bool kinds[ItemKindsCount];        // the kinds of items that can get this bonus
     QList<TxtPropertyRoll> properties; // 2 slots
+
+    QualityItemTxt() { for (int i = 0; i < ItemKindsCount; ++i) kinds[i] = false; }
+};
+
+// a word of rare item names (rareprefix.txt and raresuffix.txt); rare, crafted and tempered items save the id
+struct RareNameTxt
+{
+    int id;        // index + 1 in the game's joined table: suffixes first, then prefixes
+    bool isPrefix; // the first word of the name
+    QByteArray nameKey;
+    QList<QByteArray> allowedTypes, excludedTypes;
+
+    RareNameTxt() : id(0), isPrefix(false) {}
 };
 
 // possible values of one item stat as defined by the game data: worst and best roll (best is lower than worst for negative ranges)

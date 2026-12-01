@@ -1,55 +1,150 @@
 #include "itemeditordialogs.h"
+#include "itemeditorpanel.h"
+#include "itemeditorui.h"
 #include "itemdatabase.h"
 #include "itemparser.h"
 #include "propertiesviewerwidget.h"
 #include "resourcepathmanager.hpp"
 #include "helpers.h"
 
+#include <QApplication>
 #include <QComboBox>
+#include <QDesktopWidget>
 #include <QDialogButtonBox>
 #include <QFile>
-#include <QGridLayout>
-#include <QIcon>
-#include <QPixmap>
-#include <QGroupBox>
 #include <QHBoxLayout>
+#include <QIcon>
 #include <QLabel>
 #include <QLineEdit>
+#include <QPixmap>
 #include <QPushButton>
 #include <QSpinBox>
 #include <QSplitter>
+#include <QStyle>
 #include <QTabWidget>
 #include <QTreeWidget>
 #include <QTreeWidgetItemIterator>
 #include <QVBoxLayout>
 
+#if IS_QT5
+#include <QScreen>
+#endif
+
 #include <algorithm>
-#include <climits>
 
 
-namespace
+// shared helpers (itemeditorui.h)
+
+namespace ItemEditorUi
 {
-const int kValueFields = 3;
-const int kThrowMinDamage = 159, kThrowMaxDamage = 160;
-int lastCreateItemTab = 0; // the create dialog opens with the tab used last time
-
-class NumericTreeItem : public QTreeWidgetItem
+bool NumericTreeItem::operator<(const QTreeWidgetItem &other) const
 {
-public:
-    explicit NumericTreeItem(const QStringList &texts) : QTreeWidgetItem(texts) {}
+    int column = treeWidget() ? treeWidget()->sortColumn() : 0;
+    bool isNumber, isOtherNumber;
+    int value = text(column).toInt(&isNumber), otherValue = other.text(column).toInt(&isOtherNumber);
+    if (isNumber && isOtherNumber)
+        return value < otherValue;
+    return text(column).compare(other.text(column), Qt::CaseInsensitive) < 0;
+}
 
-    virtual bool operator<(const QTreeWidgetItem &other) const
+QTreeWidget *createTree(const QStringList &headers, QWidget *parent)
+{
+    QTreeWidget *tree = new QTreeWidget(parent);
+    tree->setHeaderLabels(headers);
+    tree->setRootIsDecorated(false);
+    tree->setUniformRowHeights(true);
+    tree->setAllColumnsShowFocus(true);
+    tree->setSelectionMode(QAbstractItemView::SingleSelection);
+    return tree;
+}
+
+void fitColumns(QTreeWidget *tree)
+{
+    for (int i = 0; i < tree->columnCount() - 1; ++i)
+        tree->resizeColumnToContents(i);
+}
+
+void filterTree(QTreeWidget *tree, const QString &text)
+{
+    QString pattern = text.trimmed();
+    for (int i = 0; i < tree->topLevelItemCount(); ++i)
     {
-        int column = treeWidget() ? treeWidget()->sortColumn() : 0;
-        bool isNumber, isOtherNumber;
-        int value = text(column).toInt(&isNumber), otherValue = other.text(column).toInt(&isOtherNumber);
-        if (isNumber && isOtherNumber)
-            return value < otherValue;
-        return text(column).compare(other.text(column), Qt::CaseInsensitive) < 0;
+        QTreeWidgetItem *item = tree->topLevelItem(i);
+        bool matches = pattern.isEmpty();
+        for (int column = 0; !matches && column < tree->columnCount(); ++column)
+            matches = item->text(column).contains(pattern, Qt::CaseInsensitive);
+        item->setHidden(!matches);
     }
-};
+}
 
-// item pictures: the same choice as the storage view (set and unique pictures, variable graphics, then the base picture)
+QTreeWidgetItem *visibleCurrentItem(QTreeWidget *tree)
+{
+    QTreeWidgetItem *item = tree->currentItem();
+    return item && !item->isHidden() ? item : 0;
+}
+
+void setErrorStyle(QLabel *label, bool isError)
+{
+    label->setStyleSheet(isError ? QLatin1String("color: red") : QString());
+}
+
+void resizeToScreen(QWidget *window, int width, int height)
+{
+#if IS_QT5
+    QRect screen = qApp->primaryScreen()->availableGeometry();
+#else
+    QRect screen = qApp->desktop()->availableGeometry();
+#endif
+    const int frame = 40; // title bar and borders
+    window->resize(qMin(width, screen.width() - frame), qMin(height, screen.height() - frame));
+}
+
+QString cleanText(const QString &text)
+{
+    QString s = text;
+    ItemDataBase::removeColorCodesFromString(s);
+    return s.replace(QLatin1String("\\n"), QLatin1String(" ")).replace(QLatin1Char('\n'), QLatin1Char(' ')).trimmed();
+}
+
+QString plainItemName(ItemInfo *item)
+{
+    QString name = ItemDataBase::completeItemName(item, false);
+    return cleanText(name.replace(kHtmlLineBreak, QLatin1String(" - ")));
+}
+
+QString valuesText(const ItemStat &stat)
+{
+    QStringList values;
+    foreach (int value, stat.values)
+        values << QString::number(value);
+    return values.join(QLatin1String(" / "));
+}
+
+QString rangesText(const StatRanges &ranges, const ItemStat &stat, RangeState *state)
+{
+    QStringList texts;
+    bool hasRange = false, isAtBest = true;
+    for (int i = 0; i < stat.values.size(); ++i)
+    {
+        StatRange range;
+        if (ItemEditor::statRange(ranges, stat, i, &range))
+        {
+            hasRange = true;
+            isAtBest = isAtBest && range.isAtBest(stat.values.at(i));
+            texts << ItemEditor::rangeText(range);
+        }
+        else
+            texts << QLatin1String("-");
+    }
+    *state = hasRange ? (isAtBest ? AtMaximum : BelowMaximum) : NoRange;
+    return hasRange ? texts.join(QLatin1String(" / ")) : QString();
+}
+
+QColor rangeStateColor(RangeState state)
+{
+    return state == AtMaximum ? QColor(0, 128, 0) : QColor(200, 100, 0); // dark green, dark orange
+}
+
 QString existingImagePath(const QString &imageName)
 {
     if (imageName.isEmpty())
@@ -91,6 +186,22 @@ QString itemImagePath(ItemInfo *item)
     return path.isEmpty() ? existingImagePath(QString::fromLatin1(base->imageName)) : path;
 }
 
+void showPicture(QLabel *label, const QString &path)
+{
+    QPixmap pixmap(path);
+    if (pixmap.isNull())
+        label->clear();
+    else
+        label->setPixmap(pixmap.scaled(pixmap.size() * 2, Qt::KeepAspectRatio, Qt::FastTransformation));
+}
+} // namespace ItemEditorUi
+
+using namespace ItemEditorUi;
+
+namespace
+{
+int lastCreateItemTab = 0; // the create dialog opens with the tab used last time
+
 // a row of the custom item base list; its picture is loaded when the row is first painted
 class BaseTreeItem : public NumericTreeItem
 {
@@ -124,90 +235,6 @@ QTreeWidgetItem *addGroupItem(QTreeWidget *tree, QTreeWidgetItem *parent, int gr
     return item;
 }
 
-QTreeWidget *createTree(const QStringList &headers, QWidget *parent)
-{
-    QTreeWidget *tree = new QTreeWidget(parent);
-    tree->setHeaderLabels(headers);
-    tree->setRootIsDecorated(false);
-    tree->setUniformRowHeights(true);
-    tree->setAllColumnsShowFocus(true);
-    tree->setSelectionMode(QAbstractItemView::SingleSelection);
-    return tree;
-}
-
-void fitColumns(QTreeWidget *tree)
-{
-    for (int i = 0; i < tree->columnCount() - 1; ++i)
-        tree->resizeColumnToContents(i);
-}
-
-void filterTree(QTreeWidget *tree, const QString &text)
-{
-    QString pattern = text.trimmed();
-    for (int i = 0; i < tree->topLevelItemCount(); ++i)
-    {
-        QTreeWidgetItem *item = tree->topLevelItem(i);
-        bool matches = pattern.isEmpty();
-        for (int column = 0; !matches && column < tree->columnCount(); ++column)
-            matches = item->text(column).contains(pattern, Qt::CaseInsensitive);
-        item->setHidden(!matches);
-    }
-}
-
-QString cleanText(const QString &text)
-{
-    QString s = text;
-    ItemDataBase::removeColorCodesFromString(s);
-    return s.replace(QLatin1String("\\n"), QLatin1String(" ")).replace(QLatin1Char('\n'), QLatin1Char(' ')).trimmed();
-}
-
-QString plainItemName(ItemInfo *item)
-{
-    QString name = ItemDataBase::completeItemName(item, false);
-    return cleanText(name.replace(kHtmlLineBreak, QLatin1String(" - ")));
-}
-
-QString valuesText(const ItemStat &stat)
-{
-    QStringList values;
-    foreach (int value, stat.values)
-        values << QString::number(value);
-    return values.join(QLatin1String(" / "));
-}
-
-enum RangeState
-{
-    NoRange,
-    BelowMaximum,
-    AtMaximum
-};
-
-// the item's roll ranges of the stat's values, "-" for a value without a range
-QString rangesText(const StatRanges &ranges, const ItemStat &stat, RangeState *state)
-{
-    QStringList texts;
-    bool hasRange = false, isAtBest = true;
-    for (int i = 0; i < stat.values.size(); ++i)
-    {
-        StatRange range;
-        if (ItemEditor::statRange(ranges, stat, i, &range))
-        {
-            hasRange = true;
-            isAtBest = isAtBest && range.isAtBest(stat.values.at(i));
-            texts << ItemEditor::rangeText(range);
-        }
-        else
-            texts << QLatin1String("-");
-    }
-    *state = hasRange ? (isAtBest ? AtMaximum : BelowMaximum) : NoRange;
-    return hasRange ? texts.join(QLatin1String(" / ")) : QString();
-}
-
-QColor rangeStateColor(RangeState state)
-{
-    return state == AtMaximum ? QColor(0, 128, 0) : QColor(200, 100, 0); // dark green, dark orange
-}
-
 QString runesText(const RunewordTxt *runeword)
 {
     QStringList runes;
@@ -218,588 +245,13 @@ QString runesText(const RunewordTxt *runeword)
     }
     return runes.join(QLatin1String(" + "));
 }
-
-QTreeWidgetItem *visibleCurrentItem(QTreeWidget *tree)
-{
-    QTreeWidgetItem *item = tree->currentItem();
-    return item && !item->isHidden() ? item : 0;
-}
-
-void setErrorStyle(QLabel *label, bool isError)
-{
-    label->setStyleSheet(isError ? QLatin1String("color: red") : QString());
-}
 } // namespace
-
-
-// ItemEditorDialog
-
-ItemEditorDialog::ItemEditorDialog(ItemInfo *item, QWidget *parent) : QDialog(parent), _item(item)
-{
-    setWindowTitle(tr("Edit item"));
-    ItemEditor::readStats(item, &_originalStats[0], &_originalStats[1]);
-    _stats[0] = _originalStats[0];
-    _stats[1] = _originalStats[1];
-    ItemEditor::statRanges(item, &_ranges[0], &_ranges[1]);
-
-    QLabel *nameLabel = new QLabel(plainItemName(item), this);
-    nameLabel->setWordWrap(true);
-    QFont boldFont = nameLabel->font();
-    boldFont.setBold(true);
-    nameLabel->setFont(boldFont);
-
-    // sockets
-    int sockets = ItemEditor::socketsCount(item), maxSockets = ItemEditor::maxSockets(item);
-    _socketsSpinBox = new QSpinBox(this);
-    if (item->isRW)
-        _socketsSpinBox->setRange(sockets, sockets);
-    else
-        _socketsSpinBox->setRange(item->socketablesNumber, qMax(maxSockets, sockets));
-    _socketsSpinBox->setValue(sockets);
-    _socketsSpinBox->setEnabled(_socketsSpinBox->minimum() < _socketsSpinBox->maximum());
-
-    QString socketsHint = item->isRW ? tr("A runeword needs exactly as many sockets as it has runes.")
-                                     : tr("This base item can have up to %1 socket(s) at item level %2. Inserted items: %3.").arg(maxSockets).arg(item->ilvl).arg(item->socketablesNumber);
-    QLabel *socketsHintLabel = new QLabel(socketsHint, this);
-    socketsHintLabel->setWordWrap(true);
-
-    QGroupBox *socketsBox = new QGroupBox(tr("Sockets"), this);
-    QHBoxLayout *socketsLayout = new QHBoxLayout(socketsBox);
-    socketsLayout->addWidget(new QLabel(tr("Number of sockets:"), socketsBox));
-    socketsLayout->addWidget(_socketsSpinBox);
-    socketsLayout->addWidget(socketsHintLabel, 1);
-
-    // property lists
-    _listsTabWidget = new QTabWidget(this);
-    QStringList headers = QStringList() << tr("ID") << tr("Stat") << tr("Parameter") << tr("Value") << tr("Range") << tr("Description");
-    for (int i = 0; i < 2; ++i)
-    {
-        _statsTrees[i] = createTree(headers, this);
-        connect(_statsTrees[i], SIGNAL(currentItemChanged(QTreeWidgetItem *, QTreeWidgetItem *)), SLOT(updateButtons()));
-        connect(_statsTrees[i], SIGNAL(itemDoubleClicked(QTreeWidgetItem *, int)), SLOT(editStat()));
-        fillTree(i);
-    }
-    _listsTabWidget->addTab(_statsTrees[0], tr("Item properties"));
-    if (item->isRW)
-        _listsTabWidget->addTab(_statsTrees[1], tr("Runeword properties"));
-    else
-        _statsTrees[1]->hide();
-    connect(_listsTabWidget, SIGNAL(currentChanged(int)), SLOT(updateButtons()));
-
-    QPushButton *addButton = new QPushButton(tr("Add..."), this);
-    _editButton = new QPushButton(tr("Change..."), this);
-    _removeButton = new QPushButton(tr("Remove"), this);
-    connect(addButton, SIGNAL(clicked()), SLOT(addStat()));
-    connect(_editButton, SIGNAL(clicked()), SLOT(editStat()));
-    connect(_removeButton, SIGNAL(clicked()), SLOT(removeStat()));
-
-    QHBoxLayout *buttonsLayout = new QHBoxLayout;
-    buttonsLayout->addWidget(addButton);
-    buttonsLayout->addWidget(_editButton);
-    buttonsLayout->addWidget(_removeButton);
-    buttonsLayout->addStretch();
-
-    QLabel *hintLabel = new QLabel(tr("Range: the values the property can roll on this item (empty if it isn't one of the item's rolls). "
-                                      "Green: the value is at the maximum, orange: it can be higher.") + QLatin1Char('\n')
-                                   + tr("Properties shown as 'name = value' are not displayed in the game, Median XL uses them internally. "
-                                        "Set bonus lists of set items are kept unchanged."), this);
-    hintLabel->setWordWrap(true);
-
-    QGroupBox *propertiesBox = new QGroupBox(tr("Properties"), this);
-    QVBoxLayout *propertiesLayout = new QVBoxLayout(propertiesBox);
-    propertiesLayout->addWidget(_listsTabWidget);
-    propertiesLayout->addLayout(buttonsLayout);
-    propertiesLayout->addWidget(hintLabel);
-
-    QDialogButtonBox *buttonBox = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal, this);
-    connect(buttonBox, SIGNAL(accepted()), SLOT(accept()));
-    connect(buttonBox, SIGNAL(rejected()), SLOT(reject()));
-
-    QVBoxLayout *layout = new QVBoxLayout(this);
-    layout->addWidget(nameLabel);
-    layout->addWidget(socketsBox);
-    layout->addWidget(propertiesBox, 1);
-    layout->addWidget(buttonBox);
-
-    resize(860, 540);
-    updateButtons();
-}
-
-int ItemEditorDialog::sockets() const
-{
-    return _socketsSpinBox->value();
-}
-
-bool ItemEditorDialog::hasChanges() const
-{
-    return sockets() != ItemEditor::socketsCount(_item) || _stats[0] != _originalStats[0] || _stats[1] != _originalStats[1];
-}
-
-int ItemEditorDialog::currentList() const
-{
-    return _listsTabWidget->currentIndex() == 1 ? 1 : 0;
-}
-
-void ItemEditorDialog::fillTree(int list)
-{
-    QTreeWidget *tree = _statsTrees[list];
-    tree->clear();
-    for (int i = 0; i < _stats[list].size(); ++i)
-    {
-        const ItemStat &stat = _stats[list].at(i);
-        RangeState state;
-        QString ranges = rangesText(_ranges[list], stat, &state);
-        QStringList texts;
-        texts << QString::number(stat.id) << ItemEditor::statName(stat.id) << (ItemEditor::maxStatParam(stat.id) ? QString::number(stat.param) : QString())
-              << valuesText(stat) << ranges << ItemEditor::statDescription(stat);
-        QTreeWidgetItem *treeItem = new QTreeWidgetItem(tree, texts);
-        treeItem->setData(0, Qt::UserRole, i);
-        if (state != NoRange)
-            for (int column = 3; column <= 4; ++column) // value and range
-                treeItem->setForeground(column, rangeStateColor(state));
-    }
-    fitColumns(tree);
-}
-
-void ItemEditorDialog::addStat()
-{
-    int list = currentList();
-    PropertyDialog dialog(this, &_ranges[list]);
-    if (dialog.exec() != QDialog::Accepted)
-        return;
-
-    _stats[list] << dialog.stat();
-    fillTree(list);
-    _statsTrees[list]->setCurrentItem(_statsTrees[list]->topLevelItem(_stats[list].size() - 1));
-    updateButtons();
-}
-
-void ItemEditorDialog::editStat()
-{
-    int list = currentList();
-    QTreeWidgetItem *treeItem = _statsTrees[list]->currentItem();
-    if (!treeItem)
-        return;
-
-    int index = treeItem->data(0, Qt::UserRole).toInt();
-    PropertyDialog dialog(_stats[list].at(index), this, &_ranges[list]);
-    if (dialog.exec() != QDialog::Accepted)
-        return;
-
-    _stats[list][index] = dialog.stat();
-    fillTree(list);
-    _statsTrees[list]->setCurrentItem(_statsTrees[list]->topLevelItem(index));
-}
-
-void ItemEditorDialog::removeStat()
-{
-    int list = currentList();
-    QTreeWidgetItem *treeItem = _statsTrees[list]->currentItem();
-    if (!treeItem)
-        return;
-
-    int index = treeItem->data(0, Qt::UserRole).toInt();
-    _stats[list].removeAt(index);
-    fillTree(list);
-    if (!_stats[list].isEmpty())
-        _statsTrees[list]->setCurrentItem(_statsTrees[list]->topLevelItem(qMin(index, _stats[list].size() - 1)));
-    updateButtons();
-}
-
-void ItemEditorDialog::updateButtons()
-{
-    bool hasSelection = _statsTrees[currentList()]->currentItem() != 0;
-    _editButton->setEnabled(hasSelection);
-    _removeButton->setEnabled(hasSelection);
-}
-
-
-// PropertyDialog
-
-PropertyDialog::PropertyDialog(QWidget *parent, const StatRanges *ranges) : QDialog(parent), _isRestrictedToRanges(false)
-{
-    if (ranges)
-        _ranges = *ranges;
-    init(true);
-}
-
-PropertyDialog::PropertyDialog(const ItemStat &stat, QWidget *parent, const StatRanges *ranges, bool isRestrictedToRanges) : QDialog(parent), _isRestrictedToRanges(isRestrictedToRanges)
-{
-    if (ranges)
-        _ranges = *ranges;
-    init(false);
-    setupForStat(stat.id);
-    setStatValues(stat);
-    if (_isRestrictedToRanges)
-        restrictToRanges();
-}
-
-void PropertyDialog::restrictToRanges()
-{
-    // the range belongs to this param
-    _paramSpinBox->setEnabled(false);
-    _skillSpinBox->setEnabled(false);
-    _levelSpinBox->setEnabled(false);
-    _classComboBox->setEnabled(false);
-
-    ItemStat current = stat();
-    for (int i = 0; i < _valueSpinBoxes.size() && i < current.values.size(); ++i)
-    {
-        StatRange range;
-        if (ItemEditor::statRange(_ranges, current, i, &range))
-        {
-            QSpinBox *spinBox = _valueSpinBoxes.at(i);
-            int value = spinBox->value(); // setRange() clamps it
-            spinBox->setRange(static_cast<int>(qMax(qMin(range.worst, range.best), static_cast<qint64>(spinBox->minimum()))),
-                              static_cast<int>(qMin(qMax(range.worst, range.best), static_cast<qint64>(spinBox->maximum()))));
-            spinBox->setValue(value);
-        }
-    }
-    bool isItemRange;
-    int maximumCharges_ = maximumCharges(&isItemRange);
-    if (_hasCharges && isItemRange)
-        _chargesSpinBox->setMaximum(maximumCharges_);
-    updatePreview();
-}
-
-void PropertyDialog::init(bool canChooseProperty)
-{
-    _statId = -1;
-    _paramKind = NoParam;
-    _hasCharges = false;
-    setWindowTitle(canChooseProperty ? tr("Add property") : tr("Change property"));
-
-    _filterLineEdit = new QLineEdit(this);
-    _filterLineEdit->setPlaceholderText(tr("Search by ID, stat name or description"));
-    _propertiesTree = createTree(QStringList() << tr("ID") << tr("Stat") << tr("Description"), this);
-    _propertiesTree->setSortingEnabled(true);
-    for (int id = 0; id < Enums::ItemProperties::End; ++id)
-    {
-        if (!ItemEditor::isSavableStat(id))
-            continue;
-        QString description = cleanText(ItemDataBase::Properties()->value(id)->descPositive);
-        NumericTreeItem *treeItem = new NumericTreeItem(QStringList() << QString::number(id) << ItemEditor::statName(id) << (description.isEmpty() ? tr("(not displayed)") : description));
-        treeItem->setData(0, Qt::UserRole, id);
-        _propertiesTree->addTopLevelItem(treeItem);
-    }
-    _propertiesTree->sortByColumn(0, Qt::AscendingOrder);
-    fitColumns(_propertiesTree);
-    _propertyLabel = new QLabel(this);
-    QFont boldFont = _propertyLabel->font();
-    boldFont.setBold(true);
-    _propertyLabel->setFont(boldFont);
-
-    _filterLineEdit->setVisible(canChooseProperty);
-    _propertiesTree->setVisible(canChooseProperty);
-    _propertyLabel->setVisible(!canChooseProperty);
-    connect(_filterLineEdit, SIGNAL(textChanged(const QString &)), SLOT(filterProperties(const QString &)));
-    connect(_propertiesTree, SIGNAL(currentItemChanged(QTreeWidgetItem *, QTreeWidgetItem *)), SLOT(propertySelected()));
-
-    // parameter and values
-    QGroupBox *valuesBox = new QGroupBox(tr("Values"), this);
-    QGridLayout *grid = new QGridLayout(valuesBox);
-    _paramLabel = new QLabel(tr("Parameter:"), valuesBox);
-    _paramSpinBox = new QSpinBox(valuesBox);
-    _skillLabel = new QLabel(tr("Skill ID:"), valuesBox);
-    _skillSpinBox = new QSpinBox(valuesBox);
-    _skillNameLabel = new QLabel(valuesBox);
-    _levelLabel = new QLabel(tr("Skill level:"), valuesBox);
-    _levelSpinBox = new QSpinBox(valuesBox);
-    _classLabel = new QLabel(tr("Class:"), valuesBox);
-    _classComboBox = new QComboBox(valuesBox);
-    _classComboBox->addItems(Enums::ClassName::classes());
-    _chargesLabel = new QLabel(tr("Charges:"), valuesBox);
-    _chargesSpinBox = new QSpinBox(valuesBox);
-    _chargesSpinBox->setRange(1, 255);
-
-    grid->addWidget(_paramLabel, 0, 0);
-    grid->addWidget(_paramSpinBox, 0, 1);
-    grid->addWidget(_skillLabel, 1, 0);
-    grid->addWidget(_skillSpinBox, 1, 1);
-    grid->addWidget(_skillNameLabel, 1, 2, 1, 2);
-    grid->addWidget(_levelLabel, 2, 0);
-    grid->addWidget(_levelSpinBox, 2, 1);
-    grid->addWidget(_classLabel, 3, 0);
-    grid->addWidget(_classComboBox, 3, 1);
-    grid->addWidget(_chargesLabel, 4, 0);
-    grid->addWidget(_chargesSpinBox, 4, 1);
-    // Max buttons: column 2, ranges: column 3
-    _chargesMaxButton = new QPushButton(tr("Max"), valuesBox);
-    _chargesMaxButton->setAutoDefault(false);
-    grid->addWidget(_chargesMaxButton, 4, 2);
-    connect(_chargesMaxButton, SIGNAL(clicked()), SLOT(setMaximumValue()));
-    for (int i = 0; i < kValueFields; ++i)
-    {
-        QLabel *label = new QLabel(valuesBox), *rangeLabel = new QLabel(valuesBox);
-        QSpinBox *spinBox = new QSpinBox(valuesBox);
-        QPushButton *maxButton = new QPushButton(tr("Max"), valuesBox);
-        maxButton->setAutoDefault(false); // Enter still means OK
-        grid->addWidget(label, 5 + i, 0);
-        grid->addWidget(spinBox, 5 + i, 1);
-        grid->addWidget(maxButton, 5 + i, 2);
-        grid->addWidget(rangeLabel, 5 + i, 3);
-        _valueLabels << label;
-        _valueSpinBoxes << spinBox;
-        _rangeLabels << rangeLabel;
-        _maxButtons << maxButton;
-        connect(spinBox, SIGNAL(valueChanged(int)), SLOT(updatePreview()));
-        connect(maxButton, SIGNAL(clicked()), SLOT(setMaximumValue()));
-    }
-    grid->setColumnStretch(3, 1);
-    connect(_paramSpinBox, SIGNAL(valueChanged(int)), SLOT(updatePreview()));
-    connect(_skillSpinBox, SIGNAL(valueChanged(int)), SLOT(updatePreview()));
-    connect(_levelSpinBox, SIGNAL(valueChanged(int)), SLOT(updatePreview()));
-    connect(_chargesSpinBox, SIGNAL(valueChanged(int)), SLOT(updatePreview()));
-    connect(_classComboBox, SIGNAL(currentIndexChanged(int)), SLOT(updatePreview()));
-
-    _previewLabel = new QLabel(this);
-    _previewLabel->setWordWrap(true);
-
-    _buttonBox = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal, this);
-    connect(_buttonBox, SIGNAL(accepted()), SLOT(accept()));
-    connect(_buttonBox, SIGNAL(rejected()), SLOT(reject()));
-
-    QVBoxLayout *layout = new QVBoxLayout(this);
-    layout->addWidget(_filterLineEdit);
-    layout->addWidget(_propertiesTree, 1);
-    layout->addWidget(_propertyLabel);
-    layout->addWidget(valuesBox);
-    layout->addWidget(_previewLabel);
-    layout->addWidget(_buttonBox);
-
-    resize(700, canChooseProperty ? 620 : 320);
-    setupForStat(-1);
-}
-
-void PropertyDialog::setupForStat(int statId)
-{
-    using namespace Enums;
-    _statId = ItemEditor::isSavableStat(statId) ? statId : -1;
-    ItemPropertyTxt *txt = _statId >= 0 ? ItemDataBase::Properties()->value(_statId) : 0;
-    _paramKind = NoParam;
-    _hasCharges = _statId == ItemProperties::ChargedSkill;
-    if (txt)
-    {
-        _propertyLabel->setText(QString("%1 %2").arg(_statId).arg(ItemEditor::statName(_statId)));
-        if (txt->paramBits)
-        {
-            if (_statId == ItemProperties::ChargedSkill || ItemDataBase::isCtcProperty(_statId))
-                _paramKind = SkillLevelParam;
-            else if (_statId == ItemProperties::Oskill || _statId == ItemProperties::ClassOnlySkill || txt->stat == "item_aura" || txt->descFunc == 33 || txt->descFunc == 37)
-                _paramKind = SkillParam;
-            else if (_statId == ItemProperties::ClassSkills)
-                _paramKind = ClassParam;
-            else
-                _paramKind = PlainParam;
-        }
-    }
-
-    quint32 maxParam = _statId >= 0 ? ItemEditor::maxStatParam(_statId) : 0;
-    int maxSkill = _paramKind == SkillLevelParam ? static_cast<int>(maxParam >> 6) : static_cast<int>(qMin(maxParam, static_cast<quint32>(INT_MAX)));
-    _paramSpinBox->setRange(0, static_cast<int>(qMin(maxParam, static_cast<quint32>(INT_MAX))));
-    _skillSpinBox->setRange(0, qMax(0, qMin(ItemDataBase::Skills()->size() - 1, maxSkill)));
-    _levelSpinBox->setRange(1, 63);
-
-    _paramLabel->setVisible(_paramKind == PlainParam);
-    _paramSpinBox->setVisible(_paramKind == PlainParam);
-    bool hasSkill = _paramKind == SkillParam || _paramKind == SkillLevelParam;
-    _skillLabel->setVisible(hasSkill);
-    _skillSpinBox->setVisible(hasSkill);
-    _skillNameLabel->setVisible(hasSkill);
-    _levelLabel->setVisible(_paramKind == SkillLevelParam);
-    _levelSpinBox->setVisible(_paramKind == SkillLevelParam);
-    _classLabel->setVisible(_paramKind == ClassParam);
-    _classComboBox->setVisible(_paramKind == ClassParam);
-    _chargesLabel->setVisible(_hasCharges);
-    _chargesSpinBox->setVisible(_hasCharges);
-    _chargesMaxButton->setVisible(_hasCharges);
-
-    QList<int> group = txt ? ItemEditor::statGroup(_statId) : QList<int>();
-    for (int i = 0; i < kValueFields; ++i)
-    {
-        bool isVisible = i < group.size() && !_hasCharges;
-        _valueLabels.at(i)->setVisible(isVisible);
-        _valueSpinBoxes.at(i)->setVisible(isVisible);
-        _maxButtons.at(i)->setVisible(isVisible);
-        _rangeLabels.at(i)->setVisible(isVisible);
-        if (!isVisible)
-            continue;
-        int memberId = group.at(i);
-        int minValue = static_cast<int>(qMax(ItemEditor::minStatValue(memberId), static_cast<qint64>(INT_MIN)));
-        int maxValue = static_cast<int>(qMin(ItemEditor::maxStatValue(memberId), static_cast<qint64>(INT_MAX)));
-        _valueLabels.at(i)->setText(group.size() > 1 ? ItemEditor::statName(memberId) + ':' : tr("Value:"));
-        _valueSpinBoxes.at(i)->setRange(minValue, maxValue);
-        _valueSpinBoxes.at(i)->setValue(qBound(minValue, 1, maxValue));
-    }
-    updatePreview();
-}
-
-void PropertyDialog::setStatValues(const ItemStat &stat)
-{
-    switch (_paramKind)
-    {
-    case PlainParam:
-        _paramSpinBox->setValue(static_cast<int>(stat.param));
-        break;
-    case SkillParam:
-        _skillSpinBox->setValue(static_cast<int>(stat.param));
-        break;
-    case SkillLevelParam:
-        _skillSpinBox->setValue(static_cast<int>(stat.param >> 6));
-        _levelSpinBox->setValue(static_cast<int>(stat.param & 63));
-        break;
-    case ClassParam:
-        _classComboBox->setCurrentIndex(static_cast<int>(stat.param));
-        break;
-    default:
-        break;
-    }
-    if (_hasCharges)
-        _chargesSpinBox->setValue((stat.values.value(0) >> 8) & 255);
-    else
-        for (int i = 0; i < kValueFields && i < stat.values.size(); ++i)
-            _valueSpinBoxes.at(i)->setValue(stat.values.at(i));
-    updatePreview();
-}
-
-ItemStat PropertyDialog::stat() const
-{
-    ItemStat result;
-    result.id = _statId;
-    switch (_paramKind)
-    {
-    case PlainParam:
-        result.param = static_cast<quint32>(_paramSpinBox->value());
-        break;
-    case SkillParam:
-        result.param = static_cast<quint32>(_skillSpinBox->value());
-        break;
-    case SkillLevelParam:
-        result.param = (static_cast<quint32>(_skillSpinBox->value()) << 6) | static_cast<quint32>(_levelSpinBox->value());
-        break;
-    case ClassParam:
-        result.param = static_cast<quint32>(_classComboBox->currentIndex());
-        break;
-    default:
-        break;
-    }
-    if (_hasCharges)
-        result.values << ((_chargesSpinBox->value() << 8) | _chargesSpinBox->value());
-    else
-        for (int i = 0; i < kValueFields && i < ItemEditor::statGroup(_statId).size(); ++i)
-            result.values << _valueSpinBoxes.at(i)->value();
-    return result;
-}
-
-void PropertyDialog::filterProperties(const QString &text)
-{
-    filterTree(_propertiesTree, text);
-}
-
-void PropertyDialog::propertySelected()
-{
-    QTreeWidgetItem *treeItem = _propertiesTree->currentItem();
-    setupForStat(treeItem ? treeItem->data(0, Qt::UserRole).toInt() : -1);
-}
-
-void PropertyDialog::updatePreview()
-{
-    bool isValid = false;
-    if (_statId < 0)
-        _previewLabel->setText(tr("Choose a property in the list."));
-    else
-    {
-        if (_paramKind == SkillParam || _paramKind == SkillLevelParam)
-        {
-            SkillInfo *skill = ItemDataBase::Skills()->value(_skillSpinBox->value());
-            _skillNameLabel->setText(skill && !skill->name.isEmpty() ? cleanText(skill->name) : tr("(no name)"));
-        }
-        QString error;
-        ItemStat current = stat();
-        isValid = ItemEditor::isStatValid(current, &error);
-        _previewLabel->setText(isValid ? tr("In the game: %1").arg(ItemEditor::statDescription(current)) : error);
-    }
-    setErrorStyle(_previewLabel, !isValid && _statId >= 0);
-    _buttonBox->button(QDialogButtonBox::Ok)->setEnabled(isValid);
-    updateRangeLabels();
-}
-
-void PropertyDialog::updateRangeLabels()
-{
-    QList<int> group = _statId >= 0 ? ItemEditor::statGroup(_statId) : QList<int>();
-    ItemStat current = _statId >= 0 ? stat() : ItemStat();
-    for (int i = 0; i < kValueFields; ++i)
-    {
-        QLabel *label = _rangeLabels.at(i);
-        if (i >= group.size() || _hasCharges)
-        {
-            label->clear();
-            continue;
-        }
-
-        bool isItemRange;
-        int maximum = maximumValue(i, &isItemRange);
-        _maxButtons.at(i)->setToolTip(isItemRange ? tr("Sets %1, the maximum on this item").arg(maximum) : tr("Sets %1, the highest value the editor allows").arg(maximum));
-
-        QString text = tr("the editor allows %1 to %2").arg(ItemEditor::minStatValue(group.at(i))).arg(ItemEditor::maxStatValue(group.at(i)));
-        StatRange range;
-        if (ItemEditor::statRange(_ranges, current, i, &range))
-        {
-            text = _isRestrictedToRanges ? tr("On this item: %1, maximum %2").arg(ItemEditor::rangeText(range)).arg(range.best)
-                                         : tr("On this item: %1, maximum %2 (%3)").arg(ItemEditor::rangeText(range)).arg(range.best).arg(text);
-            label->setStyleSheet(QString("color: %1").arg(rangeStateColor(range.isAtBest(current.values.value(i)) ? AtMaximum : BelowMaximum).name()));
-        }
-        else
-        {
-            text[0] = text.at(0).toUpper();
-            label->setStyleSheet(QString());
-        }
-        label->setText(text);
-    }
-
-    if (_hasCharges)
-    {
-        bool isItemRange;
-        int maximum = maximumCharges(&isItemRange);
-        _chargesMaxButton->setToolTip(isItemRange ? tr("Sets %1 charges, the maximum on this item").arg(maximum) : tr("Sets %1 charges, the highest number the editor allows").arg(maximum));
-    }
-}
-
-int PropertyDialog::maximumValue(int field, bool *isItemRange) const
-{
-    QSpinBox *spinBox = _valueSpinBoxes.at(field);
-    StatRange range;
-    *isItemRange = _statId >= 0 && ItemEditor::statRange(_ranges, stat(), field, &range);
-    if (!*isItemRange)
-        return spinBox->maximum();
-    return static_cast<int>(qBound(static_cast<qint64>(spinBox->minimum()), range.best, static_cast<qint64>(spinBox->maximum())));
-}
-
-int PropertyDialog::maximumCharges(bool *isItemRange) const
-{
-    StatRange range;
-    *isItemRange = _hasCharges && ItemEditor::statRange(_ranges, stat(), 0, &range) && ((range.best >> 8) & 255) > 0; // value is max charges << 8 + charges
-    return *isItemRange ? static_cast<int>((range.best >> 8) & 255) : _chargesSpinBox->maximum();
-}
-
-void PropertyDialog::setMaximumValue()
-{
-    bool isItemRange;
-    if (sender() == _chargesMaxButton)
-    {
-        _chargesSpinBox->setValue(maximumCharges(&isItemRange));
-        return;
-    }
-    int field = _maxButtons.indexOf(qobject_cast<QPushButton *>(sender()));
-    if (field >= 0)
-        _valueSpinBoxes.at(field)->setValue(maximumValue(field, &isItemRange));
-}
 
 
 // CreateItemDialog
 
-CreateItemDialog::CreateItemDialog(QWidget *parent, bool isPlacedAtCell) : QDialog(parent), _item(0), _imageLabel(0), _customGroupsTree(0), _customBasesTree(0), _customStatsTree(0),
-    _customBasesFilter(0), _customStatsFilter(0), _customStatsLabel(0), _isFillingCustomStats(false)
+CreateItemDialog::CreateItemDialog(QWidget *parent, bool isPlacedAtCell) : QDialog(parent), _item(0), _customGroupsTree(0), _customBasesTree(0), _customBasesFilter(0),
+    _customPanel(0), _isSyncingCustomBase(false)
 {
     setWindowTitle(tr("Create item"));
     _tabWidget = new QTabWidget(this);
@@ -869,25 +321,26 @@ CreateItemDialog::CreateItemDialog(QWidget *parent, bool isPlacedAtCell) : QDial
     _tabWidget->addTab(runewordsTab, tr("Runeword"));
     _tabWidget->addTab(createCustomItemTab(), tr("Custom item"));
 
-    _ilvlSpinBox = new QSpinBox(this);
+    _ilvlWidget = new QWidget(this);
+    _ilvlSpinBox = new QSpinBox(_ilvlWidget);
     _ilvlSpinBox->setRange(1, ItemEditor::MaxItemLevel);
     _ilvlSpinBox->setValue(99);
-    QHBoxLayout *ilvlLayout = new QHBoxLayout;
-    ilvlLayout->addWidget(new QLabel(tr("Item level:"), this));
+    QHBoxLayout *ilvlLayout = new QHBoxLayout(_ilvlWidget);
+    ilvlLayout->setContentsMargins(0, 0, 0, 0);
+    ilvlLayout->addWidget(new QLabel(tr("Item level:"), _ilvlWidget));
     ilvlLayout->addWidget(_ilvlSpinBox);
     ilvlLayout->addStretch();
 
     QString placementHint = isPlacedAtCell ? tr("The item is placed at the cell you clicked, or in the first free space of the current storage if it doesn't fit there.")
                                            : tr("The item is placed in the first free space of the current storage.");
     _setAndRunewordHint = tr("Every property gets its best value.") + QLatin1Char(' ') + placementHint;
-    _customItemHint = tr("The item is made as a magic (blue) item without prefix and suffix names, with the base's automatic property. "
-                         "Checked properties start at the maximum; double-click one to change its value within the range.") + QLatin1Char(' ') + placementHint;
+    _customItemHint = tr("Choose a base item, then its quality, name or affixes, and the properties. New properties start at their maximum.") + QLatin1Char(' ') + placementHint;
     _hintLabel = new QLabel(_setAndRunewordHint, this);
     _hintLabel->setWordWrap(true);
 
     QVBoxLayout *leftLayout = new QVBoxLayout;
     leftLayout->addWidget(_tabWidget, 1);
-    leftLayout->addLayout(ilvlLayout);
+    leftLayout->addWidget(_ilvlWidget);
     leftLayout->addWidget(_hintLabel);
 
     _imageLabel = new QLabel(this);
@@ -900,7 +353,7 @@ CreateItemDialog::CreateItemDialog(QWidget *parent, bool isPlacedAtCell) : QDial
     rightLayout->addWidget(_previewWidget, 1);
     QHBoxLayout *mainLayout = new QHBoxLayout;
     mainLayout->addLayout(leftLayout, 3);
-    mainLayout->addLayout(rightLayout, 2);
+    mainLayout->addLayout(rightLayout, 1);
 
     _messageLabel = new QLabel(this);
     _messageLabel->setWordWrap(true);
@@ -920,10 +373,9 @@ CreateItemDialog::CreateItemDialog(QWidget *parent, bool isPlacedAtCell) : QDial
     connect(_runewordsTree, SIGNAL(currentItemChanged(QTreeWidgetItem *, QTreeWidgetItem *)), SLOT(runewordSelected()));
     connect(_baseComboBox, SIGNAL(currentIndexChanged(int)), SLOT(updatePreview()));
     connect(_ilvlSpinBox, SIGNAL(valueChanged(int)), SLOT(runewordSelected()));
-    connect(_ilvlSpinBox, SIGNAL(valueChanged(int)), SLOT(customBaseSelected())); // the possible properties depend on the item level
     connect(_tabWidget, SIGNAL(currentChanged(int)), SLOT(tabChanged(int)));
 
-    resize(1150, 720);
+    resizeToScreen(this, 1400, 860);
     _tabWidget->setCurrentIndex(lastCreateItemTab);
     tabChanged(_tabWidget->currentIndex());
 }
@@ -1011,11 +463,16 @@ void CreateItemDialog::updatePreview()
         break;
     }
     case CustomItemTab:
+    {
+        QString reason;
         if (_customBaseCode.isEmpty())
             error = tr("Choose a base item.");
+        else if (!ItemEditor::canCreateCustomItem(ItemDataBase::Items()->value(_customBaseCode), &reason))
+            error = reason;
         else
-            newItem = ItemEditor::createCustomItem(_customBaseCode, _ilvlSpinBox->value(), checkedCustomStats(), &error, &warnings);
+            newItem = _customPanel->createItem(&error);
         break;
+    }
     default:
         break;
     }
@@ -1035,6 +492,7 @@ void CreateItemDialog::tabChanged(int tab)
 {
     lastCreateItemTab = tab;
     _hintLabel->setText(tab == CustomItemTab ? _customItemHint : _setAndRunewordHint);
+    _ilvlWidget->setVisible(tab != CustomItemTab);
     updatePreview();
 }
 
@@ -1100,47 +558,23 @@ QWidget *CreateItemDialog::createCustomItemTab()
     basesLayout->addWidget(_customBasesFilter);
     basesLayout->addWidget(basesSplitter, 1);
 
-    // properties
-    QWidget *statsWidget = new QWidget(splitter);
-    _customStatsLabel = new QLabel(tr("Choose a base item."), statsWidget);
-    _customStatsLabel->setWordWrap(true);
-    _customStatsFilter = new QLineEdit(statsWidget);
-    _customStatsFilter->setPlaceholderText(tr("Search properties"));
-    _customStatsTree = createTree(QStringList() << tr("Property") << tr("ID") << tr("Stat") << tr("Value") << tr("Range"), statsWidget);
-    _customStatsTree->setSortingEnabled(true);
-    _customStatsTree->sortByColumn(1, Qt::AscendingOrder);
-    QPushButton *changeButton = new QPushButton(tr("Change value..."), statsWidget);
-    QPushButton *maximumButton = new QPushButton(tr("Checked ones to maximum"), statsWidget);
-    QPushButton *otherButton = new QPushButton(tr("Add other property..."), statsWidget);
-    otherButton->setToolTip(tr("Adds any property with any value, also one that can't roll on this base"));
-    QHBoxLayout *buttonsLayout = new QHBoxLayout;
-    buttonsLayout->addWidget(changeButton);
-    buttonsLayout->addWidget(maximumButton);
-    buttonsLayout->addWidget(otherButton);
-    buttonsLayout->addStretch();
-    QVBoxLayout *statsLayout = new QVBoxLayout(statsWidget);
-    statsLayout->setContentsMargins(0, 0, 0, 0);
-    statsLayout->addWidget(_customStatsLabel);
-    statsLayout->addWidget(_customStatsFilter);
-    statsLayout->addWidget(_customStatsTree, 1);
-    statsLayout->addLayout(buttonsLayout);
+    // everything else about the item
+    _customPanel = new ItemEditorPanel(splitter);
+    _customPanel->clear();
 
     splitter->addWidget(basesWidget);
-    splitter->addWidget(statsWidget);
-    splitter->setStretchFactor(0, 2);
-    splitter->setStretchFactor(1, 3);
+    splitter->addWidget(_customPanel);
+    splitter->setStretchFactor(0, 1);
+    splitter->setStretchFactor(1, 2);
+    splitter->setSizes(QList<int>() << 230 << 520); // room for about 6 base items with pictures
     QVBoxLayout *layout = new QVBoxLayout(tab);
     layout->addWidget(splitter);
 
     connect(_customBasesFilter, SIGNAL(textChanged(const QString &)), SLOT(filterCustomBases()));
     connect(_customGroupsTree, SIGNAL(currentItemChanged(QTreeWidgetItem *, QTreeWidgetItem *)), SLOT(filterCustomBases()));
     connect(_customBasesTree, SIGNAL(currentItemChanged(QTreeWidgetItem *, QTreeWidgetItem *)), SLOT(customBaseSelected()));
-    connect(_customStatsFilter, SIGNAL(textChanged(const QString &)), SLOT(filterCustomStats(const QString &)));
-    connect(_customStatsTree, SIGNAL(itemChanged(QTreeWidgetItem *, int)), SLOT(customStatChanged(QTreeWidgetItem *, int)));
-    connect(_customStatsTree, SIGNAL(itemDoubleClicked(QTreeWidgetItem *, int)), SLOT(changeCustomStat()));
-    connect(changeButton, SIGNAL(clicked()), SLOT(changeCustomStat()));
-    connect(maximumButton, SIGNAL(clicked()), SLOT(setCheckedCustomStatsToMaximum()));
-    connect(otherButton, SIGNAL(clicked()), SLOT(addOtherCustomStat()));
+    connect(_customPanel, SIGNAL(changed()), SLOT(updatePreview()));
+    connect(_customPanel, SIGNAL(baseChanged(const QByteArray &)), SLOT(customBaseChangedInPanel(const QByteArray &)));
     return tab;
 }
 
@@ -1158,21 +592,27 @@ bool CreateItemDialog::selectCustomBase(const QByteArray &itemCode)
     return false;
 }
 
-ItemStatList CreateItemDialog::checkedCustomStats() const
+void CreateItemDialog::customBaseSelected()
 {
+    if (_isSyncingCustomBase)
+        return;
+    QTreeWidgetItem *treeItem = _customBasesTree->currentItem();
+    _customBaseCode = treeItem ? treeItem->data(0, Qt::UserRole).toString().toLatin1() : QByteArray();
     const ItemBase *base = ItemDataBase::Items()->value(_customBaseCode);
-    ItemStatList stats;
-    foreach (const CustomStatRow &row, _customRows)
-    {
-        if (!row.isChecked)
-            continue;
-        bool isMinimum;
-        if (!row.isExtra && ItemEditor::isDamageStat(row.stat.id, &isMinimum)) // the damage stats that fit the base, like the game's damage properties
-            stats += ItemEditor::damageStats(base, row.stat.values.value(0), isMinimum);
-        else
-            stats << row.stat;
-    }
-    return stats;
+    if (ItemEditor::canCreateCustomItem(base))
+        _customPanel->setNewBase(_customBaseCode);
+    else
+        _customPanel->clear();
+    updatePreview();
+}
+
+void CreateItemDialog::customBaseChangedInPanel(const QByteArray &code)
+{
+    _customBaseCode = code;
+    _isSyncingCustomBase = true;
+    selectCustomBase(code);
+    _isSyncingCustomBase = false;
+    updatePreview();
 }
 
 int CreateItemDialog::baseGroups(const ItemBase *base)
@@ -1273,219 +713,7 @@ void CreateItemDialog::updateItemImage()
     QString path = itemImagePath(_item);
     if (path.isEmpty() && _tabWidget->currentIndex() == CustomItemTab) // a base that can't be made still shows its picture
         path = baseImagePath(ItemDataBase::Items()->value(_customBaseCode));
-    QPixmap pixmap(path);
-    if (pixmap.isNull())
-        _imageLabel->clear();
-    else
-        _imageLabel->setPixmap(pixmap.scaled(pixmap.size() * 2, Qt::KeepAspectRatio, Qt::FastTransformation)); // twice the inventory size, sharp pixels
-}
-
-void CreateItemDialog::filterCustomStats(const QString &text)
-{
-    filterTree(_customStatsTree, text);
-}
-
-void CreateItemDialog::customBaseSelected()
-{
-    QTreeWidgetItem *treeItem = _customBasesTree->currentItem();
-    _customBaseCode = treeItem ? treeItem->data(0, Qt::UserRole).toString().toLatin1() : QByteArray();
-    const ItemBase *base = ItemDataBase::Items()->value(_customBaseCode);
-    int ilvl = _ilvlSpinBox->value();
-    _customRanges = ItemEditor::possibleStatRanges(base, ilvl);
-    fillCustomStats();
-
-    if (!base)
-        _customStatsLabel->setText(tr("Choose a base item."));
-    else if (ItemEditor::isQuestBase(base))
-        _customStatsLabel->setText(tr("%1 is a quest or special item, so it can't be made here.").arg(cleanText(base->name)));
-    else if (_customRanges.isEmpty())
-        _customStatsLabel->setText(tr("No magic prefix or suffix can roll on %1 at item level %2. Use \"Add other property...\" to add any property.").arg(cleanText(base->name)).arg(ilvl));
-    else
-        _customStatsLabel->setText(tr("Properties that magic prefixes and suffixes can roll on %1 at item level %2, with the range from the lowest to the highest roll. "
-                                      "Check the ones the item gets:").arg(cleanText(base->name)).arg(ilvl));
-    updatePreview();
-}
-
-void CreateItemDialog::fillCustomStats()
-{
-    // keep the user's choices: checked rows that are still possible (values kept in the new range) and the added rows
-    QMap<QPair<int, quint32>, ItemStat> checkedStats;
-    QList<CustomStatRow> extraRows;
-    foreach (const CustomStatRow &row, _customRows)
-    {
-        if (row.isExtra)
-            extraRows << row;
-        else if (row.isChecked)
-            checkedStats.insert(qMakePair(row.stat.id, row.stat.param), row.stat);
-    }
-
-    _customRows.clear();
-    for (StatRanges::const_iterator it = _customRanges.constBegin(); it != _customRanges.constEnd(); ++it)
-    {
-        int statId = it.key().first, firstId = ItemEditor::statGroupFirst(statId);
-        if (firstId != statId && _customRanges.contains(qMakePair(firstId, 0u)))
-            continue; // a value of the first stat's row
-        bool isMinimum;
-        if (ItemEditor::isDamageStat(statId, &isMinimum))
-        {
-            // one row for each end of the damage: the first of the 1-hand, 2-hand and throw damage stats, the others are added with it like the game does
-            static const int minimumIds[] = { Enums::ItemProperties::MinimumDamage, Enums::ItemProperties::MinimumDamageSecondary, kThrowMinDamage };
-            static const int maximumIds[] = { Enums::ItemProperties::MaximumDamage, Enums::ItemProperties::MaximumDamageSecondary, kThrowMaxDamage };
-            const int *ids = isMinimum ? minimumIds : maximumIds;
-            int rowId = statId;
-            for (int i = 2; i >= 0; --i)
-                if (_customRanges.contains(qMakePair(ids[i], 0u)))
-                    rowId = ids[i];
-            if (rowId != statId)
-                continue;
-        }
-
-        CustomStatRow row;
-        row.stat = ItemStat(statId, it.key().second, QList<int>());
-        QMap<QPair<int, quint32>, ItemStat>::const_iterator checked = checkedStats.constFind(it.key());
-        row.isChecked = checked != checkedStats.constEnd();
-        QList<int> group = ItemEditor::statGroup(statId);
-        for (int i = 0; i < group.size(); ++i)
-        {
-            StatRange range;
-            bool hasRange = ItemEditor::statRange(_customRanges, row.stat, i, &range);
-            qint64 value = hasRange ? range.best : 0; // new rows start at the maximum
-            if (row.isChecked && i < checked->values.size())
-            {
-                value = checked->values.at(i);
-                if (hasRange)
-                    value = qBound(qMin(range.worst, range.best), value, qMax(range.worst, range.best));
-            }
-            row.stat.values << static_cast<int>(value);
-        }
-        _customRows << row;
-    }
-    _customRows += extraRows;
-
-    _isFillingCustomStats = true;
-    _customStatsTree->setSortingEnabled(false);
-    _customStatsTree->clear();
-    for (int i = 0; i < _customRows.size(); ++i)
-        addCustomStatTreeItem(i);
-    _customStatsTree->setSortingEnabled(true);
-    fitColumns(_customStatsTree);
-    filterTree(_customStatsTree, _customStatsFilter->text());
-    _isFillingCustomStats = false;
-}
-
-QTreeWidgetItem *CreateItemDialog::addCustomStatTreeItem(int row)
-{
-    bool wasFilling = _isFillingCustomStats;
-    _isFillingCustomStats = true;
-    NumericTreeItem *treeItem = new NumericTreeItem(QStringList());
-    treeItem->setFlags(treeItem->flags() | Qt::ItemIsUserCheckable);
-    treeItem->setData(0, Qt::UserRole, row);
-    _customStatsTree->addTopLevelItem(treeItem);
-    updateCustomStatRow(row);
-    _isFillingCustomStats = wasFilling;
-    return treeItem;
-}
-
-void CreateItemDialog::updateCustomStatRow(int row)
-{
-    QTreeWidgetItem *treeItem = 0;
-    for (int i = 0; i < _customStatsTree->topLevelItemCount() && !treeItem; ++i)
-        if (_customStatsTree->topLevelItem(i)->data(0, Qt::UserRole).toInt() == row)
-            treeItem = _customStatsTree->topLevelItem(i);
-    if (!treeItem)
-        return;
-
-    bool wasFilling = _isFillingCustomStats;
-    _isFillingCustomStats = true;
-    const CustomStatRow &customRow = _customRows.at(row);
-    const ItemStat &stat = customRow.stat;
-    RangeState state = NoRange;
-    QString ranges = customRow.isExtra ? tr("(added)") : rangesText(_customRanges, stat, &state);
-    QString values = stat.id == Enums::ItemProperties::ChargedSkill ? tr("%n charge(s)", 0, (stat.values.value(0) >> 8) & 255) : valuesText(stat);
-    treeItem->setText(0, ItemEditor::statDescription(stat));
-    treeItem->setText(1, QString::number(stat.id));
-    treeItem->setText(2, ItemEditor::statName(stat.id) + (ItemEditor::maxStatParam(stat.id) ? QString("[%1]").arg(stat.param) : QString()));
-    treeItem->setText(3, values);
-    treeItem->setText(4, ranges);
-    treeItem->setCheckState(0, customRow.isChecked ? Qt::Checked : Qt::Unchecked);
-    for (int column = 3; column <= 4; ++column) // value and range: green at the maximum, orange below
-    {
-        if (state == NoRange)
-            treeItem->setData(column, Qt::ForegroundRole, QVariant());
-        else
-            treeItem->setForeground(column, rangeStateColor(state));
-    }
-    _isFillingCustomStats = wasFilling;
-}
-
-int CreateItemDialog::currentCustomRow() const
-{
-    QTreeWidgetItem *treeItem = visibleCurrentItem(_customStatsTree);
-    return treeItem ? treeItem->data(0, Qt::UserRole).toInt() : -1;
-}
-
-void CreateItemDialog::customStatChanged(QTreeWidgetItem *treeItem, int column)
-{
-    if (_isFillingCustomStats || column != 0)
-        return;
-    int row = treeItem->data(0, Qt::UserRole).toInt();
-    if (row < 0 || row >= _customRows.size())
-        return;
-    bool isChecked = treeItem->checkState(0) == Qt::Checked;
-    if (_customRows.at(row).isChecked == isChecked)
-        return;
-    _customRows[row].isChecked = isChecked;
-    updatePreview();
-}
-
-void CreateItemDialog::changeCustomStat()
-{
-    int row = currentCustomRow();
-    if (row < 0)
-        return;
-
-    CustomStatRow customRow = _customRows.at(row);
-    PropertyDialog dialog(customRow.stat, this, &_customRanges, !customRow.isExtra); // possible rows keep their param and range
-    if (dialog.exec() != QDialog::Accepted)
-        return;
-    _customRows[row].stat = dialog.stat();
-    _customRows[row].isChecked = true;
-    updateCustomStatRow(row);
-    updatePreview();
-}
-
-void CreateItemDialog::setCheckedCustomStatsToMaximum()
-{
-    for (int row = 0; row < _customRows.size(); ++row)
-    {
-        CustomStatRow &customRow = _customRows[row];
-        if (!customRow.isChecked || customRow.isExtra)
-            continue;
-        for (int i = 0; i < customRow.stat.values.size(); ++i)
-        {
-            StatRange range;
-            if (ItemEditor::statRange(_customRanges, customRow.stat, i, &range))
-                customRow.stat.values[i] = static_cast<int>(range.best);
-        }
-        updateCustomStatRow(row);
-    }
-    updatePreview();
-}
-
-void CreateItemDialog::addOtherCustomStat()
-{
-    PropertyDialog dialog(this, &_customRanges);
-    if (dialog.exec() != QDialog::Accepted)
-        return;
-
-    CustomStatRow customRow;
-    customRow.stat = dialog.stat();
-    customRow.isChecked = customRow.isExtra = true;
-    _customRows << customRow;
-    QTreeWidgetItem *treeItem = addCustomStatTreeItem(_customRows.size() - 1);
-    _customStatsTree->setCurrentItem(treeItem);
-    _customStatsTree->scrollToItem(treeItem);
-    updatePreview();
+    showPicture(_imageLabel, path);
 }
 
 

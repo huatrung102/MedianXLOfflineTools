@@ -6,18 +6,23 @@
 #include "propertiesviewerwidget.h"
 #include "resourcepathmanager.hpp"
 #include "helpers.h"
+#include "enums.h"
 
 #include <QApplication>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QDesktopWidget>
 #include <QDialogButtonBox>
 #include <QFile>
+#include <QGridLayout>
+#include <QGroupBox>
 #include <QHBoxLayout>
 #include <QIcon>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPixmap>
 #include <QPushButton>
+#include <QSet>
 #include <QSpinBox>
 #include <QSplitter>
 #include <QStyle>
@@ -245,13 +250,207 @@ QString runesText(const RunewordTxt *runeword)
     }
     return runes.join(QLatin1String(" + "));
 }
+
+// data of a row of the runeword list (column 0 has the index in ItemDataBase::RunewordsTxt() as Qt::UserRole)
+enum RunewordRole
+{
+    RunewordClassMaskRole = Qt::UserRole + 1,
+    RunewordLevelRole,
+    RunewordSearchRole // the texts the search box looks in, one per line
+};
+
+QString classMaskText(int classMask)
+{
+    QStringList names;
+    const QStringList &classes = Enums::ClassName::classes();
+    for (int i = 0; i < ItemEditor::ClassesCount; ++i)
+        if (classMask & (1 << i))
+            names << classes.at(i);
+    if (classMask & ItemEditor::OtherClassBit)
+        names << RunewordFilterWidget::tr("Other");
+    return names.join(QLatin1String(", "));
+}
+
+bool lessByText(const QPair<QString, QByteArray> &first, const QPair<QString, QByteArray> &second)
+{
+    return first.first.compare(second.first, Qt::CaseInsensitive) < 0;
+}
 } // namespace
+
+
+// RunewordFilterWidget
+
+RunewordFilterWidget::RunewordFilterWidget(QWidget *parent) : QWidget(parent), _isUpdatingClasses(false)
+{
+    // classes: the same boxes as the skill picker, All classes first
+    QGroupBox *classBox = new QGroupBox(tr("Class"), this);
+    classBox->setToolTip(tr("The class whose items the runeword is made for. Runewords for items without a class (any weapon, helms, belts...) are in Other."));
+    QGridLayout *classLayout = new QGridLayout(classBox);
+    const int columns = 5;
+    _allClassesCheckBox = new QCheckBox(tr("All classes"), classBox);
+    _allClassesCheckBox->setChecked(true);
+    classLayout->addWidget(_allClassesCheckBox, 0, 0);
+    QStringList classNames = Enums::ClassName::classes();
+    classNames << tr("Other");
+    for (int i = 0; i < classNames.size(); ++i)
+    {
+        QCheckBox *checkBox = new QCheckBox(classNames.at(i), classBox);
+        checkBox->setProperty("classCode", i < ItemEditor::ClassesCount ? i : -1);
+        checkBox->setChecked(true);
+        classLayout->addWidget(checkBox, (i + 1) / columns, (i + 1) % columns);
+        _classCheckBoxes << checkBox;
+        connect(checkBox, SIGNAL(toggled(bool)), SLOT(classToggled()));
+    }
+    for (int column = 0; column < columns; ++column)
+        classLayout->setColumnStretch(column, 1);
+    connect(_allClassesCheckBox, SIGNAL(toggled(bool)), SLOT(allClassesToggled(bool)));
+
+    // required level: 0 is "Any"
+    _levelSpinBox = new QSpinBox(this);
+    _levelSpinBox->setRange(0, 999);
+    _levelSpinBox->setSpecialValueText(tr("Any"));
+    _levelSpinBox->setToolTip(tr("Shows the runewords that need this level or less. The level of a runeword is the highest level of its runes; the base item can raise it."));
+    QLabel *levelLabel = new QLabel(tr("Required level up to:"), this);
+    levelLabel->setBuddy(_levelSpinBox);
+
+    // item type
+    _typeComboBox = new QComboBox(this);
+    _typeComboBox->addItem(tr("All item types"), QByteArray());
+    _typeComboBox->setMaxVisibleItems(25);
+    _typeComboBox->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    _typeComboBox->setMinimumContentsLength(24);
+    _typeComboBox->setToolTip(tr("Shows the runewords that can be made in items of this type, or of a type below it. "
+                                 "Bow lists the runewords for bows, Amazon bows and Druid bows, and the ones for any weapon."));
+    QLabel *typeLabel = new QLabel(tr("Item type:"), this);
+    typeLabel->setBuddy(_typeComboBox);
+
+    _countLabel = new QLabel(this);
+
+    QHBoxLayout *optionsLayout = new QHBoxLayout;
+    optionsLayout->addWidget(levelLabel);
+    optionsLayout->addWidget(_levelSpinBox);
+    optionsLayout->addSpacing(12);
+    optionsLayout->addWidget(typeLabel);
+    optionsLayout->addWidget(_typeComboBox, 1);
+    optionsLayout->addSpacing(12);
+    optionsLayout->addWidget(_countLabel);
+
+    QVBoxLayout *layout = new QVBoxLayout(this);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->addWidget(classBox);
+    layout->addLayout(optionsLayout);
+
+    connect(_levelSpinBox, SIGNAL(valueChanged(int)), SIGNAL(changed()));
+    connect(_typeComboBox, SIGNAL(currentIndexChanged(int)), SIGNAL(changed()));
+}
+
+QString RunewordFilterWidget::itemTypeText(const QByteArray &code)
+{
+    QString name = ItemDataBase::ItemTypes()->value(code).name;
+    return name.isEmpty() ? QString::fromLatin1(code) : QString("%1 (%2)").arg(name, QString::fromLatin1(code));
+}
+
+void RunewordFilterWidget::setItemTypes(const QList<QByteArray> &codes)
+{
+    QByteArray current = itemType();
+    QList<QPair<QString, QByteArray> > types; // sorted by the shown text
+    foreach (const QByteArray &code, codes)
+        types << qMakePair(itemTypeText(code), code);
+    std::sort(types.begin(), types.end(), lessByText);
+
+    _typeComboBox->blockSignals(true);
+    while (_typeComboBox->count() > 1)
+        _typeComboBox->removeItem(1);
+    for (int i = 0; i < types.size(); ++i)
+        _typeComboBox->addItem(types.at(i).first, types.at(i).second);
+    int index = current.isEmpty() ? 0 : _typeComboBox->findData(current);
+    _typeComboBox->setCurrentIndex(index >= 0 ? index : 0);
+    _typeComboBox->blockSignals(false);
+}
+
+void RunewordFilterWidget::setCounts(int visible, int total)
+{
+    _countLabel->setText(tr("%1 of %2 runewords").arg(visible).arg(total));
+}
+
+int RunewordFilterWidget::classMask() const
+{
+    int mask = 0;
+    foreach (const QCheckBox *checkBox, _classCheckBoxes)
+        if (checkBox->isChecked())
+        {
+            int classCode = checkBox->property("classCode").toInt();
+            mask |= classCode >= 0 ? 1 << classCode : static_cast<int>(ItemEditor::OtherClassBit);
+        }
+    return mask;
+}
+
+int RunewordFilterWidget::maxRequiredLevel() const
+{
+    return _levelSpinBox->value();
+}
+
+QByteArray RunewordFilterWidget::itemType() const
+{
+    return _typeComboBox->itemData(_typeComboBox->currentIndex()).toByteArray();
+}
+
+void RunewordFilterWidget::setClassChecked(int classCode, bool isChecked)
+{
+    foreach (QCheckBox *checkBox, _classCheckBoxes)
+        if (checkBox->property("classCode").toInt() == classCode)
+            checkBox->setChecked(isChecked);
+}
+
+void RunewordFilterWidget::setAllClassesChecked(bool isChecked)
+{
+    _allClassesCheckBox->setChecked(isChecked);
+    allClassesToggled(isChecked); // also when it was already in that state
+}
+
+void RunewordFilterWidget::setMaxRequiredLevel(int level)
+{
+    _levelSpinBox->setValue(level);
+}
+
+bool RunewordFilterWidget::setItemType(const QByteArray &code)
+{
+    int index = code.isEmpty() ? 0 : _typeComboBox->findData(code);
+    if (index < 0)
+        return false;
+    _typeComboBox->setCurrentIndex(index);
+    return true;
+}
+
+void RunewordFilterWidget::allClassesToggled(bool isChecked)
+{
+    if (_isUpdatingClasses)
+        return;
+    _isUpdatingClasses = true;
+    foreach (QCheckBox *checkBox, _classCheckBoxes)
+        checkBox->setChecked(isChecked);
+    _isUpdatingClasses = false;
+    emit changed();
+}
+
+void RunewordFilterWidget::classToggled()
+{
+    if (_isUpdatingClasses)
+        return;
+    bool isAll = true;
+    foreach (const QCheckBox *checkBox, _classCheckBoxes)
+        isAll = isAll && checkBox->isChecked();
+    _isUpdatingClasses = true;
+    _allClassesCheckBox->setChecked(isAll);
+    _isUpdatingClasses = false;
+    emit changed();
+}
 
 
 // CreateItemDialog
 
-CreateItemDialog::CreateItemDialog(QWidget *parent, bool isPlacedAtCell) : QDialog(parent), _item(0), _customGroupsTree(0), _customBasesTree(0), _customBasesFilter(0),
-    _customPanel(0), _isSyncingCustomBase(false)
+CreateItemDialog::CreateItemDialog(QWidget *parent, bool isPlacedAtCell) : QDialog(parent), _runewordsSearch(0), _runewordFilter(0), _item(0), _customGroupsTree(0),
+    _customBasesTree(0), _customBasesFilter(0), _customPanel(0), _isSyncingCustomBase(false)
 {
     setWindowTitle(tr("Create item"));
     _tabWidget = new QTabWidget(this);
@@ -281,31 +480,55 @@ CreateItemDialog::CreateItemDialog(QWidget *parent, bool isPlacedAtCell) : QDial
 
     // runewords
     QWidget *runewordsTab = new QWidget(_tabWidget);
-    QLineEdit *runewordsFilter = new QLineEdit(runewordsTab);
-    runewordsFilter->setPlaceholderText(tr("Search by ID, name, rune or item type"));
-    _runewordsTree = createTree(QStringList() << tr("ID") << tr("Name") << tr("Runes") << tr("Item types"), runewordsTab);
+    _runewordsSearch = new QLineEdit(runewordsTab);
+    _runewordsSearch->setPlaceholderText(tr("Search by ID, name, rune, class or item type"));
+    _runewordFilter = new RunewordFilterWidget(runewordsTab);
+    // the runes come last: their text is the longest, and the other columns stay in view
+    _runewordsTree = createTree(QStringList() << tr("ID") << tr("Name") << tr("Required level") << tr("Class") << tr("Item types") << tr("Runes"), runewordsTab);
+    _runewordsTree->headerItem()->setToolTip(2, tr("The highest level of the runes. The base item can raise it."));
+    _runewordsTree->headerItem()->setToolTip(3, tr("The class whose items the runeword is made for. Runewords for items without a class are in Other."));
     _runewordsTree->setSortingEnabled(true);
+    QSet<QByteArray> itemTypes; // the types the listed runewords are allowed in, for the item type filter
     const QList<RunewordTxt *> &runewords = *ItemDataBase::RunewordsTxt();
     for (int i = 0; i < runewords.size(); ++i)
     {
         RunewordTxt *runeword = runewords.at(i);
         if (!runeword->isComplete || runeword->runes.isEmpty() || runeword->runes.contains(ItemDataBase::kJewelType))
             continue;
-        QStringList types;
+        QStringList types, typeNames;
         foreach (const QByteArray &type, runeword->allowedTypes)
+        {
             types << QString::fromLatin1(type);
-        QString typesText = types.join(QLatin1String(", "));
+            typeNames << RunewordFilterWidget::itemTypeText(type);
+            itemTypes << type;
+        }
+        QString typesText = types.join(QLatin1String(", ")), typesToolTip = typeNames.join(QLatin1String(", "));
         if (!runeword->excludedTypes.isEmpty())
         {
-            QStringList excluded;
+            QStringList excluded, excludedNames;
             foreach (const QByteArray &type, runeword->excludedTypes)
+            {
                 excluded << QString::fromLatin1(type);
+                excludedNames << RunewordFilterWidget::itemTypeText(type);
+            }
             typesText += tr(" (not %1)").arg(excluded.join(QLatin1String(", ")));
+            typesToolTip += QLatin1Char('\n') + tr("Not: %1").arg(excludedNames.join(QLatin1String(", ")));
         }
-        NumericTreeItem *treeItem = new NumericTreeItem(QStringList() << QString::number(runeword->index) << ItemEditor::runewordName(runeword) << runesText(runeword) << typesText);
+        int classMask = ItemEditor::runewordClassMask(runeword), level = ItemEditor::runewordRequiredLevel(runeword);
+        QString id = QString::number(runeword->index), name = ItemEditor::runewordName(runeword), classText = classMaskText(classMask), runes = runesText(runeword);
+        NumericTreeItem *treeItem = new NumericTreeItem(QStringList() << id << name << QString::number(level) << classText << typesText << runes);
+        treeItem->setToolTip(4, typesToolTip);
+        treeItem->setToolTip(5, runes); // the last column is cut when the runes don't fit
         treeItem->setData(0, Qt::UserRole, i);
+        treeItem->setData(0, RunewordClassMaskRole, classMask);
+        treeItem->setData(0, RunewordLevelRole, level);
+        treeItem->setData(0, RunewordSearchRole, (QStringList() << id << name << classText << runes << typesText << typeNames.join(QLatin1String(", "))).join(QLatin1String("\n")));
         _runewordsTree->addTopLevelItem(treeItem);
     }
+    QList<QByteArray> itemTypeCodes;
+    foreach (const QByteArray &type, itemTypes)
+        itemTypeCodes << type;
+    _runewordFilter->setItemTypes(itemTypeCodes);
     _runewordsTree->sortByColumn(0, Qt::AscendingOrder);
     fitColumns(_runewordsTree);
     _baseComboBox = new QComboBox(runewordsTab);
@@ -313,7 +536,8 @@ CreateItemDialog::CreateItemDialog(QWidget *parent, bool isPlacedAtCell) : QDial
     baseLayout->addWidget(new QLabel(tr("Base item:"), runewordsTab));
     baseLayout->addWidget(_baseComboBox, 1);
     QVBoxLayout *runewordsLayout = new QVBoxLayout(runewordsTab);
-    runewordsLayout->addWidget(runewordsFilter);
+    runewordsLayout->addWidget(_runewordsSearch);
+    runewordsLayout->addWidget(_runewordFilter);
     runewordsLayout->addWidget(_runewordsTree);
     runewordsLayout->addLayout(baseLayout);
 
@@ -368,7 +592,8 @@ CreateItemDialog::CreateItemDialog(QWidget *parent, bool isPlacedAtCell) : QDial
     layout->addWidget(_buttonBox);
 
     connect(setItemsFilter, SIGNAL(textChanged(const QString &)), SLOT(filterSetItems(const QString &)));
-    connect(runewordsFilter, SIGNAL(textChanged(const QString &)), SLOT(filterRunewords(const QString &)));
+    connect(_runewordsSearch, SIGNAL(textChanged(const QString &)), SLOT(applyRunewordFilter()));
+    connect(_runewordFilter, SIGNAL(changed()), SLOT(applyRunewordFilter()));
     connect(_setItemsTree, SIGNAL(currentItemChanged(QTreeWidgetItem *, QTreeWidgetItem *)), SLOT(updatePreview()));
     connect(_runewordsTree, SIGNAL(currentItemChanged(QTreeWidgetItem *, QTreeWidgetItem *)), SLOT(runewordSelected()));
     connect(_baseComboBox, SIGNAL(currentIndexChanged(int)), SLOT(updatePreview()));
@@ -376,6 +601,7 @@ CreateItemDialog::CreateItemDialog(QWidget *parent, bool isPlacedAtCell) : QDial
     connect(_tabWidget, SIGNAL(currentChanged(int)), SLOT(tabChanged(int)));
 
     resizeToScreen(this, 1400, 860);
+    applyRunewordFilter(); // the count under the filters
     _tabWidget->setCurrentIndex(lastCreateItemTab);
     tabChanged(_tabWidget->currentIndex());
 }
@@ -399,9 +625,51 @@ void CreateItemDialog::filterSetItems(const QString &text)
     filterTree(_setItemsTree, text);
 }
 
-void CreateItemDialog::filterRunewords(const QString &text)
+void CreateItemDialog::setRunewordSearchText(const QString &text)
 {
-    filterTree(_runewordsTree, text);
+    _runewordsSearch->setText(text);
+}
+
+int CreateItemDialog::visibleRunewordCount() const
+{
+    int count = 0;
+    for (int i = 0; i < _runewordsTree->topLevelItemCount(); ++i)
+        count += !_runewordsTree->topLevelItem(i)->isHidden();
+    return count;
+}
+
+QString CreateItemDialog::messageText() const
+{
+    return _messageLabel->text();
+}
+
+// a runeword is shown if it passes the search text and every filter: one of its classes is checked, it needs at most the chosen level, and it fits the item type
+void CreateItemDialog::applyRunewordFilter()
+{
+    int classMask = _runewordFilter->classMask(), maxLevel = _runewordFilter->maxRequiredLevel();
+    QByteArray itemType = _runewordFilter->itemType();
+    QString pattern = _runewordsSearch->text().trimmed();
+
+    QTreeWidgetItem *firstShown = 0;
+    int visible = 0;
+    for (int i = 0; i < _runewordsTree->topLevelItemCount(); ++i)
+    {
+        QTreeWidgetItem *treeItem = _runewordsTree->topLevelItem(i);
+        bool isShown = (treeItem->data(0, RunewordClassMaskRole).toInt() & classMask) != 0;
+        isShown = isShown && (!maxLevel || treeItem->data(0, RunewordLevelRole).toInt() <= maxLevel);
+        isShown = isShown && (itemType.isEmpty() || ItemEditor::runewordFitsItemType(ItemDataBase::RunewordsTxt()->value(treeItem->data(0, Qt::UserRole).toInt()), itemType));
+        isShown = isShown && (pattern.isEmpty() || treeItem->data(0, RunewordSearchRole).toString().contains(pattern, Qt::CaseInsensitive));
+        treeItem->setHidden(!isShown);
+        visible += isShown;
+        if (isShown && !firstShown)
+            firstShown = treeItem;
+    }
+    _runewordFilter->setCounts(visible, _runewordsTree->topLevelItemCount());
+
+    // a hidden runeword can't stay chosen: the first one that is shown takes its place, if there is one
+    QTreeWidgetItem *current = _runewordsTree->currentItem();
+    if (current && current->isHidden())
+        _runewordsTree->setCurrentItem(firstShown);
 }
 
 void CreateItemDialog::runewordSelected()
@@ -452,7 +720,7 @@ void CreateItemDialog::updatePreview()
         RunewordTxt *runeword = treeItem ? ItemDataBase::RunewordsTxt()->value(treeItem->data(0, Qt::UserRole).toInt()) : 0;
         QByteArray code = _baseComboBox->itemData(_baseComboBox->currentIndex()).toByteArray();
         if (!runeword)
-            error = tr("Choose a runeword.");
+            error = visibleRunewordCount() ? tr("Choose a runeword.") : tr("No runeword matches the filters.");
         else if (code.isEmpty())
             error = tr("No base item can have this runeword at this item level.");
         else if ((newItem = ItemEditor::createBaseItem(code, _ilvlSpinBox->value(), &error, &warnings)) && !ItemEditor::makeRuneword(newItem, runeword, &error, &warnings))

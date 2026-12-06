@@ -209,6 +209,7 @@ struct ItemBase
 struct ItemType
 {
     QList<QByteArray> baseItemTypes, variableImageNames;
+    QString name; // the game's name of the type ("Gloves", "Amazon Bow"), empty if the data file has none
 };
 
 struct ItemPropertyTxt

@@ -10,6 +10,7 @@
 class ItemEditorPanel;
 class PropertiesViewerWidget;
 
+class QCheckBox;
 class QComboBox;
 class QDialogButtonBox;
 class QLabel;
@@ -18,6 +19,46 @@ class QSpinBox;
 class QTabWidget;
 class QTreeWidget;
 class QTreeWidgetItem;
+
+// The filters of the runeword list: classes (checkboxes like the skill picker's; Other is for items of no class), the highest required level and an item type.
+// A box needs one of its checked classes, no checked class shows nothing. The text search stays in the dialog.
+class RunewordFilterWidget : public QWidget
+{
+    Q_OBJECT
+
+public:
+    explicit RunewordFilterWidget(QWidget *parent = 0);
+
+    void setItemTypes(const QList<QByteArray> &codes); // the choices after "All item types"; keeps the current choice if it is still there
+    void setCounts(int visible, int total);            // shown right of the filters
+
+    int classMask() const;        // the checked classes as bits of ItemEditor::runewordClassMask()
+    int maxRequiredLevel() const; // 0: any
+    QByteArray itemType() const;  // empty: all
+
+    // what the widgets do, also used by the tests
+    void setClassChecked(int classCode, bool isChecked); // -1: Other
+    void setAllClassesChecked(bool isChecked);
+    void setMaxRequiredLevel(int level);
+    bool setItemType(const QByteArray &code); // empty: all; false if the type isn't listed
+
+    static QString itemTypeText(const QByteArray &code); // "Name (code)"
+
+signals:
+    void changed();
+
+private slots:
+    void allClassesToggled(bool isChecked);
+    void classToggled();
+
+private:
+    QCheckBox *_allClassesCheckBox;
+    QList<QCheckBox *> _classCheckBoxes;
+    QSpinBox *_levelSpinBox;
+    QComboBox *_typeComboBox;
+    QLabel *_countLabel;
+    bool _isUpdatingClasses;
+};
 
 // Creates a set item or a runeword (on a new base item) with the best values, or a custom item: any base item edited with ItemEditorPanel.
 // isPlacedAtCell: the item will go to a chosen cell (only changes the hint text).
@@ -54,9 +95,16 @@ public:
     bool selectCustomGroup(int group);
     ItemEditorPanel *customPanel() const { return _customPanel; }
 
+    // runeword tab
+    RunewordFilterWidget *runewordFilter() const { return _runewordFilter; }
+    QTreeWidget *runewordsTree() const { return _runewordsTree; }
+    void setRunewordSearchText(const QString &text);
+    int visibleRunewordCount() const;
+    QString messageText() const; // the preview's message: why the item can't be created, or the warnings of a new item
+
 private slots:
     void filterSetItems(const QString &text);
-    void filterRunewords(const QString &text);
+    void applyRunewordFilter(); // search text and the filters of the runeword tab
     void runewordSelected();
     void updatePreview();
     void tabChanged(int tab);
@@ -68,6 +116,8 @@ private slots:
 private:
     QTabWidget *_tabWidget;
     QTreeWidget *_setItemsTree, *_runewordsTree;
+    QLineEdit *_runewordsSearch;
+    RunewordFilterWidget *_runewordFilter;
     QComboBox *_baseComboBox;
     QWidget *_ilvlWidget; // item level of the set and runeword tabs; the custom item panel has its own
     QSpinBox *_ilvlSpinBox;

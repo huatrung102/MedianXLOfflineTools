@@ -99,6 +99,20 @@ public:
     static QList<RunewordTxt *> runewordsForItem(ItemInfo *item);
     static bool makeRuneword(ItemInfo *item, const RunewordTxt *runeword, QString *error = 0, QStringList *warnings = 0);
 
+    // runeword search (the Runeword tab of the Create item dialog)
+    enum
+    {
+        ClassesCount = 7,                  // Enums::ClassName::classes()
+        OtherClassBit = 1 << ClassesCount  // runewords for items of no class
+    };
+    // The classes of a runeword: bit c is class c. The class of an allowed item type is the class of its base items, if they all have the same one;
+    // types of items of several classes or of none (weapons, helms, shields...) count as OtherClassBit, and types without base items are ignored.
+    static int runewordClassMask(const RunewordTxt *runeword);
+    // the highest required level of the runes, plus the runeword's own level modifier; the base item can raise it
+    static int runewordRequiredLevel(const RunewordTxt *runeword);
+    // true if the runeword can be made in some item of the type or of a type below it (Bow: the runewords for bows, Amazon bows and any weapon)
+    static bool runewordFitsItemType(const RunewordTxt *runeword, const QByteArray &itemType);
+
     // new items have row and column -1, store them with ItemDataBase::storeItemIn()
     static ItemInfo *cloneItem(ItemInfo *item, QString *error = 0);
     static ItemInfo *duplicateItem(ItemInfo *item, QString *error = 0); // a copy with new random seeds (like a new item), also for its socketed items

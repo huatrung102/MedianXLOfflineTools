@@ -638,6 +638,97 @@ QList<RunewordTxt *> ItemEditor::runewordsForItem(ItemInfo *item)
     return runewords;
 }
 
+namespace
+{
+// an item type and every type it inherits from (its parents, their parents...)
+void addTypeWithParents(const QByteArray &type, QSet<QByteArray> *types)
+{
+    if (type.isEmpty() || types->contains(type))
+        return;
+    types->insert(type);
+    foreach (const QByteArray &parent, ItemDataBase::ItemTypes()->value(type).baseItemTypes)
+        addTypeWithParents(parent, types);
+}
+
+bool containsAny(const QSet<QByteArray> &types, const QList<QByteArray> &codes)
+{
+    foreach (const QByteArray &code, codes)
+        if (types.contains(code))
+            return true;
+    return false;
+}
+
+// for every item type, also the parents of the types of the base items: the classes of the base items of that type, as bits of ItemEditor::runewordClassMask()
+const QHash<QByteArray, int> &itemTypeClassMasks()
+{
+    static QHash<QByteArray, int> masks;
+    if (masks.isEmpty())
+    {
+        const QHash<QByteArray, ItemBase *> &bases = *ItemDataBase::Items();
+        for (QHash<QByteArray, ItemBase *>::const_iterator it = bases.constBegin(); it != bases.constEnd(); ++it)
+        {
+            const ItemBase *base = it.value();
+            int bit = base->classCode >= 0 && base->classCode < ItemEditor::ClassesCount ? 1 << base->classCode : static_cast<int>(ItemEditor::OtherClassBit);
+            QSet<QByteArray> types;
+            foreach (const QByteArray &type, base->types)
+                addTypeWithParents(type, &types);
+            foreach (const QByteArray &type, types)
+                masks[type] |= bit;
+        }
+    }
+    return masks;
+}
+} // namespace
+
+int ItemEditor::runewordClassMask(const RunewordTxt *runeword)
+{
+    const QHash<QByteArray, int> &masks = itemTypeClassMasks();
+    int mask = 0;
+    foreach (const QByteArray &type, runeword->allowedTypes)
+    {
+        int typeMask = masks.value(type);
+        if (!typeMask) // no base item has this type, nothing can be made
+            continue;
+        bool isOneClass = !(typeMask & OtherClassBit) && !(typeMask & (typeMask - 1)); // a single class bit
+        mask |= isOneClass ? typeMask : static_cast<int>(OtherClassBit);
+    }
+    return mask ? mask : static_cast<int>(OtherClassBit);
+}
+
+int ItemEditor::runewordRequiredLevel(const RunewordTxt *runeword)
+{
+    int level = 0;
+    foreach (const QByteArray &code, runeword->runes)
+        if (const ItemBase *rune = ItemDataBase::Items()->value(code))
+            level = qMax(level, static_cast<int>(rune->rlvl));
+    // like the item view: the highest level of the base and the runes, plus the level modifier property
+    ItemBase noBase; // the damage properties need a base item, the level modifier doesn't
+    foreach (const ItemStat &stat, statsFromProperties(runeword->properties, &noBase))
+        if (stat.id == Enums::ItemProperties::RequiredLevel && !stat.values.isEmpty())
+            level += stat.values.first();
+    return qMax(0, level);
+}
+
+bool ItemEditor::runewordFitsItemType(const RunewordTxt *runeword, const QByteArray &itemType)
+{
+    if (itemType.isEmpty())
+        return true;
+    // an item of this type: one of its types is allowed and none is excluded
+    QSet<QByteArray> types;
+    addTypeWithParents(itemType, &types);
+    if (containsAny(types, runeword->allowedTypes) && !containsAny(types, runeword->excludedTypes))
+        return true;
+    // an item of a type below this one: an allowed type inherits from this type, and not from an excluded one
+    foreach (const QByteArray &allowedType, runeword->allowedTypes)
+    {
+        QSet<QByteArray> allowedParents;
+        addTypeWithParents(allowedType, &allowedParents);
+        if (allowedParents.contains(itemType) && !containsAny(allowedParents, runeword->excludedTypes))
+            return true;
+    }
+    return false;
+}
+
 bool ItemEditor::makeRuneword(ItemInfo *item, const RunewordTxt *runeword, QString *error, QStringList *warnings)
 {
     if (!canMakeRuneword(item, runeword, error))

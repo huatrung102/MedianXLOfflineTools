@@ -124,6 +124,8 @@ QHash<QByteArray, ItemType> *ItemDataBase::ItemTypes()
             type.baseItemTypes = data.at(1).split(',');
             if (data.size() > 2)
                 type.variableImageNames = data.at(2).split(',');
+            if (data.size() > 3)
+                type.name = QString::fromUtf8(data.at(3));
             types[data.at(0)] = type;
         }
     }

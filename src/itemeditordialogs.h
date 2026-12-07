@@ -20,17 +20,23 @@ class QTabWidget;
 class QTreeWidget;
 class QTreeWidgetItem;
 
-// The filters of the runeword list: classes (checkboxes like the skill picker's; Other is for items of no class), the highest required level and an item type.
-// A box needs one of its checked classes, no checked class shows nothing. The text search stays in the dialog.
-class RunewordFilterWidget : public QWidget
+// The filters of the runeword list and of the set item list: classes (checkboxes like the skill picker's; Other is for items of no class), the highest
+// required level and an item type. A box needs one of its checked classes, no checked class shows nothing. The text search stays in the dialog.
+class ItemFilterWidget : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit RunewordFilterWidget(QWidget *parent = 0);
+    enum Kind // what the list holds; only the tooltips differ
+    {
+        RunewordsKind,
+        SetItemsKind
+    };
+
+    ItemFilterWidget(Kind kind, QWidget *parent = 0);
 
     void setItemTypes(const QList<QByteArray> &codes); // the choices after "All item types"; keeps the current choice if it is still there
-    void setCounts(int visible, int total);            // shown right of the filters
+    void setCountText(const QString &text);            // shown right of the filters
 
     int classMask() const;        // the checked classes as bits of ItemEditor::runewordClassMask()
     int maxRequiredLevel() const; // 0: any
@@ -43,6 +49,9 @@ public:
     bool setItemType(const QByteArray &code); // empty: all; false if the type isn't listed
 
     static QString itemTypeText(const QByteArray &code); // "Name (code)"
+    // The type the set item list offers for a base item: its first type. Sigma's "(Sacred)" tiers (Boots (Sacred)) are replaced by the normal type (Boots),
+    // all set items are of these tiers. Empty if the base has no type.
+    static QByteArray itemTypeOfBase(const ItemBase *base);
 
 signals:
     void changed();
@@ -95,15 +104,19 @@ public:
     bool selectCustomGroup(int group);
     ItemEditorPanel *customPanel() const { return _customPanel; }
 
-    // runeword tab
-    RunewordFilterWidget *runewordFilter() const { return _runewordFilter; }
+    // set item and runeword tabs
+    ItemFilterWidget *setItemFilter() const { return _setItemFilter; }
+    QTreeWidget *setItemsTree() const { return _setItemsTree; }
+    void setSetItemSearchText(const QString &text);
+    int visibleSetItemCount() const;
+    ItemFilterWidget *runewordFilter() const { return _runewordFilter; }
     QTreeWidget *runewordsTree() const { return _runewordsTree; }
     void setRunewordSearchText(const QString &text);
     int visibleRunewordCount() const;
     QString messageText() const; // the preview's message: why the item can't be created, or the warnings of a new item
 
 private slots:
-    void filterSetItems(const QString &text);
+    void applySetItemFilter();  // search text and the filters of the set item tab
     void applyRunewordFilter(); // search text and the filters of the runeword tab
     void runewordSelected();
     void updatePreview();
@@ -116,8 +129,8 @@ private slots:
 private:
     QTabWidget *_tabWidget;
     QTreeWidget *_setItemsTree, *_runewordsTree;
-    QLineEdit *_runewordsSearch;
-    RunewordFilterWidget *_runewordFilter;
+    QLineEdit *_setItemsSearch, *_runewordsSearch;
+    ItemFilterWidget *_setItemFilter, *_runewordFilter;
     QComboBox *_baseComboBox;
     QWidget *_ilvlWidget; // item level of the set and runeword tabs; the custom item panel has its own
     QSpinBox *_ilvlSpinBox;

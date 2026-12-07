@@ -668,7 +668,7 @@ const QHash<QByteArray, int> &itemTypeClassMasks()
         for (QHash<QByteArray, ItemBase *>::const_iterator it = bases.constBegin(); it != bases.constEnd(); ++it)
         {
             const ItemBase *base = it.value();
-            int bit = base->classCode >= 0 && base->classCode < ItemEditor::ClassesCount ? 1 << base->classCode : static_cast<int>(ItemEditor::OtherClassBit);
+            int bit = ItemEditor::itemClassMask(base);
             QSet<QByteArray> types;
             foreach (const QByteArray &type, base->types)
                 addTypeWithParents(type, &types);
@@ -679,6 +679,11 @@ const QHash<QByteArray, int> &itemTypeClassMasks()
     return masks;
 }
 } // namespace
+
+int ItemEditor::itemClassMask(const ItemBase *base)
+{
+    return base && base->classCode >= 0 && base->classCode < ClassesCount ? 1 << base->classCode : static_cast<int>(OtherClassBit);
+}
 
 int ItemEditor::runewordClassMask(const RunewordTxt *runeword)
 {

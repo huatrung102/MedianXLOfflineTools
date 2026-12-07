@@ -105,6 +105,8 @@ public:
         ClassesCount = 7,                  // Enums::ClassName::classes()
         OtherClassBit = 1 << ClassesCount  // runewords for items of no class
     };
+    // the class of a base item (ItemBase::classCode) as a bit: class c is bit c, items without a class are OtherClassBit
+    static int itemClassMask(const ItemBase *base);
     // The classes of a runeword: bit c is class c. The class of an allowed item type is the class of its base items, if they all have the same one;
     // types of items of several classes or of none (weapons, helms, shields...) count as OtherClassBit, and types without base items are ignored.
     static int runewordClassMask(const RunewordTxt *runeword);
